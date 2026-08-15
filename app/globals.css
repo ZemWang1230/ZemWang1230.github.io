@@ -23,6 +23,8 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  background: #fafafa;
+  color-scheme: only light;
 }
 
 body {

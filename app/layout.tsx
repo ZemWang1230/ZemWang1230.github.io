@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { JetBrains_Mono } from "next/font/google";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -23,12 +22,18 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#fafafa",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={jetbrainsMono.variable}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={jetbrainsMono.variable}
+      style={{ backgroundColor: "#fafafa", colorScheme: "only light" }}
+    >
+      <body style={{ backgroundColor: "#fafafa" }}>{children}</body>
     </html>
   );
 }

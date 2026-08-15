@@ -100,12 +100,39 @@ export function AvatarField() {
     if (!(node instanceof HTMLCanvasElement)) return;
     const canvasEl: HTMLCanvasElement = node;
 
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function currentDpr() {
+      return Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    }
+
+    function measureCanvas() {
+      dpr = currentDpr();
+      const bounds = canvasEl.parentElement?.getBoundingClientRect();
+      width = bounds?.width || window.innerWidth;
+      height = bounds?.height || window.innerHeight;
+      canvasEl.width = Math.max(1, Math.floor(width * dpr));
+      canvasEl.height = Math.max(1, Math.floor(height * dpr));
+      canvasEl.style.width = `${width}px`;
+      canvasEl.style.height = `${height}px`;
+    }
+
+    measureCanvas();
+
     const maybeCtx =
-      canvasEl.getContext("2d", { alpha: false, desynchronized: true }) ||
-      canvasEl.getContext("2d", { alpha: false }) ||
-      canvasEl.getContext("2d");
+      canvasEl.getContext("2d", { alpha: false }) || canvasEl.getContext("2d");
     if (!maybeCtx) return;
     const ctx: CanvasRenderingContext2D = maybeCtx;
+
+    function paintBackdrop() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = BACKGROUND;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    paintBackdrop();
 
     const rootStyle = document.documentElement.style;
     const pointer = { x: -9999, y: -9999, down: false };
@@ -118,9 +145,6 @@ export function AvatarField() {
     let ripples: Ripple[] = [];
     let ambientMotes: Mote[] = [];
     let edgeParticleIndices: number[] = [];
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
     let startTime = 0;
     let resumeTime = 0;
     let imageAspect = 1;
@@ -139,10 +163,6 @@ export function AvatarField() {
     let glowKey = "";
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function currentDpr() {
-      return Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    }
 
     function rebuildGrid() {
       const layer = document.createElement("canvas");
@@ -242,15 +262,8 @@ export function AvatarField() {
     }
 
     function resize() {
-      dpr = currentDpr();
-      const bounds = canvasEl.parentElement?.getBoundingClientRect();
-      width = bounds?.width || window.innerWidth;
-      height = bounds?.height || window.innerHeight;
-      canvasEl.width = Math.max(1, Math.floor(width * dpr));
-      canvasEl.height = Math.max(1, Math.floor(height * dpr));
-      canvasEl.style.width = `${width}px`;
-      canvasEl.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureCanvas();
+      paintBackdrop();
       rebuildGrid();
       vignette = null;
       vignetteKey = "";
@@ -674,5 +687,5 @@ export function AvatarField() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" />;
+  return <canvas ref={canvasRef} aria-hidden="true" style={{ backgroundColor: BACKGROUND }} />;
 }
