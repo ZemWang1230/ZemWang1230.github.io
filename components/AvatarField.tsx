@@ -15,6 +15,11 @@ const DEVELOPER_TINT_DURATION = 0.55;
 const MAX_DPR = 1.5;
 const POINTER_NEAR_SQ = 120 * 120;
 const POINTER_GRAB_SQ = 240 * 240;
+const SAMPLE_HEIGHT = 220;
+const TARGET_LATTICE_PX = 3;
+const PARTICLE_SIZE_REF = 420;
+const NARROW_WIDTH = 640;
+const IDENTITY_CLUSTER = 120;
 
 type Particle = {
   normX: number;
@@ -52,10 +57,39 @@ type Mote = {
   color?: string;
 };
 
-function sampleStep(viewWidth: number): number {
-  if (viewWidth < 768) return 4;
-  if (viewWidth < 1280) return 3;
-  return 2;
+function heroImageBox(width: number, height: number) {
+  const narrow = width <= NARROW_WIDTH;
+  const imageHeight = narrow
+    ? Math.min(0.34 * height, 0.62 * width)
+    : Math.min(0.48 * height, 0.7 * width);
+  const gap = narrow ? 24 : 40;
+  const imageTop = narrow
+    ? Math.max(56, (height - imageHeight - gap - IDENTITY_CLUSTER) / 2)
+    : 0.12 * height;
+  return { imageHeight, imageTop, gap };
+}
+
+function sampleStepForImage(imageHeight: number): number {
+  if (imageHeight <= 0) return 2;
+  return Math.min(3, Math.max(1, Math.round((SAMPLE_HEIGHT * TARGET_LATTICE_PX) / imageHeight)));
+}
+
+function particleScale(imageHeight: number): number {
+  return Math.min(1.1, Math.max(0.7, imageHeight / PARTICLE_SIZE_REF));
+}
+
+function sizedParticle(isBright: boolean, tier: number, imageHeight: number) {
+  const scale = particleScale(imageHeight);
+  const glowSize = (isBright ? 8 : 5) * scale;
+  const coreSize = Math.max(1.5, (isBright ? 3 : 2) * scale);
+  return {
+    glowAlpha: isBright ? 0.1 : tier === 1 ? 0.05 : 0.03,
+    coreAlpha: coreAlphaForTier(tier),
+    glowHalf: glowSize / 2,
+    glowSize,
+    coreHalf: coreSize / 2,
+    coreSize,
+  };
 }
 
 export function AvatarField() {
@@ -93,6 +127,10 @@ export function AvatarField() {
     let imageLoaded = false;
     let developerTintDone = false;
     let lastDeveloperTint = -1;
+    let samplePixels: Uint8ClampedArray | null = null;
+    let sampleCols = 0;
+    let backgroundMask: Uint8Array | null = null;
+    let builtStep = 0;
 
     let gridCanvas: HTMLCanvasElement | null = null;
     let vignette: CanvasGradient | null = null;
@@ -131,6 +169,78 @@ export function AvatarField() {
       gridCanvas = layer;
     }
 
+    function applyHeroMetrics() {
+      const { imageHeight, imageTop, gap } = heroImageBox(width, height);
+      rootStyle.setProperty("--hero-top", `${imageTop}px`);
+      rootStyle.setProperty("--hero-size", `${imageHeight}px`);
+      rootStyle.setProperty("--hero-gap", `${gap}px`);
+      return { imageHeight, imageTop, imageWidth: imageHeight * imageAspect };
+    }
+
+    function applyParticleSizes(imageHeight: number) {
+      for (const particle of particles) {
+        const sized = sizedParticle(particle.tier === 2, particle.tier, imageHeight);
+        particle.glowHalf = sized.glowHalf;
+        particle.glowSize = sized.glowSize;
+        particle.coreHalf = sized.coreHalf;
+        particle.coreSize = sized.coreSize;
+      }
+    }
+
+    function rebuildParticles(step: number, settle: boolean) {
+      if (!samplePixels || !backgroundMask || sampleCols <= 0) return;
+      const { imageHeight, imageTop, imageWidth } = applyHeroMetrics();
+      const imageLeft = (width - imageWidth) / 2;
+      const next: Particle[] = [];
+
+      for (let y = 0; y < SAMPLE_HEIGHT; y += step) {
+        for (let x = 0; x < sampleCols; x += step) {
+          const index = (y * sampleCols + x) * 4;
+          let r = samplePixels[index];
+          let g = samplePixels[index + 1];
+          let b = samplePixels[index + 2];
+          if (samplePixels[index + 3] < 80) continue;
+          if (backgroundMask[y * sampleCols + x]) continue;
+
+          const classified = classifyPixel(r, g, b, false);
+          ({ r, g, b } = classified);
+          const { tier } = classified;
+          const isBright = tier === 2;
+          const normX = x / sampleCols;
+          const normY = y / SAMPLE_HEIGHT;
+          const restX = imageLeft + normX * imageWidth;
+          const restY = imageTop + normY * imageHeight;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 12 + 4;
+          next.push({
+            normX,
+            normY,
+            x: settle ? restX : width / 2,
+            y: settle ? restY : height / 2,
+            vx: settle || reducedMotion ? 0 : Math.cos(angle) * speed,
+            vy: settle || reducedMotion ? 0 : Math.sin(angle) * speed,
+            r,
+            g,
+            b,
+            color: `rgb(${r},${g},${b})`,
+            tier,
+            ...sizedParticle(isBright, tier, imageHeight),
+          });
+        }
+      }
+
+      next.sort((a, b) => a.tier - b.tier || a.r - b.r || a.g - b.g || a.b - b.b);
+      particles = next;
+      edgeParticleIndices = [];
+      for (let i = 0; i < particles.length; i += 1) {
+        const particle = particles[i];
+        if (particle.tier !== 3 && (Math.abs(particle.normX - 0.5) > 0.35 || particle.normY > 0.8)) {
+          edgeParticleIndices.push(i);
+        }
+      }
+      builtStep = step;
+    }
+
     function resize() {
       dpr = currentDpr();
       const bounds = canvasEl.parentElement?.getBoundingClientRect();
@@ -146,6 +256,14 @@ export function AvatarField() {
       vignetteKey = "";
       glow = null;
       glowKey = "";
+      const { imageHeight } = applyHeroMetrics();
+      if (!samplePixels) return;
+      const step = sampleStepForImage(imageHeight);
+      if (step !== builtStep) {
+        rebuildParticles(step, true);
+        return;
+      }
+      applyParticleSizes(imageHeight);
     }
 
     function stopLoop() {
@@ -169,10 +287,9 @@ export function AvatarField() {
 
       const elapsed = (timestamp - startTime) * 0.001;
 
-      const imageHeight = Math.min(0.48 * height, 0.7 * width);
+      const { imageHeight, imageTop } = heroImageBox(width, height);
       const imageWidth = imageHeight * imageAspect;
       const imageLeft = (width - imageWidth) / 2;
-      const imageTop = 0.12 * height;
       const imageCenterX = imageLeft + imageWidth / 2;
       const imageCenterY = imageTop + imageHeight / 2;
       const introForce = 2 * Math.max(0, 1 - elapsed / 2.5);
@@ -432,70 +549,21 @@ export function AvatarField() {
     avatar.onload = () => {
       if (disposed) return;
       const sampleCanvas = document.createElement("canvas");
-      const scale = 220 / avatar.height;
+      const scale = SAMPLE_HEIGHT / avatar.height;
       const sampleWidth = Math.round(avatar.width * scale);
       sampleCanvas.width = sampleWidth;
-      sampleCanvas.height = 220;
+      sampleCanvas.height = SAMPLE_HEIGHT;
       const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true });
       if (!sampleContext) return;
       // Nearest-neighbor keeps ink edges from bleeding into mid-gray AA samples.
       sampleContext.imageSmoothingEnabled = false;
-      sampleContext.drawImage(avatar, 0, 0, sampleWidth, 220);
-      const pixels = sampleContext.getImageData(0, 0, sampleWidth, 220).data;
-      imageAspect = sampleWidth / 220;
-      const backgroundMask = buildConnectedBackgroundMask(pixels, sampleWidth, 220);
-      const step = sampleStep(width);
-
-      for (let y = 0; y < 220; y += step) {
-        for (let x = 0; x < sampleWidth; x += step) {
-          const index = (y * sampleWidth + x) * 4;
-          let r = pixels[index];
-          let g = pixels[index + 1];
-          let b = pixels[index + 2];
-          if (pixels[index + 3] < 80) continue;
-          // Drop edge-connected white backdrop only; keep light tones inside the subject.
-          if (backgroundMask[y * sampleWidth + x]) continue;
-
-          const classified = classifyPixel(r, g, b, false);
-          ({ r, g, b } = classified);
-          const { tier } = classified;
-          const isBright = tier === 2;
-
-          const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 12 + 4;
-          particles.push({
-            normX: x / sampleWidth,
-            normY: y / 220,
-            x: width / 2,
-            y: height / 2,
-            vx: reducedMotion ? 0 : Math.cos(angle) * speed,
-            vy: reducedMotion ? 0 : Math.sin(angle) * speed,
-            r,
-            g,
-            b,
-            color: `rgb(${r},${g},${b})`,
-            tier,
-            glowAlpha: isBright ? 0.1 : tier === 1 ? 0.05 : 0.03,
-            coreAlpha: coreAlphaForTier(tier),
-            glowHalf: isBright ? 4 : 2.5,
-            glowSize: isBright ? 8 : 5,
-            coreHalf: isBright ? 1.5 : 1,
-            coreSize: isBright ? 3 : 2,
-          });
-        }
-      }
-
-      // Fewer fillStyle/globalAlpha flips while drawing.
-      particles.sort((a, b) => a.tier - b.tier || a.r - b.r || a.g - b.g || a.b - b.b);
-
-      edgeParticleIndices = [];
-      for (let i = 0; i < particles.length; i += 1) {
-        const particle = particles[i];
-        if (particle.tier !== 3 && (Math.abs(particle.normX - 0.5) > 0.35 || particle.normY > 0.8)) {
-          edgeParticleIndices.push(i);
-        }
-      }
-
+      sampleContext.drawImage(avatar, 0, 0, sampleWidth, SAMPLE_HEIGHT);
+      samplePixels = sampleContext.getImageData(0, 0, sampleWidth, SAMPLE_HEIGHT).data;
+      sampleCols = sampleWidth;
+      imageAspect = sampleWidth / SAMPLE_HEIGHT;
+      backgroundMask = buildConnectedBackgroundMask(samplePixels, sampleWidth, SAMPLE_HEIGHT);
+      const { imageHeight } = applyHeroMetrics();
+      rebuildParticles(sampleStepForImage(imageHeight), false);
       imageLoaded = true;
       resumeTime = startTime = performance.now();
       startLoop();
@@ -589,6 +657,9 @@ export function AvatarField() {
     return () => {
       disposed = true;
       stopLoop();
+      rootStyle.removeProperty("--hero-top");
+      rootStyle.removeProperty("--hero-size");
+      rootStyle.removeProperty("--hero-gap");
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);

@@ -16,8 +16,39 @@ type Selection =
   | { kind: "project"; id: string };
 
 const MAX_DPR = 1.5;
+const NARROW_QUERY = "(max-width: 800px)";
 
 const OWN_GITHUB_HREF = /^https:\/\/github\.com\/ZemWang1230\/[A-Za-z0-9_.-]+$/;
+
+type Point = { x: number; y: number };
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(NARROW_QUERY);
+    const update = () => setNarrow(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return narrow;
+}
+
+function viewBoxForNodes(nodes: Point[], pad: number, labelPad: number) {
+  if (nodes.length === 0) {
+    return `0 0 ${EXPERIENCE_VIEW.width} ${EXPERIENCE_VIEW.height}`;
+  }
+
+  const xs = nodes.map((node) => node.x);
+  const ys = nodes.map((node) => node.y);
+  const minX = Math.min(...xs) - pad;
+  const maxX = Math.max(...xs) + pad + labelPad;
+  const minY = Math.min(...ys) - pad;
+  const maxY = Math.max(...ys) + pad;
+  return `${minX} ${minY} ${Math.max(1, maxX - minX)} ${Math.max(1, maxY - minY)}`;
+}
 
 function projectHref(href: string | undefined): string | null {
   if (!href || !OWN_GITHUB_HREF.test(href)) return null;
@@ -42,6 +73,7 @@ export function ExperienceField({
 }) {
   const labelId = useId();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const narrow = useNarrow();
   const [mode, setMode] = useState<Mode>("sol");
   const [selection, setSelection] = useState<Selection>({
     kind: "chapter",
@@ -60,6 +92,12 @@ export function ExperienceField({
   const halo = showProjects ? hub : chapters.find((chapter) => chapter.current) ?? chapters[0];
   const hubActive = selection.kind === "hub";
   const selectedProjectHref = projectHref(selectedProject?.href);
+  const skyViewBox = narrow
+    ? viewBoxForNodes(projects.length > 0 ? [hub, ...projects] : chapters, 160, 100)
+    : `0 0 ${EXPERIENCE_VIEW.width} ${EXPERIENCE_VIEW.height}`;
+  const starHit = narrow ? 28 : 18;
+  const projectHit = narrow ? 24 : 16;
+  const projectCore = narrow ? 6 : 4.5;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -168,7 +206,7 @@ export function ExperienceField({
 
       <svg
         className="experience-sky"
-        viewBox={`0 0 ${EXPERIENCE_VIEW.width} ${EXPERIENCE_VIEW.height}`}
+        viewBox={skyViewBox}
         preserveAspectRatio="xMidYMid meet"
         aria-labelledby={labelId}
       >
@@ -204,7 +242,7 @@ export function ExperienceField({
             onClick={() => setSelection({ kind: "hub" })}
             onKeyDown={(event) => activateOnKey(event, () => setSelection({ kind: "hub" }))}
           >
-            <circle className="experience-node-hit" r="18" />
+            <circle className="experience-node-hit" r={starHit} />
             <circle className="experience-node-core" r="8" />
             <text x="18" y="5">
               {hub.label}
@@ -225,7 +263,7 @@ export function ExperienceField({
                 onClick={() => selectChapter(chapter.id)}
                 onKeyDown={(event) => activateOnKey(event, () => selectChapter(chapter.id))}
               >
-                <circle className="experience-node-hit" r="18" />
+                <circle className="experience-node-hit" r={starHit} />
                 <circle className="experience-node-core" r="8" />
                 <text x="18" y="5">
                   {chapter.label}
@@ -250,8 +288,8 @@ export function ExperienceField({
                   onClick={() => selectProject(project.id)}
                   onKeyDown={(event) => activateOnKey(event, () => selectProject(project.id))}
                 >
-                  <circle className="experience-node-hit" r="16" />
-                  <circle className="experience-node-core" r="4.5" />
+                  <circle className="experience-node-hit" r={projectHit} />
+                  <circle className="experience-node-core" r={projectCore} />
                   <text x="12" y="4">
                     {project.label}
                   </text>
