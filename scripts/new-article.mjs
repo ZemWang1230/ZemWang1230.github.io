@@ -4,7 +4,7 @@ import path from "node:path";
 const slug = process.argv[2];
 
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) {
-  console.error("Usage: npm run new:article -- <slug>");
+  console.error("Usage: make content <slug>");
   console.error("Slug must be kebab-case, e.g. my-new-post");
   process.exit(1);
 }
