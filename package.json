@@ -1,0 +1,45 @@
+{
+  "name": "my-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4173",
+    "predev": "npm run prepare:static",
+    "build": "next build",
+    "prebuild": "npm run prepare:static",
+    "start": "npx --yes serve@14.2.4 out -l tcp://127.0.0.1:4173",
+    "check": "node scripts/check.mjs && node --import tsx scripts/check-avatar-colors.mjs",
+    "new:article": "node scripts/new-article.mjs",
+    "prepare:static": "node scripts/sync-article-images.mjs && node --import tsx scripts/write-search-index.mjs",
+    "sync:article-images": "node scripts/sync-article-images.mjs"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.2.3",
+    "@hugeicons/react": "^1.1.9",
+    "@shikijs/rehype": "^4.4.3",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.18.4",
+    "next": "^15.5.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.4.3",
+    "unist-util-visit": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^22.17.2",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}

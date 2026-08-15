@@ -1,0 +1,31 @@
+import {
+  Archive01Icon,
+  ArrowUp02Icon,
+  Books01Icon,
+  Briefcase01Icon,
+  GithubIcon,
+  Mail01Icon,
+  Menu01Icon,
+  NewTwitterIcon,
+  News01Icon,
+  Search01Icon,
+  SquareRootSquareIcon,
+  Tag01Icon,
+  TelegramIcon,
+} from "@hugeicons/core-free-icons";
+
+export const icons = {
+  menu: Menu01Icon,
+  search: Search01Icon,
+  root: SquareRootSquareIcon,
+  article: News01Icon,
+  experience: Briefcase01Icon,
+  archive: Archive01Icon,
+  series: Books01Icon,
+  tag: Tag01Icon,
+  email: Mail01Icon,
+  github: GithubIcon,
+  twitter: NewTwitterIcon,
+  telegram: TelegramIcon,
+  scrollTop: ArrowUp02Icon,
+} as const;
