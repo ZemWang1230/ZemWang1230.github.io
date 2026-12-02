@@ -16,6 +16,14 @@ export function useReadingPosition(ref: RefObject<HTMLDivElement | null>) {
     function save() {
       if (!shell || location.pathname + location.search !== path) return;
       const position = { path, hash: location.hash, top: shell.scrollTop, link };
+      const previous = history.state?.orbitalReading;
+      if (
+        previous?.path === path &&
+        previous.hash === position.hash &&
+        previous.top === position.top &&
+        previous.link === link
+      )
+        return;
       history.replaceState({ ...history.state, orbitalReading: position }, "");
     }
     function restore() {
@@ -24,8 +32,8 @@ export function useReadingPosition(ref: RefObject<HTMLDivElement | null>) {
         return;
       const apply = () => {
         shell.scrollTop = saved.top;
-        if (typeof saved.link === "string") {
-          Array.from(shell.querySelectorAll<HTMLAnchorElement>("a[href]"))
+        if (typeof saved.link === "string" && !document.querySelector("dialog[open]")) {
+          Array.from(shell.querySelectorAll<HTMLAnchorElement>(".content-main a[href]"))
             .find((a) => a.href === saved.link)
             ?.focus({ preventScroll: true });
         }

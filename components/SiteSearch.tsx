@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SiteIcon, type SiteIconData } from "@/components/SiteIcon";
 import { icons } from "@/lib/site-icons";
@@ -80,10 +81,12 @@ function isTaxonomyDoc(value: unknown): value is SearchIndex["tags"][number] {
 }
 
 export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
+  const pathname = usePathname();
   const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const restoreFocus = useRef(true);
+  const restoreResultScroll = useRef<number | null>(null);
   const keyboardSelection = useRef(false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -96,24 +99,99 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
   const hits = flattenSearchResults(results);
 
   const closeSearch = useCallback((returnFocus = true) => {
-    restoreFocus.current = returnFocus;
     panel.current?.close();
     setOpen(false);
     setQuery("");
     setSelected(0);
+    if (returnFocus && history.state?.orbitalSearch) {
+      const state = { ...history.state };
+      delete state.orbitalSearch;
+      history.replaceState(state, "");
+    }
     if (returnFocus && opener.current?.isConnected) opener.current.focus({ preventScroll: true });
   }, []);
 
-  const openSearch = useCallback(() => {
-    if (!panel.current || panel.current.open) return;
-    onOpen?.();
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    restoreFocus.current = true;
-    keyboardSelection.current = false;
-    panel.current.showModal();
-    setOpen(true);
-    input.current?.focus({ preventScroll: true });
-  }, [onOpen]);
+  const openSearch = useCallback(
+    (from?: HTMLElement) => {
+      if (!panel.current || panel.current.open) return;
+      const active = from ?? document.activeElement;
+      onOpen?.();
+      opener.current =
+        active instanceof HTMLElement &&
+        active !== document.body &&
+        !active.closest("dialog:not([open])")
+          ? active
+          : trigger.current;
+      keyboardSelection.current = false;
+      panel.current.showModal();
+      setOpen(true);
+      input.current?.focus({ preventScroll: true });
+    },
+    [onOpen],
+  );
+
+  useEffect(() => {
+    function restore() {
+      const memo = history.state?.orbitalSearch;
+      if (
+        panel.current?.open ||
+        pathname?.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "") ||
+        !memo ||
+        memo.path !== location.pathname + location.search ||
+        typeof memo.query !== "string" ||
+        !Number.isInteger(memo.selected) ||
+        memo.selected < 0 ||
+        !Number.isFinite(memo.top)
+      )
+        return;
+      openSearch();
+      setQuery(memo.query.slice(0, SEARCH_QUERY_MAX_LENGTH));
+      setSelected(memo.selected);
+      restoreResultScroll.current = Math.max(0, memo.top);
+    }
+    let frame = 0;
+    const back = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(restore);
+    };
+    restore();
+    window.addEventListener("pageshow", back);
+    window.addEventListener("popstate", back);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", back);
+      window.removeEventListener("popstate", back);
+    };
+  }, [pathname, openSearch]);
+
+  useEffect(() => {
+    if (!open || status !== "ready" || restoreResultScroll.current === null) return;
+    const list = panel.current?.querySelector(".search-results");
+    if (list) list.scrollTop = restoreResultScroll.current;
+    restoreResultScroll.current = null;
+  }, [open, status, hits.length]);
+
+  function chooseResult(href: string, position: number) {
+    if (
+      new URL(href, location.href).pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "")
+    ) {
+      closeSearch();
+      return;
+    }
+    history.replaceState(
+      {
+        ...history.state,
+        orbitalSearch: {
+          path: location.pathname + location.search,
+          query,
+          selected: position,
+          top: panel.current?.querySelector(".search-results")?.scrollTop ?? 0,
+        },
+      },
+      "",
+    );
+    closeSearch(false);
+  }
 
   useEffect(() => {
     setShortcut(isMac() ? "⌘K" : "Ctrl+K");
@@ -128,7 +206,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
         return;
       event.preventDefault();
       if (panel.current?.open) closeSearch();
-      else openSearch();
+      else openSearch(event.target instanceof HTMLElement ? event.target : undefined);
     };
     window.addEventListener("keydown", toggle);
     return () => window.removeEventListener("keydown", toggle);
@@ -173,13 +251,14 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
   return (
     <>
       <button
+        ref={trigger}
         className="menu-button"
         type="button"
         aria-label="Search"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="site-search-dialog"
-        onClick={openSearch}
+        onClick={(event) => openSearch(event.currentTarget)}
       >
         <SiteIcon icon={icons.search} size={24} />
       </button>
@@ -202,8 +281,6 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
         onClose={() => {
           if (panel.current?.open) return;
           setOpen(false);
-          if (restoreFocus.current && opener.current?.isConnected)
-            opener.current.focus({ preventScroll: true });
         }}
         onClick={(event) => {
           if (event.target !== panel.current) return;
@@ -303,7 +380,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
                 hits={results.articles}
                 offset={0}
                 selected={selected}
-                onClose={() => closeSearch(false)}
+                onChoose={chooseResult}
                 onHover={hover}
               />
               <ResultGroup
@@ -311,7 +388,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
                 hits={results.tags}
                 offset={results.articles.length}
                 selected={selected}
-                onClose={() => closeSearch(false)}
+                onChoose={chooseResult}
                 onHover={hover}
               />
               <ResultGroup
@@ -319,7 +396,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
                 hits={results.series}
                 offset={results.articles.length + results.tags.length}
                 selected={selected}
-                onClose={() => closeSearch(false)}
+                onChoose={chooseResult}
                 onHover={hover}
               />
             </>
@@ -350,14 +427,14 @@ function ResultGroup({
   hits,
   offset,
   selected,
-  onClose,
+  onChoose,
   onHover,
 }: {
   label: string;
   hits: SearchResults["articles"];
   offset: number;
   selected: number;
-  onClose: () => void;
+  onChoose: (href: string, position: number) => void;
   onHover: (index: number) => void;
 }) {
   if (hits.length === 0) return null;
@@ -375,7 +452,11 @@ function ResultGroup({
             role="option"
             aria-selected={selected === itemIndex}
             className={selected === itemIndex ? "is-active" : undefined}
-            onClick={onClose}
+            onClick={(event) => {
+              if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+                return;
+              onChoose(hit.href, itemIndex);
+            }}
             onPointerMove={(event) => {
               if (event.pointerType === "mouse" && (event.movementX || event.movementY))
                 onHover(itemIndex);

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
 } from "react";
 import type { ExperienceChapter, ExperienceProject } from "@/lib/experience";
@@ -33,8 +34,8 @@ function StationInterior({
     back: null,
   });
   const [failure, setFailure] = useState<string | null>(null);
-  const [retry, setRetry] = useState({ id: "", count: 0 });
-  const attempt = retry.id === id ? retry.count : 0;
+  const [attempts, setAttempts] = useState<Record<string, number>>({});
+  const attempt = id ? (attempts[id] ?? 0) : 0;
   const keys = [
     ...new Set([frames.back, frames.front, id].filter((key): key is string => key !== null)),
   ];
@@ -75,7 +76,7 @@ function StationInterior({
     // Keep the decoded outgoing image until the incoming dissolve (or map return) finishes.
     const expiry = setTimeout(
       () => setFrames((old) => (id ? { front: old.front, back: null } : { front: null, back: null })),
-      340,
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 340,
     );
     return () => clearTimeout(expiry);
   }, [id, frames.back, frames.front]);
@@ -101,8 +102,9 @@ function StationInterior({
             <OrbitPicture
               scene={key + "-room"}
               alt={key === id ? item.room : ""}
-              fallbackOnly={retry.id === key && retry.count > 0}
-              key={retry.id === key ? retry.count : 0}
+              fallbackOnly={(attempts[key] ?? 0) > 0}
+              priority={key === id}
+              key={attempts[key] ?? 0}
               sizes="(max-width: 700px) max(100vw, 117svh), max(100vw, 159svh)"
             />
           </div>
@@ -115,12 +117,13 @@ function StationInterior({
       )}
       {error && (
         <div className="scene-status" role="status">
-          <span>Station image unavailable.</span>
+          <span>Station image unavailable.</span>{" "}
+          {frames.front && frames.front !== id && <span>Previous view retained.</span>}
           <button
             type="button"
             onClick={() => {
               setFailure(null);
-              setRetry({ id: id!, count: attempt + 1 });
+              if (id) setAttempts((old) => ({ ...old, [id]: (old[id] ?? 0) + 1 }));
             }}
           >
             Retry image
@@ -151,7 +154,8 @@ export function ExperienceField({
   useLayoutEffect(() => {
     const known = (value: unknown) => projects.some((p) => p.id === value);
     const initial = location.hash.slice(1);
-    let source = history.state?.orbitalOrigin ?? takeHomeOrigin(initial);
+    const handedOff = takeHomeOrigin(initial);
+    let source = known(history.state?.orbitalOrigin) ? history.state.orbitalOrigin : handedOff;
     if (known(source)) history.replaceState({ ...history.state, orbitalOrigin: source }, "");
     if (!known(source) && known(initial) && document.referrer) {
       const previous = new URL(document.referrer);
@@ -186,13 +190,54 @@ export function ExperienceField({
         ?.focus({ preventScroll: true });
   }, [active]);
 
+  function select(id: string | null) {
+    if (id === active) return;
+    nextFocus.current = id === null ? active : active === null ? "room" : null;
+    history.replaceState(history.state, "", location.pathname + location.search + (id ? "#" + id : ""));
+    setActive(id);
+  }
+
   function choose(event: MouseEvent<HTMLAnchorElement>, id: string | null) {
     if (!plainClick(event)) return;
     event.preventDefault();
-    if (id === active) return;
-    nextFocus.current = id === null ? active : active === null ? "room" : null;
-    history.replaceState(history.state, "", location.pathname + location.search + (id ? `#${id}` : ""));
-    setActive(id);
+    select(id);
+  }
+
+  function stationKeys(event: ReactKeyboardEvent<HTMLElement>, inMap: boolean) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a[href]"));
+    const at = items.indexOf(document.activeElement as HTMLAnchorElement);
+    if (at < 0 || !items.length) return;
+    let to: HTMLAnchorElement | undefined;
+    if (event.key === "Home") to = items[0];
+    else if (event.key === "End") to = items[items.length - 1];
+    else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+      if (!inMap) {
+        const step = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+        to = items[(at + step + items.length) % items.length];
+      } else {
+        const box = items[at].getBoundingClientRect();
+        const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
+        const sign = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+        let best = Infinity;
+        for (const item of items) {
+          const r = item.getBoundingClientRect(),
+            dx = (r.left + r.right - box.left - box.right) / 2,
+            dy = (r.top + r.bottom - box.top - box.bottom) / 2;
+          const along = (horizontal ? dx : dy) * sign;
+          const cost = Math.hypot(dx, dy) + 1.5 * Math.abs(horizontal ? dy : dx);
+          if (along > 1 && cost < best) {
+            best = cost;
+            to = item;
+          }
+        }
+      }
+    } else return;
+    event.preventDefault();
+    if (to) {
+      to.focus({ preventScroll: true });
+      if (!inMap) select(to.hash.slice(1));
+    }
   }
 
   const position = active && positions[active];
@@ -206,14 +251,30 @@ export function ExperienceField({
     : undefined;
 
   return (
-    <main className={`atlas${project ? " in-station" : ""}`} style={focal}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        if (
+          event.key === "Escape" &&
+          active &&
+          !event.defaultPrevented &&
+          !document.querySelector("dialog[open]")
+        ) {
+          event.preventDefault();
+          select(null);
+        }
+      }}
+      className={`atlas${project ? " in-station" : ""}`}
+      style={focal}
+    >
       <div className="atlas-heading orbit-container">
-        <div>
-          {project && (
-            <a className="map-return" href="/experience/" onClick={(event) => choose(event, null)}>
-              <SiteIcon icon={icons.back} size={16} /> Star map
-            </a>
-          )}
+        <div className="atlas-title-slot">
+          <span aria-hidden="true" className="atlas-title-size">
+            {[...projects.map((p) => p.title), "Experience"].reduce((a, b) =>
+              a.length > b.length ? a : b,
+            )}
+          </span>
           <h1 ref={viewTitle} tabIndex={-1}>
             {project?.title ?? "Experience"}
           </h1>
@@ -240,10 +301,15 @@ export function ExperienceField({
             scene="ring"
             portrait="ring-portrait"
             className="map-art"
-            priority
+            priority={!project}
             alt="Four ports on an engineered ring encircling a blue planet"
           />
-          <nav className="beacons" aria-label="Choose a station" hidden={!!project}>
+          <nav
+            className="beacons"
+            aria-label="Choose a station"
+            hidden={!!project}
+            onKeyDown={(e) => stationKeys(e, true)}
+          >
             {projects.map((p, i) => {
               const { wide, portrait } = positions[p.id];
               return (
@@ -273,42 +339,48 @@ export function ExperienceField({
           </nav>
         </div>
         <StationInterior project={project} projects={projects} />
+        {project && (
+          <a className="map-return" href="/experience/" onClick={(event) => choose(event, null)}>
+            <SiteIcon icon={icons.back} size={16} /> Star map
+          </a>
+        )}
       </div>
       <div className="atlas-bottom orbit-container">
+        <nav
+          className="station-switcher"
+          aria-label="Switch station"
+          onKeyDown={(e) => stationKeys(e, false)}
+        >
+          {projects.map((p, i) => (
+            <a
+              key={p.id}
+              href={"#" + p.id}
+              aria-current={p.id === active ? "location" : undefined}
+              onClick={(event) => choose(event, p.id)}
+            >
+              <small>{String(i + 1).padStart(2, "0")}</small>
+              {p.label}
+            </a>
+          ))}
+        </nav>
         {project ? (
-          <>
-            <nav className="station-switcher" aria-label="Switch station">
-              {projects.map((p, i) => (
-                <a
-                  key={p.id}
-                  href={`#${p.id}`}
-                  aria-current={p.id === active ? "location" : undefined}
-                  onClick={(event) => choose(event, p.id)}
-                >
-                  <small>{String(i + 1).padStart(2, "0")}</small>
-                  {p.label}
+          <div className="station-details" aria-live="polite" aria-atomic="true">
+            <span className="detail-index">
+              Station {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            </span>
+            <div>
+              <p>{project.summary}</p>
+              {project.href && /^https:\/\/github\.com\/ZemWang1230\/[\w.-]+\/?$/.test(project.href) && (
+                <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
+                  Open repository <SiteIcon icon={icons.enter} size={16} />
                 </a>
-              ))}
-            </nav>
-            <div className="station-details" aria-live="polite" aria-atomic="true">
-              <span className="detail-index">
-                Station {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-              </span>
-              <div>
-                <p>{project.summary}</p>
-                {project.href &&
-                  /^https:\/\/github\.com\/ZemWang1230\/[\w.-]+\/?$/.test(project.href) && (
-                    <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
-                      Open repository <SiteIcon icon={icons.enter} size={16} />
-                    </a>
-                  )}
-              </div>
+              )}
             </div>
-          </>
+          </div>
         ) : (
-          <div className="atlas-key">
-            <p>Select a station to explore its project.</p>
-            <span>{projects.length} stations</span>
+          <div className="station-details">
+            <span className="detail-index">Current role</span>
+            <p>{role.summary}</p>
           </div>
         )}
         {origin && (
@@ -329,7 +401,7 @@ export function ExperienceField({
         <noscript>
           <ul>
             {projects.map((p) => (
-              <li key={p.id}>
+              <li key={p.id} id={p.id}>
                 <strong>{p.title}</strong> — {p.summary}
               </li>
             ))}

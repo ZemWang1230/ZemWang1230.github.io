@@ -22,10 +22,14 @@
 
 职位、项目名、说明和实际项目链接统一维护在 `lib/experience.ts`。首页 `/#project-luxrwa` 定位港站，`/experience/#luxrwa` 直接打开项目内景。星图内换站会更新当前链接。从首页出发再返回，会恢复原站的滚动位置。
 
-原画及其生成提示词、原生尺寸和校验值见 [素材来源清单](design/orbit/sources.json)。网页从 `public/orbit/` 按屏幕选用 WebP。调节开场滚动距离及站标在横屏、竖屏原画中的百分比位置，请编辑 `config.yaml`。
+首页由配准的舷窗、港站、全环画面构成。桌面母版为 2880 × 1801，手机首尾母版为 1344 × 2912。浏览器按视口与像素密度选择 AVIF，另提供 WebP 和 JPEG。前景与行星各自使用固定遮罩和预设镜头，开场入口先抵达全环，再进入职位。四个舱室为手机另备 1344 × 1679 的取景。
+
+制作源图、局部重绘与尺寸见[开场美术记录](design/opening/provenance.json)、[镜头合成记录](design/opening/compositing/provenance.json)、[舱内竖图记录](design/opening/mobile-rooms/sources.json)和[原轨道环素材](design/orbit/sources.json)。调整滚动距离、窗框跟踪点、星体取景和站标位置使用 `config.yaml`。更新开场母版和前景遮罩后，可用 `npm run art:opening` 重新导出 AVIF 与静态交接遮罩。
 
 ## 发布与验证
 
 GitHub Actions 在面向 `main` 的 PR 上使用 Node 22 运行 `npm ci`、`npm run check`、`npm run build`、`npm run check:export` 及 Chromium 交互回归。推送到 `main` 或手动触发时，检查通过后上传并部署 `out/`。见 [Pages 工作流](.github/workflows/nextjs.yml)。
 
 可在本地静态构建完成后执行 `npx playwright install chromium` 和 `npm run test:orbit`。脚本自行启动回环地址的静态服务器。要复测已运行的静态预览，可设置 `ORBIT_TEST_URL`，例如 `http://127.0.0.1:4173`。安装 Playwright WebKit 后，设置 `ORBIT_BROWSER=webkit` 可以复测另一种浏览器引擎。回归覆盖滚动拉远、直接进站、换站、错误与重试、浏览器返回、中文锚点、系统主题与搜索。
+
+查看[两轮交互复查](design/interaction-review.md)可核对来源像素、慢加载、换站、列表返回、搜索和章节定位的验收方法。

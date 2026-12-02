@@ -7,32 +7,67 @@ export function ArticleToc({ headings }: { headings: ArticleHeading[] }) {
   const [activeId, setActiveId] = useState(headings[0]?.id ?? "");
 
   useEffect(() => {
-    if (headings.length === 0) return;
-
-    const root = document.querySelector(".content-shell");
-    const elements = headings
-      .map((heading) => document.getElementById(heading.id))
-      .filter((element): element is HTMLElement => element !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const id = visible[0]?.target.id;
-        if (id) setActiveId(id);
-      },
-      {
-        root,
-        rootMargin: "-88px 0px -55% 0px",
-        threshold: 0,
-      },
-    );
-
-    for (const element of elements) observer.observe(element);
-    return () => observer.disconnect();
+    const shell = document.querySelector<HTMLElement>(".content-shell");
+    const headingsInView = headings
+      .map((h) => document.getElementById(h.id))
+      .filter((el): el is HTMLElement => !!el);
+    if (!shell || !headingsInView.length) return;
+    const root = shell,
+      mast = document.querySelector(".site-mast"),
+      article = document.querySelector(".article-detail");
+    let offsets: number[] = [],
+      line = 0,
+      frame = 0,
+      disposed = false,
+      dirty = true,
+      current = "";
+    function update() {
+      frame = 0;
+      if (dirty) {
+        dirty = false;
+        const origin = root.scrollTop - root.getBoundingClientRect().top;
+        offsets = headingsInView.map((el) => el.getBoundingClientRect().top + origin);
+        line = (mast?.getBoundingClientRect().height ?? 64) + 24;
+      }
+      const readingLine = root.scrollTop + line + 1;
+      let low = 0,
+        high = offsets.length;
+      while (low < high) {
+        const middle = (low + high) >>> 1;
+        if (offsets[middle] <= readingLine) low = middle + 1;
+        else high = middle;
+      }
+      const bottom = root.scrollHeight - root.clientHeight - root.scrollTop <= 1;
+      const id = headingsInView[bottom ? headingsInView.length - 1 : Math.max(0, low - 1)].id;
+      if (id !== current) {
+        current = id;
+        setActiveId(id);
+      }
+    }
+    const request = () => {
+      if (!disposed && !frame) frame = requestAnimationFrame(update);
+    };
+    const measure = () => {
+      dirty = true;
+      request();
+    };
+    const size = new ResizeObserver(measure);
+    size.observe(root);
+    if (mast) size.observe(mast);
+    if (article) size.observe(article);
+    root.addEventListener("scroll", request, { passive: true });
+    root.addEventListener("load", measure, true);
+    document.fonts.ready.then(() => {
+      if (!disposed) measure();
+    });
+    update();
+    return () => {
+      disposed = true;
+      size.disconnect();
+      cancelAnimationFrame(frame);
+      root.removeEventListener("scroll", request);
+      root.removeEventListener("load", measure, true);
+    };
   }, [headings]);
 
   if (headings.length === 0) return null;

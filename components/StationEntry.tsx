@@ -35,6 +35,25 @@ export function HomePosition() {
   useLayoutEffect(() => {
     let frame = 0;
     function restore() {
+      const departure = history.state?.orbitalHomeLink;
+      if (
+        departure &&
+        departure.hash === location.hash &&
+        typeof departure.href === "string" &&
+        Number.isFinite(departure.inset)
+      ) {
+        const anchor = Array.from(
+          document.querySelectorAll<HTMLAnchorElement>(".home-articles a, .role-detail a"),
+        ).find((a) => a.href === departure.href);
+        if (anchor) {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            window.scrollTo(0, scrollY + anchor.getBoundingClientRect().top - departure.inset);
+            anchor.focus({ preventScroll: true });
+          });
+          return;
+        }
+      }
       const saved = history.state?.orbitalHome;
       if (
         !saved ||
@@ -52,10 +71,32 @@ export function HomePosition() {
         stop.querySelector<HTMLElement>(".station-entry")?.focus({ preventScroll: true });
       });
     }
+    const rememberLink = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const anchor =
+        event.target instanceof Element &&
+        event.target.closest<HTMLAnchorElement>(
+          ".home-articles .article-item, .writing-head a, .role-detail a",
+        );
+      if (anchor)
+        history.replaceState(
+          {
+            ...history.state,
+            orbitalHomeLink: {
+              href: anchor.href,
+              inset: anchor.getBoundingClientRect().top,
+              hash: location.hash,
+            },
+          },
+          "",
+        );
+    };
     restore();
+    document.addEventListener("click", rememberLink, true);
     window.addEventListener("pageshow", restore);
     return () => {
       window.removeEventListener("pageshow", restore);
+      document.removeEventListener("click", rememberLink, true);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -90,7 +131,11 @@ export function StationEntry({
         }
         if (stop)
           history.replaceState(
-            { ...history.state, orbitalHome: { id, offset: -stop.getBoundingClientRect().top } },
+            {
+              ...history.state,
+              orbitalHomeLink: null,
+              orbitalHome: { id, offset: -stop.getBoundingClientRect().top },
+            },
             "",
             `#project-${id}`,
           );

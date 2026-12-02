@@ -24,7 +24,7 @@ export function ContentShell({
   return (
     <div ref={shellRef} className="content-shell">
       <SiteDrawer />
-      <main className="content-main">
+      <main id="main-content" className="content-main" tabIndex={-1}>
         {parent && (
           <Link className="parent-link" href={parent.href}>
             {parent.label}

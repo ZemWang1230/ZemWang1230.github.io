@@ -1,0 +1,180 @@
+{
+  "quality": 62,
+  "effort": 5,
+  "chromaSubsampling": "4:4:4",
+  "versions": {
+    "aom": "3.13.1",
+    "archive": "3.8.2",
+    "cairo": "1.18.4",
+    "cgif": "0.5.0",
+    "exif": "0.6.25",
+    "expat": "2.7.3",
+    "ffi": "3.5.2",
+    "fontconfig": "2.17.1",
+    "freetype": "2.14.1",
+    "fribidi": "1.0.16",
+    "glib": "2.86.1",
+    "harfbuzz": "12.1.0",
+    "heif": "1.20.2",
+    "highway": "1.3.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.17",
+    "mozjpeg": "0826579",
+    "pango": "1.57.0",
+    "pixman": "0.46.4",
+    "png": "1.6.50",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.61.2",
+    "spng": "0.7.4",
+    "tiff": "4.7.1",
+    "vips": "8.17.3",
+    "webp": "1.6.0",
+    "xml2": "2.15.1",
+    "zlib-ng": "2.2.5",
+    "sharp": "0.34.5"
+  },
+  "files": {
+    "window": [
+      {
+        "file": "window-960.avif",
+        "width": 960,
+        "bytes": 155502,
+        "sha256": "468b599f3f795b5d84411ba09e5456e79ca6e37a545ef8ea438d68122f342010"
+      },
+      {
+        "file": "window-1440.avif",
+        "width": 1440,
+        "bytes": 297969,
+        "sha256": "b6b41492bc777c6f56eac5a8fe6ea8277892e300c24ed2d2a8260075b2fd4880"
+      },
+      {
+        "file": "window-1920.avif",
+        "width": 1920,
+        "bytes": 472805,
+        "sha256": "d0f55c7916205db643202b56783fe0808e575ae9050a64db5c80d9187e91d2e0"
+      },
+      {
+        "file": "window-2880.avif",
+        "width": 2880,
+        "bytes": 827279,
+        "sha256": "f883f2fb899ebd593bd05bbca8034e4945ee9feaa2d17135459f2c68c2282f45"
+      }
+    ],
+    "approach": [
+      {
+        "file": "approach-960.avif",
+        "width": 960,
+        "bytes": 113950,
+        "sha256": "760e1aa882ca1d48a70e0ac136e52ff262b1d2564ae3b336eb689b782e83752b"
+      },
+      {
+        "file": "approach-1440.avif",
+        "width": 1440,
+        "bytes": 210133,
+        "sha256": "74a81142b27cc187f82dad10afa5ef71e3136d3449308a226699c8ce0107973d"
+      },
+      {
+        "file": "approach-1920.avif",
+        "width": 1920,
+        "bytes": 313044,
+        "sha256": "5286c84b0c364685e462918963a4992ff65fe7506a89e14e36a83adfcea6e82d"
+      },
+      {
+        "file": "approach-2880.avif",
+        "width": 2880,
+        "bytes": 516341,
+        "sha256": "0ff02d85af5699729b27fd4845eb3815d2afe291285ec9945e66bf5bce6ec776"
+      }
+    ],
+    "orbit": [
+      {
+        "file": "orbit-960.avif",
+        "width": 960,
+        "bytes": 77456,
+        "sha256": "c3c5fbe864bb51375e3a62c02a9b1d20ded66ec13f3417dc93799b063ab6be00"
+      },
+      {
+        "file": "orbit-1440.avif",
+        "width": 1440,
+        "bytes": 150563,
+        "sha256": "2000160005793ea77a7449225de18ba5156d5a62a6e92ff7a8e00730702826c5"
+      },
+      {
+        "file": "orbit-1920.avif",
+        "width": 1920,
+        "bytes": 231338,
+        "sha256": "bf04bbed560736b7175402154d7da21854e4ddea542098cc1177fa2348f18e40"
+      },
+      {
+        "file": "orbit-2880.avif",
+        "width": 2880,
+        "bytes": 392644,
+        "sha256": "3aaccfa39ef05d9f33db401d029b8daa2943311f0f47a0d27635ec0c4d0d8178"
+      }
+    ],
+    "phone-window": [
+      {
+        "file": "phone-window-720.avif",
+        "width": 720,
+        "bytes": 149929,
+        "sha256": "c15451876d5d6114720c8dd062d91b81e8dc775cd84e315e4e34abd66e905dd3"
+      },
+      {
+        "file": "phone-window-832.avif",
+        "width": 832,
+        "bytes": 186636,
+        "sha256": "cf1b120a598cc60f77d762100e49c5569cdbef1440d5b0753e88654e36e2eb3f"
+      },
+      {
+        "file": "phone-window-900.avif",
+        "width": 900,
+        "bytes": 209030,
+        "sha256": "d791c124e431be6cf92bd6406e4b514abd38e4acb623692bb76b45693661dd16"
+      },
+      {
+        "file": "phone-window-1280.avif",
+        "width": 1280,
+        "bytes": 324278,
+        "sha256": "0c5bfa30e3743c3bbbaa66b437e0a21cd8b2368bed5139e0da071d0e7e0dae3e"
+      },
+      {
+        "file": "phone-window-1344.avif",
+        "width": 1344,
+        "bytes": 348324,
+        "sha256": "f36b413fc30072fdd73cd353fb2166f45a4f581f4e8212b05f4c6e006d1a8f5d"
+      }
+    ],
+    "phone-orbit": [
+      {
+        "file": "phone-orbit-720.avif",
+        "width": 720,
+        "bytes": 79129,
+        "sha256": "ae79a26e9f7eeb5cd40224f0337b6e53434914adb7e1792a9f2fbadd4d5bca9f"
+      },
+      {
+        "file": "phone-orbit-832.avif",
+        "width": 832,
+        "bytes": 98915,
+        "sha256": "67be4e59c27fd7f4706aa02eda67fcce1e1c8169b5e5ad604f6b3845c348dd94"
+      },
+      {
+        "file": "phone-orbit-900.avif",
+        "width": 900,
+        "bytes": 110880,
+        "sha256": "42420f7ec21d1a4a4a41a74df4c56df8f562f4dd2c3ee450a1fbfbd806ba5bbd"
+      },
+      {
+        "file": "phone-orbit-1280.avif",
+        "width": 1280,
+        "bytes": 178160,
+        "sha256": "fd15003eb287998e54da733a373f93b8efb60e796fd32000c9bef5b56e2e7721"
+      },
+      {
+        "file": "phone-orbit-1344.avif",
+        "width": 1344,
+        "bytes": 190409,
+        "sha256": "c443d234d34daf13cb7bd3c0d38f8e88cef8b36a2a7e4e3e6ff2acacc06cf553"
+      }
+    ]
+  }
+}

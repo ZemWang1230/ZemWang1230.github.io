@@ -646,3 +646,57 @@ body:has(.search-panel[open], .site-drawer[open]) .content-shell {
     gap: 3px;
   }
 }
+.skip-content {
+  position: absolute;
+  top: 4px;
+  left: var(--gutter);
+  z-index: 2;
+  padding: 10px 14px;
+  color: var(--chrome-ink);
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-highlight);
+  transform: translateY(-180%);
+}
+.skip-content:focus-visible {
+  transform: none;
+}
+#main-content:focus {
+  outline: none;
+}
+html,
+.content-shell {
+  scrollbar-gutter: stable;
+}
+.search-results {
+  min-height: min(110px, 22svh);
+  overscroll-behavior: contain;
+}
+.search-empty > span {
+  display: block;
+  margin-top: 5px;
+}
+@media (hover: hover) {
+  .taxonomy-list li:has(a:hover),
+  .archive-year li:has(a:hover),
+  .article-list li:has(.article-item:hover) {
+    background: color-mix(in srgb, var(--code-bg) 47%, transparent);
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (hover: none) {
+  .article-item:active,
+  .taxonomy-list a:active,
+  .archive-year a:active {
+    background: var(--code-bg);
+  }
+}

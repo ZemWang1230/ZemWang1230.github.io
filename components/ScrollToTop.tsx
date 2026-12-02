@@ -30,7 +30,8 @@ export function ScrollToTop({ targetRef }: { targetRef: RefObject<HTMLElement | 
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
         targetRef.current?.querySelector<HTMLElement>(".reading-title")?.focus({ preventScroll: true });
-        targetRef.current?.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+        const scroller = targetRef.current;
+        if (scroller) scroller.scrollTo({ top: 0, behavior: reduced || scroller.scrollTop > scroller.clientHeight * 2 ? "instant" : "smooth" });
       }}
     >
       <SiteIcon icon={icons.scrollTop} size={22} />

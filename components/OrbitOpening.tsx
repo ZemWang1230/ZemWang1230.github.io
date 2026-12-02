@@ -2,16 +2,34 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { OpeningSettings } from "@/lib/orbit-config";
+import {
+  cameraPlanes,
+  cameraShot,
+  planetPose,
+  clamp,
+  ease,
+  type CameraLayer,
+} from "@/lib/opening-camera";
 import { icons } from "@/lib/site-icons";
-import { OpeningPlate, type CameraLayer } from "./OpeningPlate";
+import { OpeningPlate } from "./OpeningPlate";
 import { SiteIcon } from "./SiteIcon";
 import { SocialLinks } from "./SocialLinks";
 
-const clamp = (number: number, min = 0, max = 1) => Math.min(max, Math.max(min, number));
-function ease(value: number, start: number, end: number) {
-  const p = clamp((value - start) / (end - start));
-  return p * p * (3 - 2 * p);
+const mattes = new Map<string, Promise<boolean>>();
+function decodeMatte(key: string) {
+  let result = mattes.get(key);
+  if (!result) {
+    const bitmap = new Image();
+    bitmap.src = "/opening/masks/" + key + ".png";
+    result = bitmap.decode().then(
+      () => true,
+      () => false,
+    );
+    mattes.set(key, result);
+  }
+  return result;
 }
+
 const compactCamera = "(max-width: 700px), (pointer: coarse) and (hover: none) and (max-height: 500px)";
 
 export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
@@ -22,14 +40,20 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     wide = useRef<HTMLPictureElement>(null);
   const title = useRef<HTMLDivElement>(null),
     rail = useRef<HTMLDivElement>(null);
+  const sky = useRef<HTMLPictureElement>(null);
+  const contextPlate = useRef<HTMLDivElement>(null),
+    extensions = useRef<HTMLDivElement>(null);
+  const urls = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
+  const skyState = useRef<"waiting" | "ready" | "failed">("waiting");
   const ready = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
   const failed = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
-  const wake = useRef<() => void>(() => {});
-  const prime = useRef<() => void>(() => {});
-  const [prepared, setPrepared] = useState(false),
-    [desktop, setDesktop] = useState(false);
+  const wake = useRef<() => void>(() => {}),
+    prime = useRef<() => void>(() => {});
+  const [level, setLevel] = useState(0),
+    [desktop, setDesktop] = useState(false),
+    [interactive, setInteractive] = useState(false);
   const [end, setEnd] = useState(false);
-  const atEnd = useRef(false);
+  const wasAtEnd = useRef(false);
 
   useEffect(() => {
     const root = section.current!,
@@ -37,25 +61,77 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)"),
       compact = matchMedia(compactCamera);
     const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string; downlink?: number };
+      }
     ).connection;
-    let requested = false,
-      visible = true,
-      frameId = 0,
+    const refs = { near, mid, wide };
+    let frameId = 0,
       lastTime = 0,
       display = 0,
       top = 0,
-      travel = 1;
-    let idle: ReturnType<typeof setTimeout>;
-    function prepare() {
-      if (requested || reduce.matches || !visible) return;
-      requested = true;
-      setPrepared(true);
+      travel = 1,
+      requested = 0,
+      skipMid = false;
+    let visible =
+      root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight;
+    let landscape = frame.clientWidth > frame.clientHeight;
+    let lastPinned: number | null = null;
+    let planes = cameraPlanes(
+      frame.clientWidth,
+      frame.clientHeight,
+      innerWidth <= 700,
+      settings.landmarks,
+    );
+    let idle: ReturnType<typeof setTimeout>, compositionTimer: ReturnType<typeof setTimeout> | undefined;
+    let maskMode = "",
+      maskVersion = 0,
+      maskStatus: "waiting" | "ready" | "failed" = "waiting",
+      bypass = false;
+    function prepareMattes() {
+      const mode = planes.near.art + (compact.matches ? "2" : "3");
+      if (maskMode === mode) return;
+      maskMode = mode;
+      const version = ++maskVersion;
+      maskStatus = "waiting";
+      if (!CSS.supports("mask-image", "url(/)")) {
+        maskStatus = "failed";
+        return;
+      }
+      const keys = [planes.near.art + "-edge", planes.wide.art, planes.wide.art + "-arms"];
+      if (!compact.matches) keys.push("approach-edge", "approach-arms");
+      Promise.all(keys.map(decodeMatte)).then((flags) => {
+        if (version === maskVersion) {
+          maskStatus = flags.every(Boolean) ? "ready" : "failed";
+          request();
+        }
+      });
     }
-    function setDestination(isEnd: boolean) {
-      if (atEnd.current !== isEnd) {
-        atEnd.current = isEnd;
-        setEnd(isEnd);
+    function prepare(next = 1) {
+      if (next <= requested || reduce.matches || !visible || document.hidden) return;
+      requested = next;
+      setLevel(next);
+      prepareMattes();
+    }
+    function boundCompositionWait() {
+      if (compositionTimer || bypass || (maskStatus !== "waiting" && skyState.current !== "waiting"))
+        return;
+      compositionTimer = setTimeout(() => {
+        compositionTimer = undefined;
+        if (
+          visible &&
+          (scrollY - top) / travel > 0.01 &&
+          (maskStatus === "waiting" || skyState.current === "waiting")
+        ) {
+          bypass = true;
+          request();
+        }
+      }, 1800);
+    }
+    function destination(value: boolean) {
+      if (value !== wasAtEnd.current) {
+        wasAtEnd.current = value;
+        setEnd(value);
       }
     }
     function paint(time: number) {
@@ -65,57 +141,183 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         return;
       }
       const target = clamp((scrollY - top) / travel);
-      if (target > 0.005) prepare();
-      const two = compact.matches || failed.current.mid;
-      const first = two ? 0.32 : 0.22,
-        second = 0.64;
+      lastPinned = scrollY >= top && scrollY <= top + travel + 1 ? target : null;
+      if (target > 0.005) {
+        prepare(target > 0.09 ? 2 : 1);
+        boundCompositionWait();
+      }
+      if (target < 0.005 && display < 0.01) {
+        skipMid = false;
+        bypass = false;
+      }
+      if (target > 0.62 && !ready.current.mid && ready.current.wide) skipMid = true;
+      const two = compact.matches || failed.current.mid || skipMid;
+      const split = cameraShot(planes, 0, two).split;
       let available = target;
-      if (!two && !ready.current.mid) available = Math.min(available, first);
-      if (!ready.current.wide) available = Math.min(available, two ? first : second);
-      if (failed.current.near && ready.current.wide) available = 1;
-      const dt = lastTime ? Math.min(35, time - lastTime) : 16.7;
-      lastTime = time;
-      // Follow ordinary scroll directly. Catch up across decoded frames instead of flashing on a late load.
-      const step = Math.min(0.025, dt * 0.0017);
-      display += clamp(available - display, -step, step);
-      const n = 1 - ease(display, first, two ? 0.72 : 0.46);
-      const m = two ? 0 : 1 - ease(display, second, 0.9);
-      if (near.current) {
-        near.current.style.opacity = String(failed.current.near ? 0 : n);
-        near.current.style.transform =
-          "scale(" + (1.035 - 0.035 * ease(display, 0, two ? 0.72 : 0.46)) + ")";
+      if (!two && !ready.current.mid) available = 0;
+      if (!ready.current.wide) available = Math.min(available, two ? 0 : split);
+      if (failed.current.near) {
+        if (!two && ready.current.mid) available = Math.max(split, available);
+        else if (ready.current.wide) available = 1;
       }
-      if (mid.current) {
-        mid.current.style.opacity = String(ready.current.mid ? m : 0);
-        mid.current.style.transform = "scale(" + (1.1 - 0.1 * ease(display, 0.16, 0.9)) + ")";
+      const composited = !bypass && maskStatus === "ready" && skyState.current === "ready";
+      if (!bypass && maskStatus !== "failed" && skyState.current !== "failed" && !composited)
+        available = Math.min(target, display);
+      // Changing viewport or image candidate must not rewind the camera on its own.
+      if (target >= display) available = Math.max(display, available);
+      const dt = lastTime ? Math.min(time - lastTime, 32) : 16.7;
+      const delta = available - display;
+      // Small native movements are 1:1. Only a jump or a late decode needs a bounded catch-up.
+      const limit = Math.min(0.019, dt * 0.00165);
+      display += Math.abs(delta) <= limit ? delta : Math.sign(delta) * limit;
+      if (target < 0.005 && display < 0.005) {
+        skipMid = false;
+        bypass = false;
       }
-      if (wide.current) {
-        wide.current.style.opacity = ready.current.wide ? "1" : "0";
-        wide.current.style.transform =
-          "scale(" + (1.11 - 0.11 * ease(display, two ? 0.3 : 0.56, 1)) + ")";
+      const shot = cameraShot(planes, display, two);
+      // The first and last stops use the actual opaque painting, including the edge of the hull.
+      const inTransit = composited && display > 0.001 && display < 0.999;
+      if (sky.current) {
+        sky.current.style.opacity = inTransit ? "1" : "0";
+        if (inTransit) {
+          const bg = planetPose(planes, settings.planet, shot);
+          sky.current.style.width = planes.wide.width + "px";
+          sky.current.style.height = planes.wide.height + "px";
+          sky.current.style.transform =
+            "translate3d(" + bg.x + "px," + bg.y + "px,0) scale(" + bg.sx + "," + bg.sy + ")";
+        }
+      }
+      // These small strips reuse the selected, already decoded image. Their alpha
+      // textures are baked once; a scroll frame only moves or fades compositor layers.
+      function extra(
+        el: HTMLDivElement | null,
+        pose: typeof shot.detail,
+        opacity: number,
+        mask?: string,
+      ) {
+        if (!el) return;
+        const alpha = inTransit ? opacity : 0;
+        el.style.opacity = String(alpha);
+        const src = urls.current[pose.layer];
+        if (alpha <= 0 || !src) return;
+        const background = 'url("' + src + '")';
+        if (el.style.backgroundImage !== background) el.style.backgroundImage = background;
+        if (mask && el.dataset.matte !== mask) {
+          el.style.maskImage = 'url("/opening/masks/' + mask + '.png")';
+          el.dataset.matte = mask;
+        }
+        const plane = planes[pose.layer];
+        el.style.width = plane.width + "px";
+        el.style.height = plane.height + "px";
+        el.style.transform =
+          "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+      }
+      const start = shot.detail.layer === "near",
+        finish = shot.exterior.layer === "wide";
+      const nearContext = start ? 1 - ease(display, 0.001, 0.12) : 0;
+      const farContext = finish ? ease(display, 0.935, 0.997) : 0;
+      extra(
+        contextPlate.current,
+        nearContext > 0 ? shot.detail : shot.exterior,
+        Math.max(nearContext, farContext),
+      );
+      extra(
+        extensions.current,
+        shot.exterior,
+        ease(shot.t, 0, 0.16) * (1 - shot.handoff),
+        planes[shot.exterior.layer].art + "-arms",
+      );
+      const boundary = frame.clientWidth * (1 - shot.handoff);
+      for (const name of ["wide", "mid", "near"] as const) {
+        const el = refs[name].current;
+        if (!el) continue;
+        const pose =
+          name === shot.detail.layer ? shot.detail : name === shot.exterior.layer ? shot.exterior : null;
+        const alpha =
+          pose && !failed.current[name] && (name === "near" || ready.current[name]) ? pose.opacity : 0;
+        el.style.opacity = String(alpha);
+        if (!pose || alpha === 0) continue;
+        const plane = planes[name];
+        const width = plane.width + "px",
+          height = plane.height + "px";
+        if (el.style.width !== width) el.style.width = width;
+        if (el.style.height !== height) el.style.height = height;
+        el.style.transform =
+          "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+        let clip = "none";
+        if (inTransit) {
+          const local = 100 * clamp((boundary - pose.x) / (plane.width * pose.scale));
+          if (name === shot.detail.layer && shot.handoff > 0) {
+            clip = shot.handoff === 1 ? "inset(0 100% 0 0)" : "inset(0 " + (100 - local) + "% 0 0)";
+          } else if (name === shot.exterior.layer && shot.handoff < 1) {
+            clip = shot.handoff === 0 ? "inset(0 0 0 100%)" : "inset(0 0 0 " + local + "%)";
+          }
+        }
+        if (el.style.clipPath !== clip) el.style.clipPath = clip;
+        el.classList.toggle(
+          "camera-detail",
+          name === shot.detail.layer && shot.t > 0.004 && shot.t < 0.96,
+        );
+        el.classList.toggle("camera-cutout", inTransit);
+        if (inTransit) {
+          const matte = plane.art + (name === "wide" ? "" : "-edge");
+          if (el.dataset.matte !== matte) {
+            el.style.setProperty("--subject-matte", 'url("/opening/masks/' + matte + '.png")');
+            el.dataset.matte = matte;
+          }
+        }
       }
       if (title.current) {
-        const fade = ease(display, 0.08, 0.51);
+        const fade = ease(display, 0.045, 0.36);
         title.current.style.opacity = String(1 - fade);
-        title.current.style.transform = "translateY(" + -25 * fade + "px)";
+        title.current.style.transform = "translateY(" + -21 * fade + "px)";
       }
       if (rail.current) rail.current.style.transform = "scaleX(" + display + ")";
-      setDestination(target > 0.95);
-      if (Math.abs(available - display) > 0.0001) frameId = requestAnimationFrame(paint);
-      else lastTime = 0;
+      destination(target > 0.96 && (display > 0.94 || failed.current.wide));
+      if (Math.abs(available - display) > 0.0001) {
+        lastTime = time;
+        frameId = requestAnimationFrame(paint);
+      } else lastTime = 0;
     }
     function request() {
       if (!frameId && visible && !document.hidden) frameId = requestAnimationFrame(paint);
     }
     function measure() {
+      if (!frame.clientWidth || !frame.clientHeight) return;
+      const newLandscape = frame.clientWidth > frame.clientHeight;
+      const preserve = newLandscape !== landscape && visible && lastPinned !== null && !reduce.matches;
+      landscape = newLandscape;
       top = root.getBoundingClientRect().top + scrollY;
       travel = Math.max(1, root.offsetHeight - frame.clientHeight);
+      if (preserve) window.scrollTo(0, top + travel * lastPinned!);
+      planes = cameraPlanes(
+        frame.clientWidth,
+        frame.clientHeight,
+        innerWidth <= 700,
+        settings.landmarks,
+      );
       setDesktop(!compact.matches);
-      setDestination(reduce.matches || (scrollY - top) / travel > 0.95);
-      request();
+      setInteractive(!reduce.matches);
+      if (requested) prepareMattes();
+      if (reduce.matches) {
+        destination(true);
+        display = 0;
+      } else request();
     }
+    function ahead() {
+      if (
+        requested ||
+        connection?.saveData ||
+        /^(slow-)?2g$/.test(connection?.effectiveType || "") ||
+        (typeof connection?.downlink === "number" && connection.downlink < 2.5)
+      )
+        return;
+      clearTimeout(idle);
+      idle = setTimeout(() => prepare(), 380);
+    }
+    const intent = () => prepare();
     wake.current = request;
-    prime.current = prepare;
+    prime.current = intent;
     const size = new ResizeObserver(measure);
     size.observe(root);
     size.observe(frame);
@@ -123,7 +325,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       visible = entry.isIntersecting;
       if (visible) {
         measure();
-        if (ready.current.near) planAhead();
+        if (ready.current.near) ahead();
       } else {
         cancelAnimationFrame(frameId);
         frameId = 0;
@@ -131,42 +333,44 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       }
     });
     visibility.observe(root);
-    function planAhead() {
-      if (requested || connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType || ""))
-        return;
-      clearTimeout(idle);
-      idle = setTimeout(prepare, 220);
+    const image = near.current?.querySelector("img");
+    if (image?.complete && image.naturalWidth) {
+      // On a cache hit the server-rendered image may finish before React binds onLoad.
+      urls.current.near = image.currentSrc;
+      ready.current.near = true;
+      ahead();
     }
-    const currentNear = near.current?.querySelector("img");
-    if (currentNear?.complete && currentNear.naturalWidth) planAhead();
-    currentNear?.addEventListener("load", planAhead);
+    image?.addEventListener("load", ahead);
     window.addEventListener("scroll", request, { passive: true });
-    root.addEventListener("touchstart", prepare, { passive: true });
-    root.addEventListener("wheel", prepare, { passive: true });
     window.addEventListener("pageshow", measure);
+    root.addEventListener("wheel", intent, { passive: true });
+    root.addEventListener("touchstart", intent, { passive: true });
     document.addEventListener("visibilitychange", measure);
     compact.addEventListener("change", measure);
     reduce.addEventListener("change", measure);
     measure();
     return () => {
-      clearTimeout(idle);
       cancelAnimationFrame(frameId);
+      clearTimeout(idle);
+      clearTimeout(compositionTimer);
+      maskVersion++;
       size.disconnect();
       visibility.disconnect();
-      currentNear?.removeEventListener("load", planAhead);
+      image?.removeEventListener("load", ahead);
       window.removeEventListener("scroll", request);
-      root.removeEventListener("wheel", prepare);
-      root.removeEventListener("touchstart", prepare);
       window.removeEventListener("pageshow", measure);
+      root.removeEventListener("wheel", intent);
+      root.removeEventListener("touchstart", intent);
       document.removeEventListener("visibilitychange", measure);
       compact.removeEventListener("change", measure);
       reduce.removeEventListener("change", measure);
       wake.current = () => {};
       prime.current = () => {};
     };
-  }, []);
+  }, [settings]);
 
-  const loaded = (layer: CameraLayer) => {
+  const loaded = (layer: CameraLayer, src: string) => {
+    urls.current[layer] = src;
     ready.current[layer] = true;
     failed.current[layer] = false;
     wake.current();
@@ -191,26 +395,54 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     >
       <span id="ring-reveal" className="reveal-destination" aria-hidden="true" />
       <div className="opening-frame" ref={stage}>
-        {prepared && (
-          <>
-            <OpeningPlate
-              layer="wide"
-              element={wide}
-              scene="orbit"
-              portrait="phone-orbit"
-              onReady={loaded}
-              onFailed={broken}
+        {level > 0 && (
+          <picture className="opening-environment" ref={sky} aria-hidden="true">
+            <source
+              media="(max-width: 700px)"
+              srcSet="/opening/sky-phone-720.webp 720w, /opening/sky-phone-full.webp 1344w"
+              sizes="100vw"
             />
-            {desktop && (
-              <OpeningPlate
-                layer="mid"
-                element={mid}
-                scene="approach"
-                onReady={loaded}
-                onFailed={broken}
-              />
-            )}
-          </>
+            <img
+              src="/opening/sky-wide-720.webp"
+              srcSet="/opening/sky-wide-720.webp 720w, /opening/sky-wide-full.webp 2880w"
+              sizes="100vw"
+              alt=""
+              decoding="async"
+              fetchPriority="low"
+              onLoad={async (event) => {
+                const img = event.currentTarget,
+                  src = img.currentSrc;
+                try {
+                  await img.decode();
+                } catch {
+                  if (!img.naturalWidth) return;
+                }
+                if (img.isConnected && src === img.currentSrc) {
+                  skyState.current = "ready";
+                  wake.current();
+                }
+              }}
+              onError={() => {
+                skyState.current = "failed";
+                wake.current();
+              }}
+            />
+          </picture>
+        )}
+        <div ref={contextPlate} className="opening-bookend" aria-hidden="true" />
+        <div ref={extensions} className="opening-extensions" aria-hidden="true" />
+        {level > 0 && (!desktop || level > 1) && (
+          <OpeningPlate
+            layer="wide"
+            element={wide}
+            scene="orbit"
+            portrait="phone-orbit"
+            onReady={loaded}
+            onFailed={broken}
+          />
+        )}
+        {level > 0 && desktop && (
+          <OpeningPlate layer="mid" element={mid} scene="approach" onReady={loaded} onFailed={broken} />
         )}
         <OpeningPlate
           layer="near"
@@ -229,14 +461,19 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         <div className="opening-foot">
           <a
             className="scroll-cue"
-            href={end ? "#current-role" : "#ring-reveal"}
+            href={interactive && !end ? "#ring-reveal" : "#current-role"}
             onClick={(event) => {
               if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                 return;
-              const destination = document.getElementById(end ? "current-role" : "ring-reveal");
+              const destination = document.getElementById(
+                interactive && !end ? "ring-reveal" : "current-role",
+              );
               if (!destination) return;
               event.preventDefault();
               prime.current();
+              if (end || !interactive) {
+                document.getElementById("experience-title")?.focus({ preventScroll: true });
+              }
               destination.scrollIntoView({
                 block: "start",
                 behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",

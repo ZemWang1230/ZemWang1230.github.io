@@ -2,6 +2,21 @@
 opening:
   desktopTravel: 1.35
   mobileTravel: 0.9
+  avifQuality: 62
+  # Same diagonal brace in the observation windows. Normalized x, y and window-band width.
+  landmarks:
+    window: [0.4842, 0.5101, 0.770]
+    approach: [0.6248, 0.5867, 0.311]
+    orbit: [0.6608, 0.6099, 0.118]
+    phone-window: [0.3169, 0.4865, 1.125]
+    phone-orbit: [0.6432, 0.5493, 0.124]
+  # Center and apparent radii of the same planet in the source framing (x, y, rx, ry).
+  planet:
+    window: [1.28219, 0.73824, 0.58008, 0.92742]
+    approach: [0.887, 0.609, 0.439, 0.701]
+    orbit: [0.50070, 0.49817, 0.25993, 0.39750]
+    phone-window: [1.432, 0.486, 1.048, 0.484]
+    phone-orbit: [0.49046, 0.49391, 0.33862, 0.16355]
 
 # Physical docking points in the wide and portrait paintings, in percent.
 stations:

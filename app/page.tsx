@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArticleList } from "@/components/ArticleList";
 import { OrbitOpening } from "@/components/OrbitOpening";
-import { OrbitPicture } from "@/components/OrbitPicture";
+import { PortArtwork } from "@/components/PortArtwork";
 import { SiteDrawer } from "@/components/SiteDrawer";
 import { SiteIcon } from "@/components/SiteIcon";
 import { HomePosition, StationEntry } from "@/components/StationEntry";
 import { listArticles } from "@/lib/articles";
 import { currentRole, projects } from "@/lib/experience";
 import { openingSettings } from "@/lib/orbit-config";
+import { avifCandidates, openingDesktopSizes } from "@/lib/opening-camera";
 import { icons } from "@/lib/site-icons";
 import "./orbit.css";
 
@@ -16,9 +17,27 @@ export const viewport = { themeColor: "#0a1116" };
 export default function HomePage() {
   return (
     <div className="orbit-home immersive">
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(max-width: 700px) and (prefers-reduced-motion: no-preference)"
+        imageSrcSet={avifCandidates("phone-window")}
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(min-width: 701px) and (prefers-reduced-motion: no-preference)"
+        imageSrcSet={avifCandidates("window")}
+        imageSizes={openingDesktopSizes}
+        fetchPriority="high"
+      />
       <HomePosition />
       <SiteDrawer immersive />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <OrbitOpening settings={openingSettings} />
         <section
           id="current-role"
@@ -26,7 +45,9 @@ export default function HomePage() {
           aria-labelledby="experience-title"
         >
           <div className="role-label">
-            <h2 id="experience-title">Experience</h2>
+            <h2 id="experience-title" tabIndex={-1}>
+              Experience
+            </h2>
             <p>{currentRole.period}</p>
           </div>
           <div className="role-detail">
@@ -48,12 +69,7 @@ export default function HomePage() {
             >
               <div className="station-art">
                 <StationEntry id={project.id} title={project.title}>
-                  <OrbitPicture
-                    scene={`${project.id}-port`}
-                    lazy
-                    sizes="(max-width: 700px) 174vw, 95vw"
-                    alt={`${project.room} station on the orbital ring`}
-                  />
+                  <PortArtwork id={project.id} room={project.room} />
                 </StationEntry>
               </div>
               <div className="station-copy">

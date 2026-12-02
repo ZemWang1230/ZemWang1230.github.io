@@ -22,8 +22,12 @@ assert.deepEqual(
 for (const slug of slugs) {
   const body = page("articles", slug);
   assert.ok(body.includes('class="article-body"'), `Missing article body: ${slug}`);
-  for (const match of body.matchAll(/<img\b[^>]*?src="(\/articles\/[^"]+)"/g)) {
-    accessSync(join(root, decodeURIComponent(match[1])));
+  for (const [image] of body.matchAll(/<img\b[^>]*>/g)) {
+    const src = image.match(/\bsrc="(\/articles\/[^"]+)"/)?.[1];
+    if (!src) continue;
+    accessSync(join(root, decodeURIComponent(src)));
+    assert.match(image, /\bwidth="[1-9]\d*"/, "Missing article image width: " + src);
+    assert.match(image, /\bheight="[1-9]\d*"/, "Missing article image height: " + src);
   }
 }
 for (const dir of ["articles", "archives", "tags", "series"]) page(dir);
@@ -50,6 +54,8 @@ for (const scene of [
 }
 accessSync(join(root, ".nojekyll"));
 const opening = JSON.parse(readFileSync(join(root, "opening/plates.json"), "utf8"));
+const avif = JSON.parse(readFileSync(join(root, "opening/avif-sources.json"), "utf8"));
+const mobileRooms = JSON.parse(readFileSync(join(root, "opening/room-portraits.json"), "utf8"));
 for (const key of ["window", "approach", "orbit", "phone-window", "phone-orbit"]) {
   assert.ok(
     opening[key]?.width > 0 && opening[key]?.height > 0,
@@ -58,6 +64,27 @@ for (const key of ["window", "approach", "orbit", "phone-window", "phone-orbit"]
   for (const size of ["720", "1280", "full"])
     accessSync(join(root, "opening", key + "-" + size + ".webp"));
   accessSync(join(root, "opening", key + "-fallback.jpg"));
+  accessSync(join(root, "opening/masks", key + ".png"));
+  assert.ok(avif[key].includes(opening[key].width), "Missing full-resolution AVIF: " + key);
+  for (const w of avif[key]) accessSync(join(root, "opening", key + "-" + w + ".avif"));
+}
+for (const variant of ["wide", "phone"])
+  for (const size of ["720", "full"])
+    accessSync(join(root, "opening", "sky-" + variant + "-" + size + ".webp"));
+for (const name of [
+  "window-edge",
+  "approach-edge",
+  "phone-window-edge",
+  "approach-arms",
+  "orbit-arms",
+  "phone-orbit-arms",
+]) {
+  accessSync(join(root, "opening/masks", name + ".png"));
+}
+for (const { id } of projects) {
+  assert.ok(mobileRooms[id]?.width >= 1170, "Missing 3x portrait interior: " + id);
+  for (const suffix of ["720.webp", "full.webp", "fallback.jpg"])
+    accessSync(join(root, "opening", id + "-room-phone-" + suffix));
 }
 assert.ok(home.includes("/opening/window-"), "Opening artwork missing from initial HTML");
 console.log(

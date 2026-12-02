@@ -1,4 +1,5 @@
 import type { ReactEventHandler } from "react";
+import portraits from "@/public/opening/room-portraits.json";
 
 function candidates(name: string) {
   const base = "/orbit/" + name + "-";
@@ -32,8 +33,28 @@ export function OrbitPicture({
   onError?: ReactEventHandler<HTMLImageElement>;
 }) {
   const jpeg = (key: string) => "/orbit/" + key + "-fallback.jpg";
+  const room = scene.endsWith("-room") ? scene.slice(0, -5) : "";
+  const roomArt = Object.hasOwn(portraits, room) ? portraits[room as keyof typeof portraits] : null;
+  const roomBase = "/opening/" + room + "-room-phone-";
   return (
     <picture className={className}>
+      {roomArt && (
+        <>
+          {!fallbackOnly && (
+            <source
+              type="image/webp"
+              media="(max-width: 700px) and (orientation: portrait)"
+              srcSet={roomBase + "720.webp 720w, " + roomBase + "full.webp " + roomArt.width + "w"}
+              sizes="max(100vw, 49svh)"
+            />
+          )}
+          <source
+            type="image/jpeg"
+            media="(max-width: 700px) and (orientation: portrait)"
+            srcSet={roomBase + "fallback.jpg"}
+          />
+        </>
+      )}
       {portrait && (
         <>
           {!fallbackOnly && (
@@ -54,7 +75,7 @@ export function OrbitPicture({
         height={724}
         alt={alt}
         loading={lazy ? "lazy" : "eager"}
-        fetchPriority={priority ? "high" : "auto"}
+        fetchPriority={priority ? "high" : lazy ? "low" : "auto"}
         decoding="async"
         onLoad={onLoad}
         onError={onError}

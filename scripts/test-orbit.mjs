@@ -4,6 +4,13 @@ import { once } from "node:events";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
+import {
+  inspectOpeningFrames,
+  inspectControls,
+  inspectReadingAndSearch,
+  inspectSearchRetry,
+  inspectStationHandoffs,
+} from "./check-interactions.mjs";
 
 const checks = [];
 const engine = process.env.ORBIT_BROWSER === "webkit" ? webkit : chromium;
@@ -87,7 +94,9 @@ try {
         phone,
       );
       assert.ok(
-        !requests.some((url) => /-room-(720|1280|full)\.webp/.test(url)),
+        !requests.some((url) =>
+          /-room-(?:phone-)?(720|1280|full|fallback)\.(?:webp|jpg|avif)/.test(url),
+        ),
         "Homepage requested an interior",
       );
 
@@ -188,11 +197,11 @@ try {
         }
       }
       const lux = map.getByRole("link", { name: "Enter LuxRWA", exact: true });
-      await page.route("**/orbit/luxrwa-room-*.webp", (r) => r.abort());
+      await page.route("**/luxrwa-room-*.webp", (r) => r.abort());
       await lux.focus();
       await lux.press("Enter");
       await page.getByText("Station image unavailable.").waitFor();
-      await page.unroute("**/orbit/luxrwa-room-*.webp");
+      await page.unroute("**/luxrwa-room-*.webp");
       await page.getByRole("button", { name: "Retry image" }).click();
       await page.locator(".interior-ready .room-front img").waitFor();
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
@@ -221,7 +230,10 @@ try {
       const anchor = page.locator('[id="滑点问题"]');
       const box = await anchor.boundingBox();
       assert.ok(box && box.y >= 0 && box.y < 240, "Article deep link missed heading");
-      assert.ok(!requests.some((url) => url.includes("/orbit/")), "Reading route requested scene art");
+      assert.ok(
+        !requests.some((url) => /\/(orbit|opening)\//.test(url)),
+        "Reading route requested scene art",
+      );
       const colors = () =>
         page
           .locator(".article-body")
@@ -293,6 +305,23 @@ try {
     } finally {
       await context.close();
     }
+  }
+  await inspectOpeningFrames(browser, baseURL);
+  await inspectControls(browser, baseURL, engine === chromium);
+  const detailed = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  try {
+    const page = await detailed.newPage();
+    await inspectStationHandoffs(page);
+    await inspectReadingAndSearch(page);
+    await inspectSearchRetry(detailed, baseURL);
+  } finally {
+    await detailed.close();
   }
   console.log(
     engine.name() +

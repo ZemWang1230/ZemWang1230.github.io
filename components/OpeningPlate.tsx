@@ -1,21 +1,47 @@
 "use client";
-
 import { useState, type RefObject } from "react";
 import plates from "@/public/opening/plates.json";
+import {
+  avifCandidates,
+  openingDesktopSizes,
+  type CameraLayer,
+  type OpeningArt,
+} from "@/lib/opening-camera";
 
-export type OpeningArt = keyof typeof plates;
-export type CameraLayer = "near" | "mid" | "wide";
-
-function sources(key: OpeningArt) {
-  const { width } = plates[key];
-  const options = new Map<number, string>([
+function Sources({
+  art,
+  media,
+  sizes,
+  tier,
+}: {
+  art: OpeningArt;
+  media?: string;
+  sizes: string;
+  tier: number;
+}) {
+  const base = "/opening/" + art + "-",
+    width = plates[art].width;
+  const webp = new Map<number, string>([
     [Math.min(720, width), "720"],
     [Math.min(1280, width), "1280"],
     [width, "full"],
   ]);
-  return [...options]
-    .map(([pixels, version]) => "/opening/" + key + "-" + version + ".webp " + pixels + "w")
-    .join(", ");
+  return (
+    <>
+      {tier === 0 && (
+        <source type="image/avif" media={media} sizes={sizes} srcSet={avifCandidates(art)} />
+      )}
+      {tier <= 1 && (
+        <source
+          type="image/webp"
+          media={media}
+          sizes={sizes}
+          srcSet={[...webp].map(([w, k]) => base + k + ".webp " + w + "w").join(", ")}
+        />
+      )}
+      {media && <source type="image/jpeg" media={media} srcSet={base + "fallback.jpg"} />}
+    </>
+  );
 }
 
 export function OpeningPlate({
@@ -32,65 +58,43 @@ export function OpeningPlate({
   scene: OpeningArt;
   portrait?: OpeningArt;
   priority?: boolean;
-  onReady: (layer: CameraLayer) => void;
+  onReady: (layer: CameraLayer, src: string) => void;
   onFailed: (layer: CameraLayer) => void;
 }) {
-  const [backup, setBackup] = useState(false);
-  const reduce = "(prefers-reduced-motion: reduce)";
-  const phone = "(max-width: 700px)";
-  const fallback = (name: OpeningArt) => "/opening/" + name + "-fallback.jpg";
+  const [tier, setTier] = useState(0);
+  const reduce = "(prefers-reduced-motion: reduce)",
+    phone = "(max-width: 700px)";
   return (
     <picture className={"opening-" + layer} ref={element}>
       {layer === "near" && (
         <>
-          {!backup && (
-            <source
-              type="image/webp"
-              media={reduce + " and " + phone}
-              srcSet={sources("phone-orbit")}
-              sizes="100vw"
-            />
-          )}
-          <source type="image/jpeg" media={reduce + " and " + phone} srcSet={fallback("phone-orbit")} />
-          {!backup && (
-            <source type="image/webp" media={reduce} srcSet={sources("orbit")} sizes="100vw" />
-          )}
-          <source type="image/jpeg" media={reduce} srcSet={fallback("orbit")} />
+          <Sources art="phone-orbit" media={reduce + " and " + phone} sizes="100vw" tier={tier} />
+          <Sources art="orbit" media={reduce} sizes="100vw" tier={tier} />
         </>
       )}
-      {portrait && (
-        <>
-          {!backup && (
-            <source
-              type="image/webp"
-              media={phone}
-              srcSet={sources(portrait)}
-              sizes="max(100vw, 48svh)"
-            />
-          )}
-          <source type="image/jpeg" media={phone} srcSet={fallback(portrait)} />
-        </>
-      )}
-      {!backup && <source type="image/webp" srcSet={sources(scene)} sizes="max(100vw, 160svh)" />}
+      {portrait && <Sources art={portrait} media={phone} sizes="100vw" tier={tier} />}
+      <Sources art={scene} sizes={layer === "wide" ? "100vw" : openingDesktopSizes} tier={tier} />
       <img
-        src={fallback(scene)}
+        src={"/opening/" + scene + "-fallback.jpg"}
         alt=""
         width={plates[scene].width}
         height={plates[scene].height}
         decoding="async"
         fetchPriority={priority ? "high" : "low"}
         onLoad={async (event) => {
-          const image = event.currentTarget,
-            url = image.currentSrc;
+          const i = event.currentTarget,
+            src = i.currentSrc;
           try {
-            await image.decode();
+            await i.decode();
           } catch {
-            if (!image.complete || !image.naturalWidth) return;
+            if (!i.complete || !i.naturalWidth) return;
           }
-          if (image.isConnected && image.currentSrc === url) onReady(layer);
+          if (i.isConnected && i.currentSrc === src) onReady(layer, src);
         }}
-        onError={() => {
-          if (!backup) setBackup(true);
+        onError={(event) => {
+          const bad = event.currentTarget.currentSrc;
+          if (tier === 0 && bad.endsWith(".avif")) setTier(1);
+          else if (tier < 2 && !bad.endsWith(".jpg")) setTier(2);
           else onFailed(layer);
         }}
       />

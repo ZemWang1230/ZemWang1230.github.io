@@ -1,13 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { projects } from "./experience";
+import type { Landmarks, OpeningArt, PlanetFraming } from "./opening-camera";
 
 // This is the safe YAML reader already used by the Markdown front matter.
 const yaml: { safeLoad(source: string): unknown } = require("js-yaml");
 
 export type MapPoint = [number, number];
 export type StationPosition = { wide: MapPoint; portrait: MapPoint };
-export type OpeningSettings = { desktopTravel: number; mobileTravel: number };
+export type OpeningSettings = {
+  desktopTravel: number;
+  mobileTravel: number;
+  landmarks: Landmarks;
+  planet: PlanetFraming;
+};
 
 function record(value: unknown, key: string): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -31,8 +37,49 @@ function point(value: unknown, key: string): MapPoint {
 const config = record(yaml.safeLoad(readFileSync(join(process.cwd(), "config.yaml"), "utf8")), "root");
 const opening = record(config.opening, "opening");
 const stations = record(config.stations, "stations");
+const marks = record(opening.landmarks, "opening.landmarks");
+const landmarks = {} as Landmarks;
+const framing = record(opening.planet, "opening.planet");
+const planet = {} as PlanetFraming;
+for (const name of [
+  "window",
+  "approach",
+  "orbit",
+  "phone-window",
+  "phone-orbit",
+] as const satisfies readonly OpeningArt[]) {
+  const mark = marks[name],
+    key = "opening.landmarks." + name;
+  if (!Array.isArray(mark) || mark.length !== 3)
+    throw new Error("config.yaml: " + key + " needs [x, y, window-band width]");
+  landmarks[name] = {
+    x: numberIn(mark[0], 0, 1, key),
+    y: numberIn(mark[1], 0, 1, key),
+    band: numberIn(mark[2], 0.01, 2, key),
+  };
+  const disk = framing[name],
+    where = "opening.planet." + name;
+  if (!Array.isArray(disk) || disk.length !== 4)
+    throw Error("config.yaml: " + where + " needs [center x, center y, radius x, radius y]");
+  planet[name] = {
+    x: numberIn(disk[0], -2, 3, where),
+    y: numberIn(disk[1], -2, 3, where),
+    rx: numberIn(disk[2], 0.01, 3, where),
+    ry: numberIn(disk[3], 0.01, 3, where),
+  };
+}
+
+if (
+  landmarks.window.band <= landmarks.approach.band ||
+  landmarks.approach.band <= landmarks.orbit.band ||
+  landmarks["phone-window"].band <= landmarks["phone-orbit"].band
+) {
+  throw new Error("config.yaml: the apparent window-band width must decrease along each opening path");
+}
 
 export const openingSettings: OpeningSettings = {
+  landmarks,
+  planet,
   desktopTravel: numberIn(opening.desktopTravel, 0.25, 4, "opening.desktopTravel"),
   mobileTravel: numberIn(opening.mobileTravel, 0.25, 4, "opening.mobileTravel"),
 };
