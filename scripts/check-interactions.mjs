@@ -432,6 +432,85 @@ export async function inspectFirstPaint(browser, baseURL) {
   }
 }
 
+export async function inspectLateComposition(browser, baseURL) {
+  for (const skyLast of [false, true]) {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    let releaseSky, releasePlate;
+    const sky = new Promise((resolve) => (releaseSky = resolve));
+    const plate = new Promise((resolve) => (releasePlate = resolve));
+    try {
+      await page.route("**/opening/**", async (route) => {
+        const path = new URL(route.request().url()).pathname;
+        if (path.includes("/masks/") || path.includes("/sky-")) await sky;
+        else if (path.includes("/phone-orbit-") && !skyLast) await plate;
+        await route.continue().catch(() => {});
+      });
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => document.querySelector(".scroll-cue").hash === "#ring-reveal");
+      await page.evaluate(() => {
+        const section = document.querySelector(".orbit-opening"),
+          frame = document.querySelector(".opening-frame");
+        scrollTo(0, (section.offsetHeight - frame.clientHeight) * 0.76);
+      });
+      await page.locator(".opening-wide img").waitFor({ state: "attached" });
+      const progress = () =>
+        new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a;
+      if (skyLast) {
+        // A decoded flat plate must still be usable if its optional layers stall.
+        await page.waitForFunction(
+          () =>
+            new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a >
+            0.74,
+        );
+      } else {
+        // Reproduce the public mobile waterfall: all scene files arrive after the fallback deadline.
+        await page.waitForTimeout(2050);
+        assert.equal(await page.evaluate(progress), 0);
+      }
+      if (skyLast) {
+        await page.evaluate(() => {
+          window.sawRecoveryBlend = false;
+          const frame = document.querySelector(".opening-frame");
+          const observer = new MutationObserver(() => {
+            if (frame.classList.contains("recovering-composition")) {
+              window.sawRecoveryBlend = true;
+              observer.disconnect();
+            }
+          });
+          observer.observe(frame, { attributes: true, attributeFilter: ["class"] });
+        });
+      }
+      releaseSky();
+      await page.waitForFunction(
+        () => document.querySelector(".opening-environment img")?.naturalWidth > 0,
+      );
+      releasePlate();
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".opening-wide")?.classList.contains("camera-cutout") &&
+          !document.querySelector(".recovering-composition") &&
+          new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a >
+            0.74,
+      );
+      if (skyLast)
+        assert.ok(
+          await page.evaluate(() => window.sawRecoveryBlend),
+          "Late masks must blend into the stationary scene",
+        );
+    } finally {
+      releaseSky();
+      releasePlate();
+      await context.close();
+    }
+  }
+}
+
 export async function inspectControls(browser, baseURL, chromiumEngine) {
   const ctx = await browser.newContext({
     baseURL,
