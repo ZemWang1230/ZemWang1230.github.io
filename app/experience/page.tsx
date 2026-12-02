@@ -1,6 +1,10 @@
 import { ExperienceField } from "@/components/ExperienceField";
 import { SiteDrawer } from "@/components/SiteDrawer";
-import { chapters, orbitHub, projects } from "@/lib/experience";
+import { currentRole, projects } from "@/lib/experience";
+import { stationPositions } from "@/lib/orbit-config";
+import "../orbit.css";
+
+export const viewport = { themeColor: "#0a1116" };
 
 export const metadata = {
   title: "Experience · Zem Wang",
@@ -8,9 +12,9 @@ export const metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="experience-shell">
-      <SiteDrawer title="Experience" floating />
-      <ExperienceField chapters={chapters} hub={orbitHub} projects={projects} />
+    <div className="experience-shell immersive">
+      <SiteDrawer immersive />
+      <ExperienceField role={currentRole} projects={projects} positions={stationPositions} />
     </div>
   );
 }

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T11:24:36.761Z",
+  "title": "Zem Wang 个人博客设计规范",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "轨道信号琥珀",
+        "canonical": "#eabe7e",
+        "tonalRamp": ["oklch(15% 0.0958 76.1)", "oklch(26% 0.0958 76.1)", "oklch(38% 0.0958 76.1)", "oklch(49% 0.0958 76.1)", "oklch(61% 0.0958 76.1)", "oklch(72% 0.0958 76.1)", "oklch(84% 0.0958 76.1)", "oklch(95% 0.0958 76.1)"]
+      },
+      "space": {
+        "role": "neutral",
+        "displayName": "轨道深蓝黑",
+        "canonical": "#0a1116",
+        "tonalRamp": ["oklch(15% 0.0150 239.8)", "oklch(26% 0.0150 239.8)", "oklch(38% 0.0150 239.8)", "oklch(49% 0.0150 239.8)", "oklch(61% 0.0150 239.8)", "oklch(72% 0.0150 239.8)", "oklch(84% 0.0150 239.8)", "oklch(95% 0.0150 239.8)"]
+      },
+      "space-ink": {
+        "role": "neutral",
+        "displayName": "轨道标题暖白",
+        "canonical": "#f3f1e9",
+        "tonalRamp": ["oklch(15% 0.0108 95.2)", "oklch(26% 0.0108 95.2)", "oklch(38% 0.0108 95.2)", "oklch(49% 0.0108 95.2)", "oklch(61% 0.0108 95.2)", "oklch(72% 0.0108 95.2)", "oklch(84% 0.0108 95.2)", "oklch(95% 0.0108 95.2)"]
+      },
+      "space-muted": {
+        "role": "neutral",
+        "displayName": "轨道说明灰蓝",
+        "canonical": "#b6c1c3",
+        "tonalRamp": ["oklch(15% 0.0125 209.8)", "oklch(26% 0.0125 209.8)", "oklch(38% 0.0125 209.8)", "oklch(49% 0.0125 209.8)", "oklch(61% 0.0125 209.8)", "oklch(72% 0.0125 209.8)", "oklch(84% 0.0125 209.8)", "oklch(95% 0.0125 209.8)"]
+      },
+      "space-line": {
+        "role": "neutral",
+        "displayName": "轨道分隔线",
+        "canonical": "#3a474c",
+        "tonalRamp": ["oklch(15% 0.0188 223.1)", "oklch(26% 0.0188 223.1)", "oklch(38% 0.0188 223.1)", "oklch(49% 0.0188 223.1)", "oklch(61% 0.0188 223.1)", "oklch(72% 0.0188 223.1)", "oklch(84% 0.0188 223.1)", "oklch(95% 0.0188 223.1)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "浅色纸面",
+        "canonical": "#f8f7f2",
+        "tonalRamp": ["oklch(15% 0.0067 97.4)", "oklch(26% 0.0067 97.4)", "oklch(38% 0.0067 97.4)", "oklch(49% 0.0067 97.4)", "oklch(61% 0.0067 97.4)", "oklch(72% 0.0067 97.4)", "oklch(84% 0.0067 97.4)", "oklch(95% 0.0067 97.4)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "浅色正文",
+        "canonical": "#232b30",
+        "tonalRamp": ["oklch(15% 0.0145 235.5)", "oklch(26% 0.0145 235.5)", "oklch(38% 0.0145 235.5)", "oklch(49% 0.0145 235.5)", "oklch(61% 0.0145 235.5)", "oklch(72% 0.0145 235.5)", "oklch(84% 0.0145 235.5)", "oklch(95% 0.0145 235.5)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "浅色次要文字",
+        "canonical": "#515d64",
+        "tonalRamp": ["oklch(15% 0.0188 233.4)", "oklch(26% 0.0188 233.4)", "oklch(38% 0.0188 233.4)", "oklch(49% 0.0188 233.4)", "oklch(61% 0.0188 233.4)", "oklch(72% 0.0188 233.4)", "oklch(84% 0.0188 233.4)", "oklch(95% 0.0188 233.4)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "浅色分隔线",
+        "canonical": "#c9cac4",
+        "tonalRamp": ["oklch(15% 0.0083 114.3)", "oklch(26% 0.0083 114.3)", "oklch(38% 0.0083 114.3)", "oklch(49% 0.0083 114.3)", "oklch(61% 0.0083 114.3)", "oklch(72% 0.0083 114.3)", "oklch(84% 0.0083 114.3)", "oklch(95% 0.0083 114.3)"]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "浅色代码底",
+        "canonical": "#eeeee8",
+        "tonalRamp": ["oklch(15% 0.0080 106.6)", "oklch(26% 0.0080 106.6)", "oklch(38% 0.0080 106.6)", "oklch(49% 0.0080 106.6)", "oklch(61% 0.0080 106.6)", "oklch(72% 0.0080 106.6)", "oklch(84% 0.0080 106.6)", "oklch(95% 0.0080 106.6)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "浅色链接棕",
+        "canonical": "#804b20",
+        "tonalRamp": ["oklch(15% 0.0916 56.7)", "oklch(26% 0.0916 56.7)", "oklch(38% 0.0916 56.7)", "oklch(49% 0.0916 56.7)", "oklch(61% 0.0916 56.7)", "oklch(72% 0.0916 56.7)", "oklch(84% 0.0916 56.7)", "oklch(95% 0.0916 56.7)"]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "深色纸面",
+        "canonical": "#11181d",
+        "tonalRamp": ["oklch(15% 0.0145 239.5)", "oklch(26% 0.0145 239.5)", "oklch(38% 0.0145 239.5)", "oklch(49% 0.0145 239.5)", "oklch(61% 0.0145 239.5)", "oklch(72% 0.0145 239.5)", "oklch(84% 0.0145 239.5)", "oklch(95% 0.0145 239.5)"]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "深色正文",
+        "canonical": "#eef0ea",
+        "tonalRamp": ["oklch(15% 0.0082 121.6)", "oklch(26% 0.0082 121.6)", "oklch(38% 0.0082 121.6)", "oklch(49% 0.0082 121.6)", "oklch(61% 0.0082 121.6)", "oklch(72% 0.0082 121.6)", "oklch(84% 0.0082 121.6)", "oklch(95% 0.0082 121.6)"]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "深色次要文字",
+        "canonical": "#b5c1c3",
+        "tonalRamp": ["oklch(15% 0.0136 208.8)", "oklch(26% 0.0136 208.8)", "oklch(38% 0.0136 208.8)", "oklch(49% 0.0136 208.8)", "oklch(61% 0.0136 208.8)", "oklch(72% 0.0136 208.8)", "oklch(84% 0.0136 208.8)", "oklch(95% 0.0136 208.8)"]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "深色分隔线",
+        "canonical": "#3e4b51",
+        "tonalRamp": ["oklch(15% 0.0195 227.5)", "oklch(26% 0.0195 227.5)", "oklch(38% 0.0195 227.5)", "oklch(49% 0.0195 227.5)", "oklch(61% 0.0195 227.5)", "oklch(72% 0.0195 227.5)", "oklch(84% 0.0195 227.5)", "oklch(95% 0.0195 227.5)"]
+      },
+      "code-bg-dark": {
+        "role": "neutral",
+        "displayName": "深色代码底",
+        "canonical": "#1c282e",
+        "tonalRamp": ["oklch(15% 0.0200 230.0)", "oklch(26% 0.0200 230.0)", "oklch(38% 0.0200 230.0)", "oklch(49% 0.0200 230.0)", "oklch(61% 0.0200 230.0)", "oklch(72% 0.0200 230.0)", "oklch(84% 0.0200 230.0)", "oklch(95% 0.0200 230.0)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "首屏署名",
+        "purpose": "首页舷窗上的 Zem Wang。"
+      },
+      "headline": {
+        "displayName": "阅读标题",
+        "purpose": "文章与目录的页标题。"
+      },
+      "body": {
+        "displayName": "文章正文",
+        "purpose": "中英文段落和技术说明。"
+      },
+      "label": {
+        "displayName": "等宽标注",
+        "purpose": "日期、职位期间与站点序号。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-panel",
+        "value": "0 16px 70px rgb(3 10 14 / 0.22)",
+        "purpose": "将浮动搜索面板与背后内容分开。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "map-approach",
+        "value": "680ms cubic-bezier(0.16, 0.71, 0.22, 1)",
+        "purpose": "点选后以站标的落点为中心推近全环。"
+      },
+      {
+        "name": "interior-enter",
+        "value": "opacity 0.42s ease, transform 0.74s cubic-bezier(0.18, 0.67, 0.23, 1)",
+        "purpose": "独立舱内图片载入后显现，并从轻微放大回到原始构图。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max-width",
+        "value": "700px"
+      },
+      {
+        "name": "touch-landscape-max-height",
+        "value": "500px"
+      },
+      {
+        "name": "inline-toc-max-width",
+        "value": "1399px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "导航按钮",
+      "kind": "button",
+      "refersTo": "menu-button",
+      "description": "固定页头内打开导航的图标按钮，键盘聚焦时显示当前主题的轮廓线。",
+      "html": "<button type=\"button\" class=\"ds-menu\" aria-label=\"Open navigation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" color=\"currentColor\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 5L20 5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path><path d=\"M4 12L20 12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path><path d=\"M4 19L20 19\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path></svg></button>",
+      "css": ".ds-menu { display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; cursor: pointer; color: var(--chrome-ink, var(--ink, #232b30)); background: transparent; } .ds-menu:hover { background: var(--control, var(--code-bg, #eeeee8)); } .ds-menu:focus-visible { outline: 2px solid var(--chrome-highlight, var(--accent, #804b20)); outline-offset: 4px; }"
+    },
+    {
+      "name": "搜索输入框",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "主题面板中使用透明输入框，输入焦点以底部强调线标出。",
+      "html": "<div class=\"ds-search-bar\"><label class=\"ds-field\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" color=\"currentColor\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path></svg><input type=\"search\" aria-label=\"Search query\" placeholder=\"Search the site\"></label></div>",
+      "css": ".ds-search-bar { display: flex; padding-right: 8px; border-bottom: 1px solid var(--chrome-line, var(--line, #c9cac4)); background: var(--chrome-bg, var(--paper, #f8f7f2)); } .ds-field { display: flex; flex: 1; align-items: center; gap: 12px; min-height: 62px; min-width: 0; padding: 0 18px; color: var(--chrome-dim, var(--muted, #515d64)); } .ds-field input { border: 0; background: transparent; outline: none; width: 100%; min-width: 0; padding: 12px 0; color: var(--chrome-ink, var(--ink, #232b30)); font: 16px var(--font-sans, Geist, sans-serif); } .ds-field input::placeholder { color: var(--chrome-dim, var(--muted, #515d64)); } .ds-field:focus-within { box-shadow: inset 0 -2px var(--chrome-highlight, var(--accent, #804b20)); }"
+    },
+    {
+      "name": "首页进站链接",
+      "kind": "custom",
+      "refersTo": "station-entry",
+      "description": "外港说明下的文字链接直接打开该项目的舱内镜头。",
+      "html": "<div class=\"ds-station-entry-surface\"><a class=\"ds-entry\" href=\"/experience/#htp\" aria-label=\"Enter HashKey Trading Platform station\">Enter station <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" color=\"currentColor\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path></svg></a></div>",
+      "css": ".ds-station-entry-surface { background: var(--space, #0a1116); color: var(--space-ink, #f3f1e9); font-family: var(--font-sans, Geist, sans-serif); } .ds-entry { box-sizing: border-box; display: inline-flex; align-items: center; gap: 18px; min-height: 44px; padding: 2px 0; color: inherit; border-bottom: 1px solid #a48f72; text-decoration: none; font-size: 14px; font-weight: 500; } .ds-entry svg { color: var(--signal, #eabe7e); transition: transform 0.18s ease-out; } .ds-entry:hover svg { transform: translate(2px, -2px); } .ds-entry:focus-visible { outline: 2px solid var(--signal, #eabe7e); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-entry svg { transition-duration: 0.001ms; } }"
+    },
+    {
+      "name": "星图站标",
+      "kind": "nav",
+      "refersTo": "beacon-name",
+      "description": "带编号的矩形标牌用引线连接画中的实际停靠点。",
+      "html": "<div class=\"ds-beacon-name-surface\"><a class=\"ds-beacon\" href=\"/experience/#htp\" aria-label=\"Enter HashKey Trading Platform\"><span class=\"ds-name\"><small>01</small>HTP</span></a></div>",
+      "css": ".ds-beacon-name-surface { background: var(--space, #0a1116); color: var(--space-ink, #f3f1e9); font-family: var(--font-sans, Geist, sans-serif); } .ds-beacon-name-surface { padding: 4px 4px 22px; } .ds-beacon { display: inline-block; position: relative; text-decoration: none; } .ds-beacon::after, .ds-beacon::before { content: \"\"; position: absolute; } .ds-beacon::after { left: 50%; top: 100%; height: 18px; width: 1px; background: #e9c691; } .ds-beacon::before { left: calc(50% - 3px); top: calc(100% + 15px); height: 6px; width: 6px; border-radius: 50%; background: #ffdfaa; } .ds-name { display: flex; align-items: center; gap: 7px; box-sizing: border-box; min-height: 44px; padding: 6px 12px; border: 1px solid #abb8b8; color: var(--space-ink, #f3f1e9); background: #101a21f5; font-size: 13px; font-weight: 550; white-space: nowrap; } .ds-name small { color: var(--signal, #eabe7e); font: 11px/1.2 var(--font-mono, \"JetBrains Mono\", monospace); } .ds-beacon:focus-visible { outline: 0; } .ds-beacon:hover .ds-name, .ds-beacon:focus-visible .ds-name { border-color: #ffe3ab; outline: 2px solid var(--signal, #eabe7e); outline-offset: 2px; } @media (max-width: 700px) { .ds-name { gap: 4px; padding-inline: 6px; font-size: 12px; } .ds-name small { font-size: 10px; } }"
+    },
+    {
+      "name": "舱内换站导航",
+      "kind": "nav",
+      "refersTo": "station-switcher",
+      "description": "四个普通链接按首页顺序排列，当前舱室用底线和亮色文字标记。",
+      "html": "<nav class=\"ds-station-switcher-surface ds-switch\" aria-label=\"Switch station\"><a href=\"#htp\"><small>01</small>HTP</a><a href=\"#tradego\"><small>02</small>TRADEGO</a><a href=\"#luxrwa\" aria-current=\"location\"><small>03</small>LUXRWA</a><a href=\"#timelock\"><small>04</small>TIMELOCK</a></nav>",
+      "css": ".ds-station-switcher-surface { background: var(--space, #0a1116); color: var(--space-ink, #f3f1e9); font-family: var(--font-sans, Geist, sans-serif); } .ds-switch { display: flex; flex-wrap: wrap; gap: 4px 18px; border-bottom: 1px solid var(--space-line, #3a474c); } .ds-switch a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; border-bottom: 2px solid transparent; text-decoration: none; font-size: 14px; color: var(--space-muted, #b6c1c3); } .ds-switch small { color: var(--signal, #eabe7e); font: 11px/1.2 var(--font-mono, \"JetBrains Mono\", monospace); } .ds-switch a[aria-current] { border-color: var(--signal, #eabe7e); color: var(--space-ink, #f3f1e9); } .ds-switch a:hover { color: var(--space-ink, #f3f1e9); text-decoration: underline; text-underline-offset: 5px; } .ds-switch a:focus-visible { outline: 2px solid var(--signal, #eabe7e); outline-offset: 4px; } @media (max-width: 700px) { .ds-switch { gap: 2px 10px; justify-content: space-between; } .ds-switch a { font-size: 12px; gap: 3px; } .ds-switch small { font-size: 10px; } } @media (max-width: 370px) { .ds-switch small { display: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "轨道空间站",
+    "overview": "四个项目共用一座环绕蓝色行星的空间站。窗后的人影、码头的起重机和远处的环体交代了尺度。阅读区用单栏文字和细分隔线组织长文。",
+    "keyCharacteristics": [
+      "舷窗和全环各有横幅、竖幅原画，站名和操作提示由网页排版。",
+      "外港与舱内各有独立画面。网页按屏宽选用 WebP 并提供 JPEG 回退。"
+    ],
+    "rules": [
+      {
+        "name": "阅读区跟随系统明暗",
+        "body": "首页文章区、文章正文、归档、系列和标签共用阅读主题。",
+        "section": "colors"
+      },
+      {
+        "name": "站标按画幅定位",
+        "body": "独立星图从完整环体开始。宽幅为 3∶1，竖幅为 934∶1685，每个带编号的站标分别锚定两幅原画的百分比坐标。",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "更换全景图时，分别在横幅和竖幅上核对四个站标的落点。"
+    ],
+    "donts": [
+      "避免让滚动自动触发进舱。读者可绕过星图，从首页的进站链接直接打开项目。"
+    ]
+  }
+}

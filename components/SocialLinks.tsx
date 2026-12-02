@@ -19,7 +19,7 @@ const socials = [
   },
   {
     label: "Telegram",
-    href: "@ZemWangXXX",
+    href: "https://t.me/ZemWangXXX",
     icon: icons.telegram,
   },
 ] as const;

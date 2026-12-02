@@ -156,11 +156,19 @@ export function decodeTaxonomyParam(value: string): string {
   }
 }
 
-export function formatDisplayDate(date: string): string {
-  if (!date) return "";
+function publicationDay(date: string): Date | null {
   const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return date;
+  if (Number.isNaN(parsed.getTime())) return null;
+  // Keep the author's calendar day when a Pages build runs in another time zone.
+  const day = /^(\d{4}-\d{2}-\d{2})(?=T|\s|$)/.exec(date)?.[1];
+  return day ? new Date(day + "T00:00:00Z") : parsed;
+}
+
+export function formatDisplayDate(date: string): string {
+  const parsed = publicationDay(date);
+  if (!parsed) return date;
   return parsed.toLocaleDateString("en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -170,7 +178,7 @@ export function formatDisplayDate(date: string): string {
 export function groupArticlesByYear(articles: ArticleMeta[]): Array<{ year: string; articles: ArticleMeta[] }> {
   const groups = new Map<string, ArticleMeta[]>();
   for (const article of articles) {
-    const year = article.date ? String(new Date(article.date).getFullYear()) : "Unknown";
+    const year = publicationDay(article.date)?.getUTCFullYear().toString() ?? "Unknown";
     const list = groups.get(year) ?? [];
     list.push(article);
     groups.set(year, list);
