@@ -189,6 +189,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       travel = 1,
       requested = 0,
       skipMid = false;
+    let midHandoff: number | null = null;
     let visible =
       root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight;
     let landscape = frame.clientWidth > frame.clientHeight;
@@ -250,14 +251,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     function compositionStatus(): LoadStatus {
       const states = [maskStatus, scenery.current.sky.status, scenery.current.rear.status];
       if (states.includes("failed")) return "failed";
-      const progress = clamp((scrollY - top) / travel);
-      if (
-        planes.near.art === "phone-window" &&
-        progress > 0.005 &&
-        progress < 0.89 &&
-        scenery.current.detail.status === "waiting"
-      )
-        return "waiting";
+      // Overscan refines a working foreground. Its transfer never changes the
+      // depth order or switches the already decoded globe to a flat exposure.
       return states.includes("waiting") ? "waiting" : "ready";
     }
     function boundCompositionWait() {
@@ -293,7 +288,11 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         skipMid = false;
         bypass = false;
       }
-      if (target > 0.62 && !decoded("mid") && decoded("wide")) skipMid = true;
+      if (skipMid && decoded("mid")) {
+        skipMid = false;
+        if (!compact.matches && display > 0.001 && display < 0.999) midHandoff = time;
+      }
+      if (!compact.matches && target > 0.62 && !decoded("mid") && decoded("wide")) skipMid = true;
       const two = compact.matches || rejected("mid") || skipMid;
       const split = cameraShot(planes, 0, two, compact.matches).split;
       if (holding) {
@@ -361,6 +360,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         bypass = false;
       }
       const shot = cameraShot(planes, display, two, compact.matches);
+      const levelMix = midHandoff === null ? 1 : ease(time - midHandoff, 0, 180);
+      if (levelMix === 1) midHandoff = null;
+      const previousLevels =
+        midHandoff === null ? null : cameraShot(planes, display, true, compact.matches);
       const nearest = shot.t < 0.5 ? shot.detail.layer : shot.exterior.layer;
       if (decoded(nearest)) previousStill = urls.current[nearest];
       // The first and last stops use the actual opaque painting, including the edge of the hull.
@@ -416,9 +419,20 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       for (const name of ["wide", "mid", "near"] as const) {
         const el = refs[name].current;
         if (!el) continue;
-        const pose =
+        const current =
           name === shot.detail.layer ? shot.detail : name === shot.exterior.layer ? shot.exterior : null;
-        const alpha = pose && !rejected(name) && (name === "near" || decoded(name)) ? pose.opacity : 0;
+        const prior =
+          previousLevels &&
+          (name === previousLevels.detail.layer
+            ? previousLevels.detail
+            : name === previousLevels.exterior.layer
+              ? previousLevels.exterior
+              : null);
+        const pose = current ?? prior;
+        const weight = previousLevels
+          ? (prior?.opacity ?? 0) * (1 - levelMix) + (current?.opacity ?? 0) * levelMix
+          : (current?.opacity ?? 0);
+        const alpha = !rejected(name) && (name === "near" || decoded(name)) ? weight : 0;
         el.style.opacity = String(alpha);
         if (!pose || alpha === 0) continue;
         const plane = planes[name];
@@ -446,7 +460,12 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       }
       if (rail.current) rail.current.style.transform = "scaleX(" + display + ")";
       destination(target > 0.96);
-      if (Math.abs(available - display) > 0.0001 || coverage > 0 || (showDetail && detailMix < 1)) {
+      if (
+        Math.abs(available - display) > 0.0001 ||
+        coverage > 0 ||
+        midHandoff !== null ||
+        (showDetail && detailMix < 1)
+      ) {
         lastTime = time;
         frameId = requestAnimationFrame(paint);
       } else lastTime = 0;
@@ -480,6 +499,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         layoutPoster.current.style.backgroundImage = 'url("' + previousStill + '")';
         frame.classList.add("holding-layout");
         skipMid = false;
+        midHandoff = null;
       }
       planes = nextPlanes;
       setDesktop(!compact.matches);
@@ -503,7 +523,11 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       clearTimeout(idle);
       idle = setTimeout(() => prepare(), 380);
     }
-    const intent = () => prepare();
+    const intent = () => {
+      if (planes.near.art === "phone-window" && !reduce.matches && (scrollY - top) / travel < 0.89)
+        setRequestedDetail(true);
+      prepare();
+    };
     wake.current = request;
     prime.current = intent;
     const size = new ResizeObserver(measure);

@@ -745,3 +745,92 @@ export async function inspectCameraRotation(browser, baseURL) {
     await ctx.close();
   }
 }
+
+// A reader can enter at the complete ring and travel back toward a finer level
+// before its photo arrives. Resolution must never drive the physical camera.
+export async function inspectLateDetail(browser, baseURL) {
+  for (const phone of [true, false]) {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: phone,
+      hasTouch: phone,
+      deviceScaleFactor: 2,
+    });
+    const p = await context.newPage();
+    let release;
+    const gate = new Promise((r) => (release = r));
+    try {
+      await p.route(
+        phone ? "**/opening/front-phone-detail-*" : "**/opening/approach-*",
+        async (route) => {
+          await gate;
+          await route.continue().catch(() => {});
+        },
+      );
+      await p.goto("/#ring-reveal", { waitUntil: "domcontentloaded" });
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".opening-wide img")?.naturalWidth > 0 &&
+          new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a >
+            0.999,
+      );
+      const stop = phone ? 0.45 : 0.65,
+        selector = phone ? ".opening-front-detail" : ".opening-mid";
+      await p.evaluate((t) => {
+        const s = document.querySelector(".orbit-opening"),
+          frame = document.querySelector(".opening-frame");
+        scrollTo(0, (s.offsetHeight - frame.clientHeight) * t);
+      }, stop);
+      await p.waitForFunction(
+        (t) =>
+          Math.abs(
+            new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a - t,
+          ) < 0.002,
+        stop,
+      );
+      await p.waitForFunction(
+        () =>
+          document.querySelector(".opening-planet img")?.naturalWidth > 0 &&
+          document.querySelector(".opening-rear img")?.naturalWidth > 0,
+      );
+      assert.equal(
+        await p.locator(".opening-planet").evaluate((el) => getComputedStyle(el).opacity),
+        "1",
+        "Pending detail turned off the ready planetary composition",
+      );
+      const before = await p.locator(".opening-planet").boundingBox();
+      await p.evaluate((selector) => {
+        window.observedResolutionRamp = false;
+        const el = document.querySelector(selector);
+        const observer = new MutationObserver(() => {
+          const opacity = Number(getComputedStyle(el).opacity);
+          if (opacity > 0.005 && opacity < 0.22) {
+            window.observedResolutionRamp = true;
+            observer.disconnect();
+          }
+        });
+        observer.observe(el, { attributes: true, attributeFilter: ["style"] });
+      }, selector);
+      release();
+      await p.waitForFunction(
+        (selector) => Number(getComputedStyle(document.querySelector(selector)).opacity) > 0.25,
+        selector,
+      );
+      assert.ok(
+        await p.evaluate(() => window.observedResolutionRamp),
+        "The arriving photo switched in one frame",
+      );
+      const after = await p.locator(".opening-planet").boundingBox();
+      assert.ok(
+        before &&
+          after &&
+          ["x", "y", "width", "height"].every((k) => Math.abs(before[k] - after[k]) < 0.6),
+        "A stationary detail handoff changed the planetary camera",
+      );
+    } finally {
+      release();
+      await context.close();
+    }
+  }
+}

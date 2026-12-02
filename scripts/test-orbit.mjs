@@ -9,6 +9,7 @@ import {
   inspectCameraRotation,
   inspectFirstPaint,
   inspectLateComposition,
+  inspectLateDetail,
   inspectControls,
   inspectReadingAndSearch,
   inspectSearchRetry,
@@ -331,6 +332,7 @@ try {
   await inspectCameraRotation(browser, baseURL);
   await inspectFirstPaint(browser, baseURL);
   await inspectLateComposition(browser, baseURL);
+  await inspectLateDetail(browser, baseURL);
   await inspectControls(browser, baseURL, engine === chromium);
   const detailed = await browser.newContext({
     baseURL,
