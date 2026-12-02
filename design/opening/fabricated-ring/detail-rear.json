@@ -1,0 +1,114 @@
+{
+  "wide": {
+    "camera": "orbit",
+    "file": "detail-rear-wide.png",
+    "sourceFrame": [
+      2880,
+      1801
+    ],
+    "bbox": [
+      165,
+      653,
+      2624,
+      304
+    ],
+    "bboxConvention": "left, top, width, height in original camera pixels",
+    "scale": 2,
+    "size": [
+      5248,
+      608
+    ],
+    "bytes": 1444940,
+    "sha256": "f09b3e5f3f31d288748e589e7516ef248ecd1464e0441bf498390bf32dcdf61f",
+    "sourceMasterSha256": "8a38f56d874a1918eb1e8c8784d053d9720799206aad346cc99cf4c9ee513055",
+    "rendererSha256": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
+    "sampling": "Independent perspective ray tracing of the rear mesh at 80 samples per output pixel; same camera and light as r2.",
+    "renderArgs": [
+      "--camera",
+      "orbit",
+      "--half",
+      "rear",
+      "--scale",
+      "2",
+      "--crop",
+      "330",
+      "1306",
+      "5248",
+      "608"
+    ],
+    "checks": {
+      "alphaBBoxInStrip": [
+        4,
+        6,
+        5243,
+        603
+      ],
+      "downsampledAlphaIoUWithNative": 0.997392,
+      "structuralTrackAlphaSupport": {
+        "neutralAxis": 1.0,
+        "upperOuterBead": 1.0,
+        "upperInnerBead": 1.0,
+        "lowerOuterChord": 1.0,
+        "lowerInnerChord": 1.0
+      },
+      "nativeUpsampleHighPassRMS": 5.662,
+      "rayTracedHighPassRMS": 11.475
+    }
+  },
+  "phone": {
+    "camera": "phone-orbit",
+    "file": "detail-rear-phone.png",
+    "sourceFrame": [
+      1344,
+      2912
+    ],
+    "bbox": [
+      136,
+      1328,
+      1107,
+      183
+    ],
+    "bboxConvention": "left, top, width, height in original camera pixels",
+    "scale": 3,
+    "size": [
+      3321,
+      549
+    ],
+    "bytes": 727812,
+    "sha256": "5a7146b3c857bfbc4c3970e4c6f195972acd5f66fcf55877be360d03f8a5b7f0",
+    "sourceMasterSha256": "da7e985eb752c40116f6b9974023c6e08e5c9539cc8dc695a979496133ca5783",
+    "rendererSha256": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
+    "sampling": "Independent perspective ray tracing of the rear mesh at 80 samples per output pixel; same camera and light as r2.",
+    "renderArgs": [
+      "--camera",
+      "phone-orbit",
+      "--half",
+      "rear",
+      "--scale",
+      "3",
+      "--crop",
+      "408",
+      "3984",
+      "3321",
+      "549"
+    ],
+    "checks": {
+      "alphaBBoxInStrip": [
+        9,
+        9,
+        3313,
+        540
+      ],
+      "downsampledAlphaIoUWithNative": 0.992955,
+      "structuralTrackAlphaSupport": {
+        "neutralAxis": 1.0,
+        "upperOuterBead": 1.0,
+        "upperInnerBead": 1.0,
+        "lowerOuterChord": 1.0,
+        "lowerInnerChord": 1.0
+      },
+      "nativeUpsampleHighPassRMS": 2.873,
+      "rayTracedHighPassRMS": 12.778
+    }
+  }
+}

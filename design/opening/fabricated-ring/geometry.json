@@ -1050,7 +1050,7 @@
     }
   },
   "producerSha256": {
-    "render.py": "45c40eff7bb862fdd61d7071a8254ed8aead0b04fc538d5ce6a00755c5041fee",
+    "render.py": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
     "survey.py": "971b1bce868e8f146af6d1d49d609e6f8667fc60688fb6af8a6fea857b231520",
     "alloy-finish.png": "10c3fce5c60202c5b511f396af9ba9e6227053432ff941ba77d248e11df3c694"
   },

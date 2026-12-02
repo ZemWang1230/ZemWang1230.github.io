@@ -344,14 +344,43 @@ export async function inspectOpeningFrames(browser, baseURL) {
         registered.distance < 2 && registered.separated && registered.sky,
         "Unregistered hull or duplicated planetary background: " + JSON.stringify(registered),
       );
+      if (phone) {
+        for (const t of [0.12, 0.28]) {
+          await seek(t);
+          await page.waitForFunction(
+            () =>
+              Number(getComputedStyle(document.querySelector(".opening-front-detail")).opacity) > 0.84,
+          );
+          const coverage = await page.locator(".opening-front-detail").evaluate((el) => {
+            const img = el.querySelector("img"),
+              box = el.getBoundingClientRect();
+            const file = new URL(img.currentSrc).pathname,
+              w = Number(file.match(/-(\d+)\.webp$/)?.[1]);
+            return {
+              left: box.left,
+              right: box.right,
+              w: innerWidth,
+              density: w / (box.width * devicePixelRatio),
+              painted: el.style.backgroundImage.includes(img.currentSrc),
+            };
+          });
+          assert.ok(
+            coverage.painted &&
+              coverage.left < 1 &&
+              coverage.right >= coverage.w - 1 &&
+              coverage.density > 0.74,
+            "The stationary phone viewport exposed blurry station shoulders: " +
+              JSON.stringify(coverage),
+          );
+        }
+      }
       await checkMovingOcclusion(page, seek);
       await seek(0.9);
-      const limbError = await page.locator(".opening-frame").evaluate((frame) => {
-        const sky = frame.querySelector(".opening-environment").getBoundingClientRect();
-        const orbit = frame.querySelector(".opening-wide").getBoundingClientRect();
-        return Math.max(...["x", "y", "width", "height"].map((key) => Math.abs(sky[key] - orbit[key])));
-      });
-      assert.ok(limbError < 2, "Rear trusses missed the planetary limb by " + limbError + "px");
+      const disk = await page.locator(".opening-planet").boundingBox();
+      assert.ok(
+        disk && Math.abs(disk.width - disk.height) < 1,
+        "The camera stretched the photographic disk",
+      );
       await seek(0.26);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => {
@@ -406,16 +435,22 @@ export async function inspectFirstPaint(browser, baseURL) {
     });
     await page.waitForLoadState("networkidle");
     assert.ok(
-      !finished.some((p) => /(?:sky-|rear-|orbit-|approach-)/.test(p)),
+      !finished.some((p) => /(?:earth-|sky-|rear-|front-phone-detail-|orbit-|approach-)/.test(p)),
       "Idle mobile loaded later scenes on an unknown connection",
     );
     await page.locator(".scroll-cue").click();
-    await page.waitForFunction(() =>
-      [".opening-wide img", ".opening-environment img"].every((sel) => {
-        const i = document.querySelector(sel);
-        return i?.complete && i.naturalWidth > 0 && i.currentSrc.includes("phone-");
-      }),
-    );
+    await page.waitForFunction(() => {
+      const orbit = document.querySelector(".opening-wide img"),
+        earth = document.querySelector(".opening-planet img");
+      return (
+        orbit?.complete &&
+        orbit.naturalWidth &&
+        orbit.currentSrc.includes("phone-orbit-") &&
+        earth?.complete &&
+        earth.naturalWidth &&
+        earth.currentSrc.includes("/earth-")
+      );
+    });
     await page.waitForLoadState("networkidle");
     assert.ok(
       !finished.some((p) => /(?:sky|rear)-wide|\/orbit-fallback/.test(p)),
@@ -449,7 +484,7 @@ export async function inspectLateComposition(browser, baseURL) {
     try {
       await page.route("**/opening/**", async (route) => {
         const path = new URL(route.request().url()).pathname;
-        if (path.includes("/masks/") || path.includes("/sky-")) await sky;
+        if (path.includes("/masks/") || path.includes("/earth-")) await sky;
         else if (path.includes("/phone-orbit-") && !skyLast) await plate;
         await route.continue().catch(() => {});
       });
@@ -632,8 +667,9 @@ export async function inspectCameraRotation(browser, baseURL) {
     deviceScaleFactor: 2,
   });
   const page = await ctx.newPage();
-  let release;
+  let release, releaseEarth;
   const gate = new Promise((resolve) => (release = resolve));
+  const earthGate = new Promise((resolve) => (releaseEarth = resolve));
   try {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.evaluate(() => {
@@ -646,6 +682,11 @@ export async function inspectCameraRotation(browser, baseURL) {
         document.querySelector(".opening-wide")?.classList.contains("camera-cutout") &&
         new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a > 0.735,
     );
+    const previousEarth = await page.locator(".opening-planet img").evaluate((img) => img.currentSrc);
+    await page.route(/\/opening\/earth-/, async (route) => {
+      if (route.request().url() !== previousEarth) await earthGate;
+      await route.continue().catch(() => {});
+    });
     await page.route(/\/opening\/(window|orbit)-/, async (route) => {
       await gate;
       await route.continue().catch(() => {});
@@ -686,6 +727,9 @@ export async function inspectCameraRotation(browser, baseURL) {
         s.querySelector(".opening-wide").dataset.matte === "front-orbit"
       );
     });
+    const heldEarth = await page.locator(".opening-planet").evaluate((el) => el.style.backgroundImage);
+    assert.ok(heldEarth.includes(previousEarth), "A pending density upgrade removed the decoded globe");
+    releaseEarth();
     assert.ok(
       await frame.evaluate(
         (s) =>
@@ -696,6 +740,7 @@ export async function inspectCameraRotation(browser, baseURL) {
       "Rotation lost the reader's place",
     );
   } finally {
+    releaseEarth();
     release();
     await ctx.close();
   }

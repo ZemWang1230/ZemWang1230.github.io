@@ -8,10 +8,11 @@ Run from any directory with uv run photograph.py. The source is packaged with
 this file. The result is a straight-alpha disk; the black of space is separate.
 """
 
-from pathlib import Path
 import argparse
 import hashlib
 import json
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
@@ -86,7 +87,7 @@ ATLAS = {
 
 
 def atlas_background(earth, frame, center, radius):
-    size = int(round(2 * radius))
+    size = round(2 * radius)
     disk = earth.resize((size, size), Image.Resampling.LANCZOS)
     sky = Image.new("RGB", frame, SPACE)
     sky.paste(

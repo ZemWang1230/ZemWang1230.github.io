@@ -13,7 +13,7 @@
 .orbit-opening {
   position: relative;
   height: calc(100svh + var(--desktop-travel));
-  background: #080e13;
+  background: #04070a;
 }
 .opening-frame {
   position: sticky;
@@ -872,21 +872,22 @@
 }
 .opening-environment,
 .opening-rear,
+.opening-front-detail,
 .opening-planet {
   opacity: 0;
 }
-.opening-environment img,
-.opening-rear img {
-  object-fit: contain;
-}
-.opening-planet {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
+/* Picture sources select and decode the next density. Paint the last decoded
+   source until that succeeds, including while a phone changes orientation. */
+.opening-environment,
+.opening-rear,
+.opening-front-detail {
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  transform-origin: 0 0;
+}
+.opening-environment img,
+.opening-rear img,
+.opening-front-detail img {
+  opacity: 0;
 }
 .opening-frame .camera-cutout {
   mask-image: var(--subject-matte);
@@ -914,7 +915,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #080e13 center / contain no-repeat;
+  background: #04070a center / contain no-repeat;
   opacity: 0;
   transition: opacity 180ms ease-out;
 }
@@ -930,19 +931,12 @@
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .opening-layout-poster { display: none; }
   .holding-layout .opening-near { opacity: 1 !important; }
-  .opening-environment, .opening-rear, .opening-planet {
+  .opening-environment, .opening-rear, .opening-planet, .opening-front-detail {
     display: none !important;
   }
   .opening-frame .opening-near.camera-cutout {
     mask-image: none;
   }
-}
-
-.opening-environment {
-  mask-image:
-    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
