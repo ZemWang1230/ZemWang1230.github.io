@@ -910,7 +910,26 @@
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
 }
+.opening-layout-poster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #080e13 center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.holding-layout picture,
+.holding-layout .opening-planet,
+.holding-layout .opening-bookend {
+  opacity: 0 !important;
+}
+.holding-layout .opening-layout-poster {
+  opacity: 1;
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce), (scripting: none) {
+  .opening-layout-poster { display: none; }
+  .holding-layout .opening-near { opacity: 1 !important; }
   .opening-environment, .opening-rear, .opening-planet {
     display: none !important;
   }

@@ -622,3 +622,81 @@ export async function inspectControls(browser, baseURL, chromiumEngine) {
     await plain.close();
   }
 }
+
+export async function inspectCameraRotation(browser, baseURL) {
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  const page = await ctx.newPage();
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  try {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      const s = document.querySelector(".orbit-opening"),
+        f = document.querySelector(".opening-frame");
+      scrollTo(0, (s.offsetHeight - f.offsetHeight) * 0.74);
+    });
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".opening-wide")?.classList.contains("camera-cutout") &&
+        new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a > 0.735,
+    );
+    await page.route(/\/opening\/(window|orbit)-/, async (route) => {
+      await gate;
+      await route.continue().catch(() => {});
+    });
+    await page.setViewportSize({ width: 844, height: 390 });
+    const frame = page.locator(".opening-frame");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".opening-frame").classList.contains("holding-layout") &&
+        document.querySelector(".opening-rear img")?.currentSrc.includes("rear-wide") &&
+        document.querySelector(".opening-rear img").naturalWidth > 0,
+    );
+    const poster = await frame.evaluate((s) => {
+      const cover = getComputedStyle(s.querySelector(".opening-layout-poster"));
+      return {
+        opacity: cover.opacity,
+        size: cover.backgroundSize,
+        url: cover.backgroundImage,
+        wide: getComputedStyle(s.querySelector(".opening-wide")).opacity,
+      };
+    });
+    assert.ok(
+      poster.opacity === "1" &&
+        poster.size === "contain" &&
+        poster.url.includes("/phone-") &&
+        poster.wide === "0",
+      "Rotation mixed pictures belonging to different cameras",
+    );
+    release();
+    await page.waitForFunction(() => {
+      const s = document.querySelector(".opening-frame"),
+        i = s.querySelector(".opening-wide img");
+      return (
+        !s.classList.contains("holding-layout") &&
+        i.complete &&
+        i.naturalWidth &&
+        i.currentSrc.includes("/opening/orbit-") &&
+        s.querySelector(".opening-wide").dataset.matte === "front-orbit"
+      );
+    });
+    assert.ok(
+      await frame.evaluate(
+        (s) =>
+          Math.abs(
+            new DOMMatrix(getComputedStyle(s.querySelector(".opening-progress")).transform).a - 0.74,
+          ) < 0.015,
+      ),
+      "Rotation lost the reader's place",
+    );
+  } finally {
+    release();
+    await ctx.close();
+  }
+}

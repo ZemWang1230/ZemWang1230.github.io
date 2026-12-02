@@ -6,6 +6,7 @@ import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
 import {
   inspectOpeningFrames,
+  inspectCameraRotation,
   inspectFirstPaint,
   inspectLateComposition,
   inspectControls,
@@ -327,6 +328,7 @@ try {
     }
   }
   await inspectOpeningFrames(browser, baseURL);
+  await inspectCameraRotation(browser, baseURL);
   await inspectFirstPaint(browser, baseURL);
   await inspectLateComposition(browser, baseURL);
   await inspectControls(browser, baseURL, engine === chromium);

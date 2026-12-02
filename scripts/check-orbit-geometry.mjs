@@ -40,52 +40,106 @@ function median(values) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-// For opposing atmosphere edges the center drops out of their combined diameter.
-// The second harmonic measures the major/minor difference at any orientation.
-// Medians within angular sectors keep a pylon or a cloud gap from becoming the limb.
+// Follow a real brightness drop into dark space, over a generous radial search.
+// A ray with no supported limb is missing data, never a vote for the expected radius.
 function measureGlobe(image, nx, ny, nr) {
   const cx = nx * image.w,
     cy = ny * image.h,
-    r = nr * image.w;
+    r = nr * image.w,
+    step = 0.5,
+    start = r * 0.5;
+  const length = Math.ceil((1.18 * r) / step),
+    profiles = [];
+  for (let deg = 0; deg < 360; deg++) {
+    const t = (deg * Math.PI) / 180,
+      u = Math.cos(t),
+      v = Math.sin(t),
+      row = new Float32Array(length);
+    for (let i = 0; i < length; i++) {
+      const d = start + i * step,
+        x = cx + d * u,
+        y = cy + d * v;
+      row[i] = x >= 0 && y >= 0 && x < image.w && y < image.h ? blue(image, x, y) : NaN;
+    }
+    profiles.push(row);
+  }
   const radii = [];
   for (let deg = 0; deg < 360; deg++) {
-    const theta = (deg * Math.PI) / 180,
-      u = Math.cos(theta),
-      v = Math.sin(theta);
-    let best = -Infinity,
-      edge = r;
-    for (let d = Math.floor(0.933 * r); d <= 1.067 * r; d += 0.5) {
-      const along = (at) => blue(image, cx + at * u, cy + at * v);
-      const gradient = along(d - 2) + along(d - 1.5) - along(d + 2) - along(d + 1.5);
-      if (gradient > best) {
-        best = gradient;
-        edge = d;
+    // The angular median removes isolated stars and small fittings.
+    const row = new Float32Array(length);
+    for (let i = 0; i < length; i++)
+      row[i] = median([-2, -1, 0, 1, 2].map((n) => profiles[(deg + n + 360) % 360][i]));
+    const at = (i, delta) => row[i + Math.round((delta * r) / step)];
+    let edge = NaN,
+      best = 0;
+    for (let i = Math.ceil((0.045 * r) / step); i < length - Math.ceil((0.066 * r) / step); i++) {
+      const outside = (at(i, 0.02) + at(i, 0.04) + at(i, 0.065)) / 3;
+      const inside = (at(i, -0.012) + at(i, -0.023) + at(i, -0.042)) / 3;
+      const drop = at(i, -0.006) - at(i, 0.006);
+      if (!(outside < 43 && inside > outside * 1.35 + 9 && drop > 2)) continue;
+      const score = drop / Math.max(1, outside * 0.14);
+      if (score > best) {
+        best = score;
+        edge = start + i * step;
       }
     }
     radii.push(edge);
   }
-  const axes = [];
-  for (let deg = 0; deg < 180; deg += 5) {
-    const pairs = Array.from({ length: 5 }, (_, i) => radii[deg + i] + radii[deg + i + 180]);
-    axes.push(median(pairs));
+  let sectors = 0;
+  for (let i = 0; i < 360; i += 15) {
+    const support = radii
+      .slice(i, i + 15)
+      .filter((d) => Number.isFinite(d) && Math.abs(d / r - 1) < 0.037);
+    if (support.length >= 8) sectors++;
   }
-  const center = median(axes);
-  const diameters = axes.map((value) => Math.max(center * 0.955, Math.min(center * 1.045, value)));
-  const mean = diameters.reduce((s, n) => s + n, 0) / diameters.length;
+  if (sectors < 16) return Infinity;
+  // Opposing rays cancel small center errors. Uniform sector sampling keeps the
+  // result independent of the direction of the ellipse's major axis.
+  const diameters = [];
+  for (let deg = 0; deg < 180; deg += 5) {
+    const pairs = [];
+    for (let j = 0; j < 5; j++) {
+      const a = radii[deg + j],
+        b = radii[deg + j + 180];
+      if (Math.abs(a / r - 1) < 0.06 && Math.abs(b / r - 1) < 0.06) pairs.push(a + b);
+    }
+    diameters.push(pairs.length ? median(pairs) : NaN);
+  }
+  const observed = diameters.filter(Number.isFinite);
+  if (observed.length < 22) return Infinity;
+  const center = median(observed);
   let a = 0,
     b = 0;
   for (const [i, d] of diameters.entries()) {
+    if (!Number.isFinite(d)) continue;
     const phi = (2 * (i * 5 + 2) * Math.PI) / 180;
-    a += (d - mean) * Math.cos(phi);
-    b += (d - mean) * Math.sin(phi);
+    a += (d - center) * Math.cos(phi);
+    b += (d - center) * Math.sin(phi);
   }
-  const amplitude = (2 * Math.hypot(a, b)) / diameters.length;
-  return (mean + amplitude) / (mean - amplitude);
+  const amplitude = (2 * Math.hypot(a, b)) / observed.length;
+  return (center + amplitude) / (center - amplitude);
+}
+
+function stretchVertically(image, cy, scale) {
+  const data = Buffer.allocUnsafe(image.data.length),
+    stride = 4 * image.w;
+  for (let y = 0; y < image.h; y++) {
+    const from = Math.round(cy + (y - cy) / scale) * stride;
+    image.data.copy(data, y * stride, from, from + stride);
+  }
+  return { ...image, data };
 }
 
 export async function checkOrbitGeometry(root) {
   for (const [file, x, y, r] of globes) {
-    const ratio = measureGlobe(await raster(join(root, file), 900), x, y, r);
+    const image = await raster(join(root, file), 900);
+    const ratio = measureGlobe(image, x, y, r);
+    assert.ok(Number.isFinite(ratio), file + ": too few sectors contain a supported planetary limb");
+    if (file.includes("ring-portrait"))
+      assert.ok(
+        measureGlobe(stretchVertically(image, y * image.h, 1.5), x, y, r) > 1.1,
+        "The limb detector missed a vertically stretched star map",
+      );
     assert.ok(ratio < 1.012, `${file}: measured planetary major/minor ratio ${ratio.toFixed(4)}`);
   }
   for (const [layout, scene, nativeW, cx, cy, a, s, b] of tracks) {

@@ -63,7 +63,7 @@ export function OpeningPlate({
   portrait?: OpeningArt;
   priority?: boolean;
   onReady: (layer: CameraLayer, src: string) => void;
-  onFailed: (layer: CameraLayer) => void;
+  onFailed: (layer: CameraLayer, src: string) => void;
 }) {
   const [tier, setTier] = useState(0);
   const failedCandidate = useCallback(
@@ -71,7 +71,7 @@ export function OpeningPlate({
       const file = src.split("?", 1)[0];
       if (file.endsWith(".avif")) setTier((current) => Math.max(current, 1));
       else if (file.endsWith(".webp")) setTier(2);
-      else if (src) onFailed(layer);
+      else if (src) onFailed(layer, src);
     },
     [layer, onFailed],
   );

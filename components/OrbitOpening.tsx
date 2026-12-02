@@ -115,14 +115,14 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
   const sky = useRef<HTMLPictureElement>(null),
     rear = useRef<HTMLPictureElement>(null);
   const globe = useRef<HTMLDivElement>(null);
-  const contextPlate = useRef<HTMLDivElement>(null);
+  const contextPlate = useRef<HTMLDivElement>(null),
+    layoutPoster = useRef<HTMLDivElement>(null);
   const urls = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
   const scenery = useRef<Record<Scenery, { status: LoadStatus; src: string }>>({
     sky: { status: "waiting", src: "" },
     rear: { status: "waiting", src: "" },
   });
-  const ready = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
-  const failed = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
+  const failed = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
   const wake = useRef<() => void>(() => {}),
     prime = useRef<() => void>(() => {});
   const [level, setLevel] = useState(0),
@@ -142,6 +142,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       }
     ).connection;
     const refs = { near, mid, wide };
+    let holding = false,
+      previousStill = "";
     let frameId = 0,
       lastTime = 0,
       display = 0,
@@ -165,6 +167,16 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       maskStatus: LoadStatus = "waiting",
       bypass = false,
       recoverAt: number | null = null;
+    function decoded(layer: CameraLayer) {
+      return !rejected(layer) && urls.current[layer].includes("/opening/" + planes[layer].art + "-");
+    }
+    function rejected(layer: CameraLayer) {
+      return failed.current[layer].includes("/opening/" + planes[layer].art + "-");
+    }
+    function endLayoutHold() {
+      holding = false;
+      frame.classList.remove("holding-layout");
+    }
     function prepareMattes() {
       const mode = planes.near.art + (compact.matches ? "2" : "3");
       if (maskMode === mode) return;
@@ -230,15 +242,43 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         skipMid = false;
         bypass = false;
       }
-      if (target > 0.62 && !ready.current.mid && ready.current.wide) skipMid = true;
-      const two = compact.matches || failed.current.mid || skipMid;
+      if (target > 0.62 && !decoded("mid") && decoded("wide")) skipMid = true;
+      const two = compact.matches || rejected("mid") || skipMid;
       const split = cameraShot(planes, 0, two).split;
+      if (holding) {
+        const wanted = cameraShot(planes, target, two);
+        const required = [wanted.detail, wanted.exterior].filter((p) => p.opacity > 0.001);
+        const settled = (layer: CameraLayer) => {
+          const img = refs[layer].current?.querySelector("img");
+          return (
+            decoded(layer) &&
+            img?.complete &&
+            img.naturalWidth > 0 &&
+            img.currentSrc === urls.current[layer]
+          );
+        };
+        // A newly selected picture may still display the previous aspect ratio.
+        // Keep the old complete exposure contained until the right candidates decode.
+        if (required.some((p) => !settled(p.layer) && !rejected(p.layer))) {
+          destination(target > 0.96);
+          return;
+        }
+        if (required.some((p) => rejected(p.layer))) {
+          const fallback = (["near", "mid", "wide"] as const).find(settled);
+          if (!fallback) {
+            destination(target > 0.96);
+            return;
+          }
+          display = { near: 0, mid: split, wide: 1 }[fallback];
+        }
+        endLayoutHold();
+      }
       let available = target;
-      if (!two && !ready.current.mid) available = 0;
-      if (!ready.current.wide) available = Math.min(available, two ? 0 : split);
-      if (failed.current.near) {
-        if (!two && ready.current.mid) available = Math.max(split, available);
-        else if (ready.current.wide) available = 1;
+      if (!two && !decoded("mid")) available = 0;
+      if (!decoded("wide")) available = Math.min(available, two ? 0 : split);
+      if (rejected("near")) {
+        if (!two && decoded("mid")) available = Math.max(split, available);
+        else if (decoded("wide")) available = 1;
       }
       const status = compositionStatus();
       const composited = status === "ready";
@@ -270,6 +310,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         bypass = false;
       }
       const shot = cameraShot(planes, display, two);
+      const nearest = shot.t < 0.5 ? shot.detail.layer : shot.exterior.layer;
+      if (decoded(nearest)) previousStill = urls.current[nearest];
       // The first and last stops use the actual opaque painting, including the edge of the hull.
       const inTransit = composited && display > 0.001 && display < 0.999;
       // Same sphere texture and transform on both sides of the rear rail. The
@@ -305,8 +347,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         if (!el) continue;
         const pose =
           name === shot.detail.layer ? shot.detail : name === shot.exterior.layer ? shot.exterior : null;
-        const alpha =
-          pose && !failed.current[name] && (name === "near" || ready.current[name]) ? pose.opacity : 0;
+        const alpha = pose && !rejected(name) && (name === "near" || decoded(name)) ? pose.opacity : 0;
         el.style.opacity = String(alpha);
         if (!pose || alpha === 0) continue;
         const plane = planes[name];
@@ -345,17 +386,31 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     function measure() {
       if (!frame.clientWidth || !frame.clientHeight) return;
       const newLandscape = frame.clientWidth > frame.clientHeight;
-      const preserve = newLandscape !== landscape && visible && lastPinned !== null && !reduce.matches;
+      const changingArt = innerWidth <= 700 !== (planes.wide.art === "phone-orbit");
+      const preserve =
+        (newLandscape !== landscape || changingArt) && visible && lastPinned !== null && !reduce.matches;
       landscape = newLandscape;
       top = root.getBoundingClientRect().top + scrollY;
       travel = Math.max(1, root.offsetHeight - frame.clientHeight);
       if (preserve) window.scrollTo(0, top + travel * lastPinned!);
-      planes = cameraPlanes(
+      const nextPlanes = cameraPlanes(
         frame.clientWidth,
         frame.clientHeight,
         innerWidth <= 700,
         settings.landmarks,
       );
+      if (
+        planes.wide.art !== nextPlanes.wide.art &&
+        previousStill &&
+        !reduce.matches &&
+        layoutPoster.current
+      ) {
+        holding = true;
+        layoutPoster.current.style.backgroundImage = 'url("' + previousStill + '")';
+        frame.classList.add("holding-layout");
+        skipMid = false;
+      }
+      planes = nextPlanes;
       if (globe.current) {
         const disk = settings.planet[planes.wide.art];
         globe.current.style.clipPath = `circle(${planes.wide.width * disk.radius}px at ${disk.x * 100}% ${disk.y * 100}%)`;
@@ -364,6 +419,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       setInteractive(!reduce.matches);
       if (requested) prepareMattes();
       if (reduce.matches) {
+        endLayoutHold();
         destination(true);
         display = 0;
       } else request();
@@ -390,7 +446,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       visible = entry.isIntersecting;
       if (visible) {
         measure();
-        if (ready.current.near) ahead();
+        if (decoded("near")) ahead();
       } else {
         cancelAnimationFrame(frameId);
         frameId = 0;
@@ -402,7 +458,6 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     if (image?.complete && image.naturalWidth) {
       // On a cache hit the server-rendered image may finish before React binds onLoad.
       urls.current.near = image.currentSrc;
-      ready.current.near = true;
       ahead();
     }
     image?.addEventListener("load", ahead);
@@ -436,13 +491,11 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
 
   const loaded = (layer: CameraLayer, src: string) => {
     urls.current[layer] = src;
-    ready.current[layer] = true;
-    failed.current[layer] = false;
+    failed.current[layer] = "";
     wake.current();
   };
-  const broken = (layer: CameraLayer) => {
-    failed.current[layer] = true;
-    ready.current[layer] = false;
+  const broken = (layer: CameraLayer, src: string) => {
+    failed.current[layer] = src;
     prime.current();
     wake.current();
   };
@@ -495,6 +548,15 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
           priority
           onReady={loaded}
           onFailed={broken}
+        />
+        <div
+          ref={layoutPoster}
+          className="opening-layout-poster"
+          aria-hidden="true"
+          onTransitionEnd={(event) => {
+            if (!stage.current?.classList.contains("holding-layout"))
+              event.currentTarget.style.backgroundImage = "";
+          }}
         />
         <div className="opening-scrim" />
         <div ref={title} className="opening-identity">
