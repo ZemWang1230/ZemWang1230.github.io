@@ -244,10 +244,16 @@ try {
           ]);
       const light = await colors();
       await page.emulateMedia({ colorScheme: "dark" });
-      const dark = await colors();
-      assert.notDeepEqual(light, dark);
+      const paletteMatches = ([initial, restored]) => {
+        const style = getComputedStyle(document.querySelector(".article-body"));
+        return (
+          (style.color === initial[0]) === restored &&
+          (style.getPropertyValue("--shiki-token-keyword") === initial[1]) === restored
+        );
+      };
+      await page.waitForFunction(paletteMatches, [light, false]);
       await page.emulateMedia({ colorScheme: "light" });
-      assert.deepEqual(await colors(), light);
+      await page.waitForFunction(paletteMatches, [light, true]);
       await page.getByRole("button", { name: "Search", exact: true }).click();
       await page.getByRole("combobox").fill("Solidity");
       await page.locator(".search-group a").first().waitFor();

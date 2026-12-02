@@ -529,8 +529,8 @@
           "height": 450,
           "format": "WebP",
           "quality": 83,
-          "bytes": 73808,
-          "sha256": "dace4e3b3351a1e5b8786c76a246f2b8779b39f6840265b64021e22bf7f06295"
+          "bytes": 69686,
+          "sha256": "9bd9de45f0e633ec7b54a1a14f16429f0eb9509f69d5ea4b24ac26ba36887696"
         },
         {
           "path": "public/opening/approach-1280.webp",
@@ -538,8 +538,8 @@
           "height": 800,
           "format": "WebP",
           "quality": 88,
-          "bytes": 220756,
-          "sha256": "6740fc9139d00c291a3572ceff05e1ced9480735349b8bb482770d750a3ee197"
+          "bytes": 214178,
+          "sha256": "1ec0f1323b612315dd66e7eb3203fb977a265f420aecb808105a5172ce1cf877"
         },
         {
           "path": "public/opening/approach-full.webp",
@@ -547,8 +547,8 @@
           "height": 1801,
           "format": "WebP",
           "quality": 91,
-          "bytes": 783490,
-          "sha256": "ece9da18fb9092eb54403c796a5f6d8fd746471d9389be256648052325c3a1dc"
+          "bytes": 766016,
+          "sha256": "76e4166ef1508f0f4b75c2ebfe81ad892ebe9a5f9afe80fc4cb470c36a9f9c8e"
         },
         {
           "path": "public/opening/approach-fallback.jpg",
@@ -556,8 +556,8 @@
           "height": 600,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 134384,
-          "sha256": "eaf0f5dd86e793dacc8ceb530fb8d7d46deabfd341f62a9fbc2cee6026af9553"
+          "bytes": 129725,
+          "sha256": "ad90f9a7394bfad1adc2874e9abf2c4ff7cf00ef568aed29de8322d871397aeb"
         }
       ],
       "deliveryForeground": "design/opening/registered/approach.png",
@@ -781,8 +781,8 @@
           "height": 450,
           "format": "WebP",
           "quality": 83,
-          "bytes": 48670,
-          "sha256": "59228ed0f76752707d03bda90a0a12331177845c6c2546acae36d9eb7881dfbf"
+          "bytes": 47894,
+          "sha256": "ed771ee15f621de13613061338f1908f4ae19402aed6b80a92cadcab522efa7f"
         },
         {
           "path": "public/opening/orbit-1280.webp",
@@ -790,8 +790,8 @@
           "height": 800,
           "format": "WebP",
           "quality": 88,
-          "bytes": 186248,
-          "sha256": "bfb6667ec2f541eaf25f3349f48cc83aa545931871cf4166ca5013340e18dc78"
+          "bytes": 184334,
+          "sha256": "5f799676e94cdbb65e8c256dbce994ff3328db2bc2adcef7ca17496b4057d11e"
         },
         {
           "path": "public/opening/orbit-full.webp",
@@ -799,8 +799,8 @@
           "height": 1801,
           "format": "WebP",
           "quality": 91,
-          "bytes": 763932,
-          "sha256": "fe247bb9c9618cdecfa69ec5ab2d4187bf78d29422551529168174282634199f"
+          "bytes": 761066,
+          "sha256": "9c7466c67a7a7ae53abd14a7fe8e57f92d745ec1bdbcd830b6252813996f1877"
         },
         {
           "path": "public/opening/orbit-fallback.jpg",
@@ -808,8 +808,8 @@
           "height": 600,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 103470,
-          "sha256": "91965462965ee53cf69f188a289a06c7fff9a1f7e7e63103cbfcc899f94e2b6f"
+          "bytes": 102303,
+          "sha256": "5829b9dbbe5414139532651902f26d60548043f77a9ef538d0bac6ae6448f29e"
         }
       ],
       "deliveryForeground": "design/opening/registered/orbit.png",
@@ -1264,8 +1264,8 @@
           "height": 1560,
           "format": "WebP",
           "quality": 83,
-          "bytes": 90086,
-          "sha256": "ad148fef6ba4937f7bd2cb29bbc49ace225dcbe81b1c66bc67107e7ac7ee738c"
+          "bytes": 89160,
+          "sha256": "e804ecb171dd87fa68759301b123a373e12847785d6c34e7a81621fa10ec7d8f"
         },
         {
           "path": "public/opening/phone-orbit-1280.webp",
@@ -1273,8 +1273,8 @@
           "height": 2773,
           "format": "WebP",
           "quality": 88,
-          "bytes": 272432,
-          "sha256": "a662ea4b9c5fb4e17c3fecd6137548e66a1fa8c953af06678edb7084fec8b900"
+          "bytes": 271014,
+          "sha256": "a39af83ad196eb2cdda3fff4ee7d375a55e9cb1bfad03264ee06da027deeb7b3"
         },
         {
           "path": "public/opening/phone-orbit-full.webp",
@@ -1282,8 +1282,8 @@
           "height": 2912,
           "format": "WebP",
           "quality": 91,
-          "bytes": 361610,
-          "sha256": "041733be9ea4b57b06d328d6153ecaafb82976c23b19170fbcebd3f991ce225c"
+          "bytes": 359902,
+          "sha256": "661372e93125a576d6f926de09df870e23602107afca09ff419742106dc647ad"
         },
         {
           "path": "public/opening/phone-orbit-fallback.jpg",
@@ -1291,8 +1291,8 @@
           "height": 1560,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 128406,
-          "sha256": "bf80a3ab0994bbe46530eb800897f12cfca1841b4bda11564cb52b7c2cbdf50e"
+          "bytes": 128014,
+          "sha256": "61e9046798ab84e0853bc526e449ddfb5a6cd32265bb980256bc5c1b08b3ff21"
         }
       ],
       "deliveryForeground": "design/opening/registered/phone-orbit.png",

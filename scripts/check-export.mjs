@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { accessSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 import { projects } from "../lib/experience.ts";
 import { formatDisplayDate } from "../lib/articles.ts";
 import { articleImagePath, renderMarkdown } from "../lib/markdown.ts";
@@ -95,6 +96,26 @@ for (const { id } of projects) {
   assert.ok(mobileRooms[id]?.width >= 1170, "Missing 3x portrait interior: " + id);
   for (const suffix of ["720.webp", "full.webp", "fallback.jpg"])
     accessSync(join(root, "opening", id + "-room-phone-" + suffix));
+}
+// In the portrait plate the far-side rail disappears behind the blue limb.
+// These cloud patches on either side used to contain two blunt ends of a truss.
+const portraitMatte = join(root, "opening/masks/registered-phone-orbit.png");
+const { width, height } = await sharp(portraitMatte).metadata();
+for (const [x, y, w, h] of [
+  [0.73, 0.47, 0.07, 0.012],
+  [0.2, 0.469, 0.06, 0.017],
+]) {
+  const alpha = await sharp(portraitMatte)
+    .extract({
+      left: Math.floor(x * width),
+      top: Math.floor(y * height),
+      width: Math.floor(w * width),
+      height: Math.floor(h * height),
+    })
+    .extractChannel("alpha")
+    .raw()
+    .toBuffer();
+  assert.ok(!alpha.some((v) => v > 12), "Rear portrait truss extends onto the near side of the planet");
 }
 assert.ok(home.includes("/opening/window-"), "Opening artwork missing from initial HTML");
 console.log(

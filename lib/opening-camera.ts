@@ -96,7 +96,7 @@ export function planetPose(
   const current = framing(outer, shot.exterior);
   // The initial parallax offset vanishes before the outer ring becomes visible.
   // Beyond that point its rear trusses and the planetary limb share one projection.
-  const lock = outer.layer !== "wide" ? 1 : inner.layer === "mid" ? 0.52 : 0.76;
+  const lock = outer.layer !== "wide" ? 1 : inner.layer === "mid" ? 0.52 : 0.62;
   const s = clamp(shot.t / lock),
     residual = (1 - s) * (1 - s * s);
   const sx = (current.rx * Math.pow(start.rx / projectedStart.rx, residual)) / (source.width * base.rx);
