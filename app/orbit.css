@@ -754,6 +754,25 @@
     font-size: 11px;
   }
 }
+@media (max-width: 700px) and (max-height: 690px) {
+  .beacon-tradego {
+    transform: translate(-50%, 18px);
+  }
+  .beacon-tradego::after {
+    top: -18px;
+  }
+  .beacon-tradego::before {
+    top: -21px;
+  }
+}
+@media (pointer: coarse) and (hover: none) and (max-height: 500px) {
+  .orbit-opening {
+    height: calc(100svh + var(--phone-travel));
+  }
+  .opening-mid {
+    display: none;
+  }
+}
 @media (max-width: 370px) {
   .station-switcher small {
     display: none;

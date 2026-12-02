@@ -24,7 +24,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     const root = section.current!;
     const frame = stage.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const phone = matchMedia("(max-width: 700px)");
+    // A rotated handset keeps the two-beat camera path while using the wide painting.
+    const phone = matchMedia(
+      "(max-width: 700px), (pointer: coarse) and (hover: none) and (max-height: 500px)",
+    );
     let raf = 0;
     function paint() {
       raf = 0;

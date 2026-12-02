@@ -245,6 +245,42 @@ try {
       await context.close();
     }
   }
+  for (const viewport of [
+    { width: 844, height: 390 },
+    { width: 320, height: 568 },
+  ]) {
+    const context = await browser.newContext({ baseURL, viewport, isMobile: true, hasTouch: true });
+    try {
+      const page = await context.newPage();
+      await page.goto("/", { waitUntil: "networkidle" });
+      await page.evaluate(() =>
+        scrollTo(0, document.querySelector(".orbit-opening").offsetHeight * 0.42),
+      );
+      await page.locator(".opening-wide img").waitFor();
+      assert.equal(
+        await page.locator(".opening-mid").count(),
+        0,
+        "Handsets keep the two-beat opening when rotated",
+      );
+      await page.goto("/experience/", { waitUntil: "networkidle" });
+      const pointsFit = await page.locator(".atlas-stage").evaluate((el) => {
+        const stage = el.getBoundingClientRect();
+        return [...el.querySelectorAll(".beacon")].every((a) => {
+          const point = a.getBoundingClientRect();
+          return (
+            point.top >= stage.top - 1 &&
+            point.bottom <= stage.bottom + 1 &&
+            point.left >= stage.left - 1 &&
+            point.right <= stage.right + 1
+          );
+        });
+      });
+      assert.ok(pointsFit, "Short viewport clipped a station label");
+      checks.push(viewport.width + "×" + viewport.height);
+    } finally {
+      await context.close();
+    }
+  }
   console.log(
     engine.name() +
       " passed at " +
