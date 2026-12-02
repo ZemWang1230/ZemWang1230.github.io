@@ -6,6 +6,7 @@ import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
 import {
   inspectOpeningFrames,
+  inspectFirstPaint,
   inspectControls,
   inspectReadingAndSearch,
   inspectSearchRetry,
@@ -307,6 +308,7 @@ try {
     }
   }
   await inspectOpeningFrames(browser, baseURL);
+  await inspectFirstPaint(browser, baseURL);
   await inspectControls(browser, baseURL, engine === chromium);
   const detailed = await browser.newContext({
     baseURL,

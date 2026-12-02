@@ -2,6 +2,13 @@ import plates from "@/public/opening/plates.json";
 import avif from "@/public/opening/avif-sources.json";
 
 export type OpeningArt = keyof typeof plates;
+export const subjectMattes: Record<OpeningArt, string> = {
+  window: "window-edge",
+  approach: "registered-approach-edge",
+  orbit: "registered-orbit",
+  "phone-window": "phone-window-edge",
+  "phone-orbit": "registered-phone-orbit",
+};
 export const openingDesktopSizes = "(max-aspect-ratio: 8/5) 160vh, 100vw";
 export function avifCandidates(art: OpeningArt) {
   return avif[art].map((width) => `/opening/${art}-${width}.avif ${width}w`).join(", ");
@@ -62,7 +69,7 @@ export function planetPose(
   marks: PlanetFraming,
   shot: ReturnType<typeof cameraShot>,
 ) {
-  function framing(p: CameraPlane, pose: typeof shot.detail) {
+  function framing(p: CameraPlane, pose: Pick<typeof shot.detail, "x" | "y" | "scale">) {
     const mark = marks[p.art];
     return {
       x: pose.x + p.width * mark.x * pose.scale,
@@ -72,16 +79,31 @@ export function planetPose(
     };
   }
   const source = planes.wide,
-    base = marks[source.art],
-    a = framing(planes[shot.detail.layer], shot.detail),
-    b = framing(planes[shot.exterior.layer], shot.exterior);
-  // Match the exterior's own limb before its rear trusses emerge from behind the planet.
-  const t = ease(shot.t, 0, shot.detail.layer === "mid" ? 0.38 : 0.58);
-  const sx = (a.rx * Math.pow(b.rx / a.rx, t)) / (source.width * base.rx);
-  const sy = (a.ry * Math.pow(b.ry / a.ry, t)) / (source.height * base.ry);
+    base = marks[source.art];
+  const inner = planes[shot.detail.layer],
+    outer = planes[shot.exterior.layer];
+  const start = framing(inner, {
+    x: inner.targetX - inner.pinX,
+    y: inner.targetY - inner.pinY,
+    scale: 1,
+  });
+  const outerScale = inner.band / outer.band;
+  const projectedStart = framing(outer, {
+    x: inner.targetX - outer.pinX * outerScale,
+    y: inner.targetY - outer.pinY * outerScale,
+    scale: outerScale,
+  });
+  const current = framing(outer, shot.exterior);
+  // The initial parallax offset vanishes before the outer ring becomes visible.
+  // Beyond that point its rear trusses and the planetary limb share one projection.
+  const lock = outer.layer !== "wide" ? 1 : inner.layer === "mid" ? 0.52 : 0.76;
+  const s = clamp(shot.t / lock),
+    residual = (1 - s) * (1 - s * s);
+  const sx = (current.rx * Math.pow(start.rx / projectedStart.rx, residual)) / (source.width * base.rx);
+  const sy = (current.ry * Math.pow(start.ry / projectedStart.ry, residual)) / (source.height * base.ry);
   return {
-    x: a.x + (b.x - a.x) * t - source.width * base.x * sx,
-    y: a.y + (b.y - a.y) * t - source.height * base.y * sy,
+    x: current.x + (start.x - projectedStart.x) * residual - source.width * base.x * sx,
+    y: current.y + (start.y - projectedStart.y) * residual - source.height * base.y * sy,
     sx,
     sy,
   };
@@ -96,9 +118,6 @@ export function cameraShot(planes: Record<CameraLayer, CameraPlane>, progress: n
   const from = two || firstLeg ? near : mid;
   const to = two || !firstLeg ? wide : mid;
   const t = clamp(two ? progress : firstLeg ? progress / split : (progress - split) / (1 - split));
-  // Transfer ownership across the hull in screen space. A whole-image dissolve would
-  // project two differently foreshortened masts, access panels and rear trusses at once.
-  const handoff = from.layer === "mid" ? ease(t, 0.12, 0.46) : ease(t, two ? 0.42 : 0.36, 0.77);
   const band = from.band * Math.pow(to.band / from.band, t);
   const pan = ease(t, 0, 1);
   const anchorX = from.targetX + (to.targetX - from.targetX) * pan;
@@ -116,8 +135,7 @@ export function cameraShot(planes: Record<CameraLayer, CameraPlane>, progress: n
   return {
     split,
     t,
-    handoff,
-    detail: pose(from, 1 - ease(t, 0.49, 0.96)),
-    exterior: pose(to, ease(t, 0.095, 0.41)),
+    detail: pose(from, from.layer === "mid" ? 1 - ease(t, 0.08, 0.49) : 1 - ease(t, 0.49, 0.96)),
+    exterior: pose(to, ease(t, 0, 0.12)),
   };
 }

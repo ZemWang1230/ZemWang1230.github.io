@@ -843,6 +843,7 @@
 @media (prefers-reduced-motion: reduce) {
   .opening-frame .opening-near {
     inset: 0;
+    clip-path: none !important;
     width: 100% !important;
     height: 100% !important;
     mask-image: none;
@@ -882,8 +883,7 @@
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
 }
-.opening-bookend,
-.opening-extensions {
+.opening-bookend {
   position: absolute;
   top: 0;
   left: 0;
@@ -912,8 +912,7 @@
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
-  .opening-bookend,
-  .opening-extensions {
+  .opening-bookend {
     display: none;
   }
 }

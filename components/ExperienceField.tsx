@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -156,7 +157,8 @@ export function ExperienceField({
     const initial = location.hash.slice(1);
     const handedOff = takeHomeOrigin(initial);
     let source = known(history.state?.orbitalOrigin) ? history.state.orbitalOrigin : handedOff;
-    if (known(source)) history.replaceState({ ...history.state, orbitalOrigin: source }, "");
+    if (known(handedOff))
+      history.replaceState({ ...history.state, orbitalOrigin: source, orbitalHomeHandoff: true }, "");
     if (!known(source) && known(initial) && document.referrer) {
       const previous = new URL(document.referrer);
       if (previous.origin === location.origin && previous.pathname === "/") {
@@ -190,12 +192,31 @@ export function ExperienceField({
         ?.focus({ preventScroll: true });
   }, [active]);
 
-  function select(id: string | null) {
-    if (id === active) return;
-    nextFocus.current = id === null ? active : active === null ? "room" : null;
-    history.replaceState(history.state, "", location.pathname + location.search + (id ? "#" + id : ""));
-    setActive(id);
-  }
+  const select = useCallback(
+    (id: string | null) => {
+      if (id === active) return;
+      nextFocus.current = id === null ? active : active === null ? "room" : null;
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search + (id ? "#" + id : ""),
+      );
+      setActive(id);
+    },
+    [active],
+  );
+
+  useEffect(() => {
+    if (!active) return;
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]"))
+        return;
+      event.preventDefault();
+      select(null);
+    }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [active, select]);
 
   function choose(event: MouseEvent<HTMLAnchorElement>, id: string | null) {
     if (!plainClick(event)) return;
@@ -254,17 +275,6 @@ export function ExperienceField({
     <main
       id="main-content"
       tabIndex={-1}
-      onKeyDown={(event) => {
-        if (
-          event.key === "Escape" &&
-          active &&
-          !event.defaultPrevented &&
-          !document.querySelector("dialog[open]")
-        ) {
-          event.preventDefault();
-          select(null);
-        }
-      }}
       className={`atlas${project ? " in-station" : ""}`}
       style={focal}
     >
@@ -388,7 +398,12 @@ export function ExperienceField({
             className="home-return"
             href={`/#project-${origin}`}
             onClick={(event) => {
-              if (plainClick(event) && history.state?.orbitalOrigin === origin && history.length > 1) {
+              if (
+                plainClick(event) &&
+                history.state?.orbitalOrigin === origin &&
+                history.state.orbitalHomeHandoff &&
+                history.length > 1
+              ) {
                 event.preventDefault();
                 history.back();
               }

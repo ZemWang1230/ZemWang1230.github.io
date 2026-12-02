@@ -1,5 +1,5 @@
 "use client";
-import { useState, type RefObject } from "react";
+import { useCallback, useEffect, useState, type RefObject } from "react";
 import plates from "@/public/opening/plates.json";
 import {
   avifCandidates,
@@ -39,7 +39,7 @@ function Sources({
           srcSet={[...webp].map(([w, k]) => base + k + ".webp " + w + "w").join(", ")}
         />
       )}
-      {media && <source type="image/jpeg" media={media} srcSet={base + "fallback.jpg"} />}
+      <source type="image/jpeg" media={media} srcSet={base + "fallback.jpg"} />
     </>
   );
 }
@@ -62,6 +62,18 @@ export function OpeningPlate({
   onFailed: (layer: CameraLayer) => void;
 }) {
   const [tier, setTier] = useState(0);
+  const failedCandidate = useCallback(
+    (src: string) => {
+      if (src.endsWith(".avif")) setTier((current) => Math.max(current, 1));
+      else if (src.endsWith(".webp")) setTier(2);
+      else if (src) onFailed(layer);
+    },
+    [layer, onFailed],
+  );
+  useEffect(() => {
+    const img = element.current?.querySelector("img");
+    if (img?.complete && !img.naturalWidth) failedCandidate(img.currentSrc);
+  }, [element, tier, failedCandidate]);
   const reduce = "(prefers-reduced-motion: reduce)",
     phone = "(max-width: 700px)";
   return (
@@ -75,7 +87,8 @@ export function OpeningPlate({
       {portrait && <Sources art={portrait} media={phone} sizes="100vw" tier={tier} />}
       <Sources art={scene} sizes={layer === "wide" ? "100vw" : openingDesktopSizes} tier={tier} />
       <img
-        src={"/opening/" + scene + "-fallback.jpg"}
+        loading={priority ? "eager" : "lazy"}
+        src={priority ? "/opening/" + scene + "-fallback.jpg" : undefined}
         alt=""
         width={plates[scene].width}
         height={plates[scene].height}
@@ -91,12 +104,7 @@ export function OpeningPlate({
           }
           if (i.isConnected && i.currentSrc === src) onReady(layer, src);
         }}
-        onError={(event) => {
-          const bad = event.currentTarget.currentSrc;
-          if (tier === 0 && bad.endsWith(".avif")) setTier(1);
-          else if (tier < 2 && !bad.endsWith(".jpg")) setTier(2);
-          else onFailed(layer);
-        }}
+        onError={(event) => failedCandidate(event.currentTarget.currentSrc)}
       />
     </picture>
   );

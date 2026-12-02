@@ -6,6 +6,7 @@ import {
   cameraPlanes,
   cameraShot,
   planetPose,
+  subjectMattes,
   clamp,
   ease,
   type CameraLayer,
@@ -41,8 +42,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
   const title = useRef<HTMLDivElement>(null),
     rail = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLPictureElement>(null);
-  const contextPlate = useRef<HTMLDivElement>(null),
-    extensions = useRef<HTMLDivElement>(null);
+  const contextPlate = useRef<HTMLDivElement>(null);
   const urls = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
   const skyState = useRef<"waiting" | "ready" | "failed">("waiting");
   const ready = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
@@ -98,8 +98,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         maskStatus = "failed";
         return;
       }
-      const keys = [planes.near.art + "-edge", planes.wide.art, planes.wide.art + "-arms"];
-      if (!compact.matches) keys.push("approach-edge", "approach-arms");
+      const keys = [subjectMattes[planes.near.art], subjectMattes[planes.wide.art]];
+      if (!compact.matches) keys.push(subjectMattes.approach);
       Promise.all(keys.map(decodeMatte)).then((flags) => {
         if (version === maskVersion) {
           maskStatus = flags.every(Boolean) ? "ready" : "failed";
@@ -153,6 +153,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       if (target > 0.62 && !ready.current.mid && ready.current.wide) skipMid = true;
       const two = compact.matches || failed.current.mid || skipMid;
       const split = cameraShot(planes, 0, two).split;
+      if (bypass && display >= 0.999 && skyState.current === "ready" && maskStatus === "ready")
+        bypass = false;
       let available = target;
       if (!two && !ready.current.mid) available = 0;
       if (!ready.current.wide) available = Math.min(available, two ? 0 : split);
@@ -187,47 +189,25 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
             "translate3d(" + bg.x + "px," + bg.y + "px,0) scale(" + bg.sx + "," + bg.sy + ")";
         }
       }
-      // These small strips reuse the selected, already decoded image. Their alpha
-      // textures are baked once; a scroll frame only moves or fades compositor layers.
-      function extra(
-        el: HTMLDivElement | null,
-        pose: typeof shot.detail,
-        opacity: number,
-        mask?: string,
-      ) {
-        if (!el) return;
-        const alpha = inTransit ? opacity : 0;
-        el.style.opacity = String(alpha);
+      // Preserve the artist's full exposure right at either end of the move.
+      const closeContext = shot.detail.layer === "near" ? 1 - ease(display, 0.001, 0.12) : 0;
+      const farContext = shot.exterior.layer === "wide" ? ease(display, 0.935, 0.997) : 0;
+      const plate = contextPlate.current;
+      if (plate) {
+        const pose = closeContext > 0 ? shot.detail : shot.exterior;
+        const alpha = inTransit ? Math.max(closeContext, farContext) : 0;
+        plate.style.opacity = String(alpha);
         const src = urls.current[pose.layer];
-        if (alpha <= 0 || !src) return;
-        const background = 'url("' + src + '")';
-        if (el.style.backgroundImage !== background) el.style.backgroundImage = background;
-        if (mask && el.dataset.matte !== mask) {
-          el.style.maskImage = 'url("/opening/masks/' + mask + '.png")';
-          el.dataset.matte = mask;
+        if (alpha > 0 && src) {
+          const plane = planes[pose.layer];
+          const background = 'url("' + src + '")';
+          if (plate.style.backgroundImage !== background) plate.style.backgroundImage = background;
+          plate.style.width = plane.width + "px";
+          plate.style.height = plane.height + "px";
+          plate.style.transform =
+            "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
         }
-        const plane = planes[pose.layer];
-        el.style.width = plane.width + "px";
-        el.style.height = plane.height + "px";
-        el.style.transform =
-          "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
       }
-      const start = shot.detail.layer === "near",
-        finish = shot.exterior.layer === "wide";
-      const nearContext = start ? 1 - ease(display, 0.001, 0.12) : 0;
-      const farContext = finish ? ease(display, 0.935, 0.997) : 0;
-      extra(
-        contextPlate.current,
-        nearContext > 0 ? shot.detail : shot.exterior,
-        Math.max(nearContext, farContext),
-      );
-      extra(
-        extensions.current,
-        shot.exterior,
-        ease(shot.t, 0, 0.16) * (1 - shot.handoff),
-        planes[shot.exterior.layer].art + "-arms",
-      );
-      const boundary = frame.clientWidth * (1 - shot.handoff);
       for (const name of ["wide", "mid", "near"] as const) {
         const el = refs[name].current;
         if (!el) continue;
@@ -244,23 +224,13 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         if (el.style.height !== height) el.style.height = height;
         el.style.transform =
           "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
-        let clip = "none";
-        if (inTransit) {
-          const local = 100 * clamp((boundary - pose.x) / (plane.width * pose.scale));
-          if (name === shot.detail.layer && shot.handoff > 0) {
-            clip = shot.handoff === 1 ? "inset(0 100% 0 0)" : "inset(0 " + (100 - local) + "% 0 0)";
-          } else if (name === shot.exterior.layer && shot.handoff < 1) {
-            clip = shot.handoff === 0 ? "inset(0 0 0 100%)" : "inset(0 0 0 " + local + "%)";
-          }
-        }
-        if (el.style.clipPath !== clip) el.style.clipPath = clip;
         el.classList.toggle(
           "camera-detail",
           name === shot.detail.layer && shot.t > 0.004 && shot.t < 0.96,
         );
         el.classList.toggle("camera-cutout", inTransit);
         if (inTransit) {
-          const matte = plane.art + (name === "wide" ? "" : "-edge");
+          const matte = subjectMattes[plane.art];
           if (el.dataset.matte !== matte) {
             el.style.setProperty("--subject-matte", 'url("/opening/masks/' + matte + '.png")');
             el.dataset.matte = matte;
@@ -273,7 +243,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         title.current.style.transform = "translateY(" + -21 * fade + "px)";
       }
       if (rail.current) rail.current.style.transform = "scaleX(" + display + ")";
-      destination(target > 0.96 && (display > 0.94 || failed.current.wide));
+      destination(target > 0.96);
       if (Math.abs(available - display) > 0.0001) {
         lastTime = time;
         frameId = requestAnimationFrame(paint);
@@ -307,6 +277,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     function ahead() {
       if (
         requested ||
+        !connection ||
         connection?.saveData ||
         /^(slow-)?2g$/.test(connection?.effectiveType || "") ||
         (typeof connection?.downlink === "number" && connection.downlink < 2.5)
@@ -402,10 +373,13 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
               srcSet="/opening/sky-phone-720.webp 720w, /opening/sky-phone-full.webp 1344w"
               sizes="100vw"
             />
-            <img
-              src="/opening/sky-wide-720.webp"
+            <source
+              type="image/webp"
               srcSet="/opening/sky-wide-720.webp 720w, /opening/sky-wide-full.webp 2880w"
               sizes="100vw"
+            />
+            <img
+              loading="lazy"
               alt=""
               decoding="async"
               fetchPriority="low"
@@ -430,7 +404,6 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
           </picture>
         )}
         <div ref={contextPlate} className="opening-bookend" aria-hidden="true" />
-        <div ref={extensions} className="opening-extensions" aria-hidden="true" />
         {level > 0 && (!desktop || level > 1) && (
           <OpeningPlate
             layer="wide"

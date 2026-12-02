@@ -34,6 +34,12 @@ function warmMapRoute() {
 export function HomePosition() {
   useLayoutEffect(() => {
     let frame = 0;
+    function consumeDeparture() {
+      const state = { ...history.state };
+      delete state.orbitalHome;
+      delete state.orbitalHomeLink;
+      history.replaceState(state, "");
+    }
     function restore() {
       const departure = history.state?.orbitalHomeLink;
       if (
@@ -50,6 +56,7 @@ export function HomePosition() {
           frame = requestAnimationFrame(() => {
             window.scrollTo(0, scrollY + anchor.getBoundingClientRect().top - departure.inset);
             anchor.focus({ preventScroll: true });
+            consumeDeparture();
           });
           return;
         }
@@ -69,6 +76,7 @@ export function HomePosition() {
         const offset = Math.max(-innerHeight * 0.8, Math.min(stop.offsetHeight - 44, saved.offset));
         window.scrollTo(0, stop.getBoundingClientRect().top + scrollY + offset);
         stop.querySelector<HTMLElement>(".station-entry")?.focus({ preventScroll: true });
+        consumeDeparture();
       });
     }
     const rememberLink = (event: MouseEvent) => {
@@ -91,10 +99,15 @@ export function HomePosition() {
           "",
         );
     };
+    const resumeNativeScroll = () => {
+      if (scrollY > 2 && history.scrollRestoration === "manual") history.scrollRestoration = "auto";
+    };
     restore();
+    window.addEventListener("scroll", resumeNativeScroll, { passive: true });
     document.addEventListener("click", rememberLink, true);
     window.addEventListener("pageshow", restore);
     return () => {
+      window.removeEventListener("scroll", resumeNativeScroll);
       window.removeEventListener("pageshow", restore);
       document.removeEventListener("click", rememberLink, true);
       cancelAnimationFrame(frame);

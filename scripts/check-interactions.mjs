@@ -54,6 +54,7 @@ export async function inspectReadingAndSearch(page) {
   await page.goBack();
   await input.waitFor();
   assert.equal(await input.inputValue(), "Solidity", "Browser Back must restore the result set");
+  await options.first().waitFor();
   assert.equal(
     await input.getAttribute("aria-activedescendant"),
     chosen,
@@ -169,6 +170,10 @@ export async function inspectStationHandoffs(page) {
   await page.goBack();
   await writing.waitFor();
   await page.waitForFunction((top) => Math.abs(scrollY - top) < 12, y);
+  await page.getByRole("link", { name: "Zem Wang, home" }).click();
+  await page.waitForFunction(() => scrollY < 2);
+  await page.reload({ waitUntil: "networkidle" });
+  assert.ok(await page.evaluate(() => scrollY < 2), "Reload reused a completed homepage return");
 }
 
 export async function inspectSearchRetry(context, baseURL) {
@@ -215,6 +220,19 @@ export async function inspectOpeningFrames(browser, baseURL) {
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await page.locator(".opening-near img").evaluate((i) => i.decode());
       await page.evaluate(() => document.fonts.ready);
+      if (phone) {
+        const cue = page.locator(".scroll-cue");
+        await cue.click();
+        await page.waitForFunction(() => document.querySelector(".scroll-cue").hash === "#current-role");
+        await cue.click();
+        await page.waitForFunction(
+          () =>
+            Math.abs(
+              document.getElementById("current-role").getBoundingClientRect().top -
+                document.querySelector(".site-mast").getBoundingClientRect().height,
+            ) < 4,
+        );
+      }
       await page.evaluate(() => {
         const s = document.querySelector(".orbit-opening"),
           frame = document.querySelector(".opening-frame");
@@ -325,11 +343,92 @@ export async function inspectOpeningFrames(browser, baseURL) {
         registered.distance < 2 && registered.separated && registered.sky,
         "Unregistered hull or duplicated planetary background: " + JSON.stringify(registered),
       );
+      await seek(0.9);
+      const limbError = await page.locator(".opening-frame").evaluate((frame) => {
+        const sky = frame.querySelector(".opening-environment").getBoundingClientRect();
+        const orbit = frame.querySelector(".opening-wide").getBoundingClientRect();
+        return Math.max(...["x", "y", "width", "height"].map((key) => Math.abs(sky[key] - orbit[key])));
+      });
+      assert.ok(limbError < 2, "Rear trusses missed the planetary limb by " + limbError + "px");
+      await seek(0.26);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.waitForFunction(() => {
+        const picture = document.querySelector(".opening-near");
+        return (
+          picture.querySelector("img").currentSrc.includes("orbit-") &&
+          getComputedStyle(picture).clipPath === "none"
+        );
+      });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
       await seek(0);
     } finally {
       release();
       await context.close();
     }
+  }
+}
+
+export async function inspectFirstPaint(browser, baseURL) {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  let release;
+  const hydration = new Promise((resolve) => (release = resolve));
+  try {
+    await context.addInitScript(() =>
+      Object.defineProperty(navigator, "connection", { value: undefined }),
+    );
+    const page = await context.newPage();
+    const finished = [];
+    page.on("requestfinished", (r) => {
+      if (r.resourceType() === "image") finished.push(new URL(r.url()).pathname);
+    });
+    await page.route("**/_next/static/chunks/*.js", async (r) => {
+      await hydration;
+      await r.continue();
+    });
+    await page.route("**/opening/phone-window-*.avif", (r) => r.fulfill({ status: 404, body: "" }));
+    await page.goto("/", { waitUntil: "commit" });
+    await page.waitForFunction(() => {
+      const i = document.querySelector(".opening-near img");
+      return i?.complete && !i.naturalWidth && i.currentSrc.endsWith(".avif");
+    });
+    release();
+    await page.waitForFunction(() => {
+      const i = document.querySelector(".opening-near img");
+      return i.naturalWidth > 0 && i.currentSrc.endsWith(".webp");
+    });
+    await page.waitForLoadState("networkidle");
+    assert.ok(
+      !finished.some((p) => /(?:sky-|orbit-|approach-)/.test(p)),
+      "Idle mobile loaded later scenes on an unknown connection",
+    );
+    await page.locator(".scroll-cue").click();
+    await page.waitForFunction(() =>
+      [".opening-wide img", ".opening-environment img"].every((sel) => {
+        const i = document.querySelector(sel);
+        return i?.complete && i.naturalWidth > 0 && i.currentSrc.includes("phone-");
+      }),
+    );
+    await page.waitForLoadState("networkidle");
+    assert.ok(
+      !finished.some((p) => /sky-wide|\/orbit-fallback/.test(p)),
+      "Portrait fetched the desktop fallback",
+    );
+    const tab = await context.newPage();
+    await tab.goto("/experience/#htp", { referer: baseURL + "/" });
+    await tab.locator(".home-return").waitFor();
+    await tab.goto("/articles/");
+    await tab.goBack();
+    await tab.locator(".home-return").click();
+    await tab.waitForURL(/\/#project-htp$/);
+  } finally {
+    release();
+    await context.close();
   }
 }
 
@@ -367,6 +466,9 @@ export async function inspectControls(browser, baseURL, chromiumEngine) {
       await p.locator(".room-front img").evaluate((i) => i.currentSrc.includes("room-phone-")),
       "Portrait interior must use its own painting",
     );
+    await p.keyboard.press("Escape");
+    await p.getByRole("navigation", { name: "Choose a station" }).waitFor();
+    await p.locator('[data-station="luxrwa"]').click();
     const opened = await p.evaluate(() => performance.timeOrigin);
     const menu = p.getByRole("button", { name: "Open navigation" });
     await menu.click();

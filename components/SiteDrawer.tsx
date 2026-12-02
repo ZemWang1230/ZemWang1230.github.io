@@ -33,13 +33,15 @@ export function SiteDrawer({ immersive = false }: { immersive?: boolean }) {
     close();
     if (destination !== location.pathname) return;
     event.preventDefault();
-    if (location.hash) {
-      const oldURL = location.href;
-      history.replaceState(history.state, "", location.pathname + location.search);
+    const shell = document.querySelector<HTMLElement>(".content-shell");
+    // WebKit can otherwise restore the position from before a same-document Home action on reload.
+    if (destination === "/") history.scrollRestoration = "manual";
+    (shell ?? window).scrollTo({ top: 0, behavior: "instant" });
+    const oldURL = location.href;
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (oldURL !== location.href) {
       window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: location.href }));
     }
-    const shell = document.querySelector<HTMLElement>(".content-shell");
-    (shell ?? window).scrollTo({ top: 0, behavior: "instant" });
     requestAnimationFrame(() =>
       document.querySelector<HTMLElement>("#main-content")?.focus({ preventScroll: true }),
     );

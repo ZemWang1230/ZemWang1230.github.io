@@ -3,6 +3,7 @@ import { accessSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { projects } from "../lib/experience.ts";
 import { formatDisplayDate } from "../lib/articles.ts";
+import { articleImagePath, renderMarkdown } from "../lib/markdown.ts";
 import "../lib/orbit-config.ts";
 
 const root = join(process.cwd(), "out");
@@ -19,17 +20,26 @@ assert.deepEqual(
   slugs.sort(),
   "Search index and articles disagree",
 );
+let sampleImage;
 for (const slug of slugs) {
   const body = page("articles", slug);
   assert.ok(body.includes('class="article-body"'), `Missing article body: ${slug}`);
   for (const [image] of body.matchAll(/<img\b[^>]*>/g)) {
     const src = image.match(/\bsrc="(\/articles\/[^"]+)"/)?.[1];
-    if (!src) continue;
-    accessSync(join(root, decodeURIComponent(src)));
+    const path = articleImagePath(src);
+    if (!path) continue;
+    sampleImage ??= { src: src.split(/[?#]/, 1)[0], slug };
+    accessSync(join(root, "articles", path));
     assert.match(image, /\bwidth="[1-9]\d*"/, "Missing article image width: " + src);
     assert.match(image, /\bheight="[1-9]\d*"/, "Missing article image height: " + src);
   }
 }
+if (sampleImage) {
+  const other = slugs.find((slug) => slug !== sampleImage.slug) ?? "preview";
+  const { html } = await renderMarkdown(other, `![Diagram](<${sampleImage.src}?v=2#detail>)`);
+  assert.match(html, /<img\b[^>]*\bwidth="[1-9]\d*"[^>]*\bheight="[1-9]\d*"/);
+}
+assert.equal(articleImagePath("/articles/%2e%2e/example.png"), null);
 for (const dir of ["articles", "archives", "tags", "series"]) page(dir);
 for (const dir of ["tags", "series"]) for (const item of search[dir]) page(dir, item.name);
 for (const project of projects) {
@@ -73,11 +83,11 @@ for (const variant of ["wide", "phone"])
     accessSync(join(root, "opening", "sky-" + variant + "-" + size + ".webp"));
 for (const name of [
   "window-edge",
-  "approach-edge",
+  "registered-approach",
+  "registered-approach-edge",
+  "registered-orbit",
+  "registered-phone-orbit",
   "phone-window-edge",
-  "approach-arms",
-  "orbit-arms",
-  "phone-orbit-arms",
 ]) {
   accessSync(join(root, "opening/masks", name + ".png"));
 }
