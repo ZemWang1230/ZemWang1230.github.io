@@ -436,9 +436,7 @@
 .in-station .map-art {
   transform: scale(1.77);
 }
-.map-art img {
-  object-fit: fill;
-}
+.map-art img { object-fit: contain; }
 .beacons {
   position: absolute;
   inset: 0;
@@ -872,11 +870,23 @@
     top: -21px;
   }
 }
-.opening-environment {
+.opening-environment,
+.opening-rear,
+.opening-planet {
   opacity: 0;
 }
-.opening-environment img {
-  object-fit: fill;
+.opening-environment img,
+.opening-rear img {
+  object-fit: contain;
+}
+.opening-planet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: 0 0;
 }
 .opening-frame .camera-cutout {
   mask-image: var(--subject-matte);
@@ -901,7 +911,7 @@
   mask-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
-  .opening-environment {
+  .opening-environment, .opening-rear, .opening-planet {
     display: none !important;
   }
   .opening-frame .opening-near.camera-cutout {

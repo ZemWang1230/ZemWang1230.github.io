@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState, type RefObject } from "react";
+import { artUrl, artSet } from "@/lib/orbit-art";
 import plates from "@/public/opening/plates.json";
 import {
   avifCandidates,
@@ -36,10 +37,13 @@ function Sources({
           type="image/webp"
           media={media}
           sizes={sizes}
-          srcSet={[...webp].map(([w, k]) => base + k + ".webp " + w + "w").join(", ")}
+          srcSet={artSet(
+            base,
+            [...webp].map(([w, k]) => [k + ".webp", w]),
+          )}
         />
       )}
-      <source type="image/jpeg" media={media} srcSet={base + "fallback.jpg"} />
+      <source type="image/jpeg" media={media} srcSet={artUrl(base + "fallback.jpg")} />
     </>
   );
 }
@@ -64,8 +68,9 @@ export function OpeningPlate({
   const [tier, setTier] = useState(0);
   const failedCandidate = useCallback(
     (src: string) => {
-      if (src.endsWith(".avif")) setTier((current) => Math.max(current, 1));
-      else if (src.endsWith(".webp")) setTier(2);
+      const file = src.split("?", 1)[0];
+      if (file.endsWith(".avif")) setTier((current) => Math.max(current, 1));
+      else if (file.endsWith(".webp")) setTier(2);
       else if (src) onFailed(layer);
     },
     [layer, onFailed],
@@ -88,7 +93,7 @@ export function OpeningPlate({
       <Sources art={scene} sizes={layer === "wide" ? "100vw" : openingDesktopSizes} tier={tier} />
       <img
         loading={priority ? "eager" : "lazy"}
-        src={priority ? "/opening/" + scene + "-fallback.jpg" : undefined}
+        src={priority ? artUrl("/opening/" + scene + "-fallback.jpg") : undefined}
         alt=""
         width={plates[scene].width}
         height={plates[scene].height}

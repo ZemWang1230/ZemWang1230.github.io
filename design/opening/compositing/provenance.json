@@ -327,8 +327,8 @@
             720,
             450
           ],
-          "sha256": "e3b5e8ee6184e52d3861f50bb621336a4418e65db4d902a1f6b974d060963fd2",
-          "bytes": 37132,
+          "sha256": "e120b422aa2a51599c67a49fbd85440347837a5840f881a87635d1e96b6a14b8",
+          "bytes": 38550,
           "quality": 83
         },
         {
@@ -337,8 +337,8 @@
             2880,
             1801
           ],
-          "sha256": "d5df8113174aa3478b08856e9c92458d4adc5788ca697869a6345e6026613967",
-          "bytes": 556240,
+          "sha256": "f733392412670ee09b30b683b39f1efe28ec1a67e06814a738aad29f9ae79637",
+          "bytes": 556072,
           "quality": 90
         }
       ],
@@ -398,7 +398,41 @@
         "input": "design/opening/orbit.png",
         "prompt": "Use case: precise-object-edit. Make only one production VFX clean-plate edit on the supplied orbital photograph. Completely ERASE ALL human-built objects: the ENTIRE orbital ring from left edge to right, the entire front and back metal railway, its enormous nearest station, all towers and berth structures, all three further ports, every tiny shuttle and their short engine trails. Reconstruct the natural clouds and nightside surface where the engineering crossed them, and ordinary dark space where the orbital installation crossed space. The resulting photograph is exclusively the same bare planet, original sun, distant stars and faint galactic dust, with absolutely no orbital ring, no stations, scaffolding or spacecraft and no orbit traces. Preserve the precise center, both radii and original framing of the planet, orientation of its cloud spiral, daylight left and night right, the upper-left sun, all cloud and star positions outside the removed areas, the camera, sharp edges, dimensions and full photographic composition. No new planetary ring or atmospheric stripe, no labels. The clean plate must register tightly back to the original.\nRetain this exact 16:10 desktop frame.",
         "outputId": "exec-b14ef511-28cc-4e7c-b355-7a0f1a8c0e53.png"
-      }
+      },
+      "sourceLimb": {
+        "center": [
+          1441.27,
+          897.24
+        ],
+        "semiaxes": [
+          746.66,
+          714.255
+        ],
+        "majorAxisDegrees": -7.28,
+        "measurement": "Robust free-angle ellipse fit to the atmospheric blue/green edge across 720 radial profiles, in the registered PNG pixel coordinates."
+      },
+      "sphericalDelivery": "Rectify the atmosphere to the horizontal source radius before encoding; preserve the distant stars and sun.",
+      "rearSource": "design/opening/registered/rear-orbit.png",
+      "rearFiles": [
+        {
+          "path": "public/opening/rear-wide-720.webp",
+          "size": [
+            720,
+            450
+          ],
+          "bytes": 13896,
+          "sha256": "c850a75a1b3e42ee717c52fd1b3f5ed73a0a9f545a92c756d9ddb7b28b757e54"
+        },
+        {
+          "path": "public/opening/rear-wide-full.webp",
+          "size": [
+            2880,
+            1801
+          ],
+          "bytes": 109328,
+          "sha256": "fce14a779404864f435ddcf37ee264a88a3168d6aa5b51775ffc72dd7781e501"
+        }
+      ]
     },
     {
       "layout": "phone",
@@ -436,8 +470,8 @@
             720,
             1560
           ],
-          "sha256": "16cdfe5cf6b6ad5a42d463701ae17dbee06f192ebe61702902d8109ddbe70287",
-          "bytes": 79728,
+          "sha256": "72e8e7fa85bbe6cf213bc122ccf811109a42bcf4581a56dae6aeb3203c4bbf72",
+          "bytes": 79162,
           "quality": 83
         },
         {
@@ -446,8 +480,8 @@
             1344,
             2912
           ],
-          "sha256": "1566c2768eaed70c9a0675ef33f72880823b02eb843dad0225ede1263ce75421",
-          "bytes": 302088,
+          "sha256": "9bb119d3c04a41e1b83a44dbd37fba927d815175b11907cf95a678b2353e6812",
+          "bytes": 295244,
           "quality": 90
         }
       ],
@@ -495,7 +529,41 @@
         "input": "design/opening/phone-orbit.png",
         "prompt": "Use case: precise-object-edit. Make only one production VFX clean-plate edit on the supplied orbital photograph. Completely ERASE ALL human-built objects: the ENTIRE orbital ring from left edge to right, the entire front and back metal railway, its enormous nearest station, all towers and berth structures, all three further ports, every tiny shuttle and their short engine trails. Reconstruct the natural clouds and nightside surface where the engineering crossed them, and ordinary dark space where the orbital installation crossed space. The resulting photograph is exclusively the same bare planet, original sun, distant stars and faint galactic dust, with absolutely no orbital ring, no stations, scaffolding or spacecraft and no orbit traces. Preserve the precise center, both radii and original framing of the planet, orientation of its cloud spiral, daylight left and night right, the upper-left sun, all cloud and star positions outside the removed areas, the camera, sharp edges, dimensions and full photographic composition. No new planetary ring or atmospheric stripe, no labels. The clean plate must register tightly back to the original.\nRetain this exact 9:19.5 mobile frame.",
         "outputId": "exec-3f855a28-d169-4dbd-83f8-22d0cc408289.png"
-      }
+      },
+      "sourceLimb": {
+        "center": [
+          659.78,
+          1438.84
+        ],
+        "semiaxes": [
+          475.495,
+          454.23
+        ],
+        "majorAxisDegrees": 90.15,
+        "measurement": "Robust free-angle ellipse fit to the atmospheric blue/green edge across 720 radial profiles, in the registered PNG pixel coordinates."
+      },
+      "sphericalDelivery": "Rectify the atmosphere to the horizontal source radius before encoding; preserve the distant stars and sun.",
+      "rearSource": "design/opening/registered/rear-phone-orbit.png",
+      "rearFiles": [
+        {
+          "path": "public/opening/rear-phone-720.webp",
+          "size": [
+            720,
+            1560
+          ],
+          "bytes": 17572,
+          "sha256": "db5cbf4bed97593d32ff86814e35e6f5d2bb7020d0c648686f7c0186a2ed385d"
+        },
+        {
+          "path": "public/opening/rear-phone-full.webp",
+          "size": [
+            1344,
+            2912
+          ],
+          "bytes": 46350,
+          "sha256": "1284d1b76d2f31be8c43cb5b16976dbcdea290252fda5d5585d2534ed3b09ee3"
+        }
+      ]
     }
   ],
   "planetGeometry": {

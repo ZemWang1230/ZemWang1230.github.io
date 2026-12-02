@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import type { OpeningSettings } from "@/lib/orbit-config";
 import {
   cameraPlanes,
@@ -10,7 +10,9 @@ import {
   clamp,
   ease,
   type CameraLayer,
+  type CameraPlane,
 } from "@/lib/opening-camera";
+import { artUrl, artSet } from "@/lib/orbit-art";
 import { icons } from "@/lib/site-icons";
 import { OpeningPlate } from "./OpeningPlate";
 import { SiteIcon } from "./SiteIcon";
@@ -21,7 +23,7 @@ function decodeMatte(key: string) {
   let result = mattes.get(key);
   if (!result) {
     const bitmap = new Image();
-    bitmap.src = "/opening/masks/" + key + ".png";
+    bitmap.src = artUrl("/opening/masks/" + key + ".png");
     result = bitmap.decode().then(
       () => true,
       () => false,
@@ -29,6 +31,75 @@ function decodeMatte(key: string) {
     mattes.set(key, result);
   }
   return result;
+}
+
+type Scenery = "sky" | "rear";
+type LoadStatus = "waiting" | "ready" | "failed";
+
+function positionLayer(
+  element: HTMLElement,
+  plane: CameraPlane,
+  pose: { x: number; y: number; scale: number },
+) {
+  const width = plane.width + "px",
+    height = plane.height + "px";
+  if (element.style.width !== width) element.style.width = width;
+  if (element.style.height !== height) element.style.height = height;
+  element.style.transform = "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+}
+
+function SceneryPicture({
+  name,
+  element,
+  onResult,
+}: {
+  name: Scenery;
+  element: RefObject<HTMLPictureElement | null>;
+  onResult: (name: Scenery, status: LoadStatus, src: string) => void;
+}) {
+  const base = "/opening/" + name + "-";
+  return (
+    <picture
+      className={name === "sky" ? "opening-environment" : "opening-rear"}
+      ref={element}
+      aria-hidden="true"
+    >
+      <source
+        media="(max-width: 700px)"
+        type="image/webp"
+        srcSet={artSet(base + "phone-", [
+          ["720.webp", 720],
+          ["full.webp", 1344],
+        ])}
+        sizes="100vw"
+      />
+      <source
+        type="image/webp"
+        srcSet={artSet(base + "wide-", [
+          ["720.webp", 720],
+          ["full.webp", 2880],
+        ])}
+        sizes="100vw"
+      />
+      <img
+        loading="lazy"
+        alt=""
+        decoding="async"
+        fetchPriority="low"
+        onLoad={async (event) => {
+          const image = event.currentTarget,
+            src = image.currentSrc;
+          try {
+            await image.decode();
+          } catch {
+            if (!image.complete || !image.naturalWidth) return;
+          }
+          if (image.isConnected && image.currentSrc === src) onResult(name, "ready", src);
+        }}
+        onError={(event) => onResult(name, "failed", event.currentTarget.currentSrc)}
+      />
+    </picture>
+  );
 }
 
 const compactCamera = "(max-width: 700px), (pointer: coarse) and (hover: none) and (max-height: 500px)";
@@ -41,10 +112,15 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     wide = useRef<HTMLPictureElement>(null);
   const title = useRef<HTMLDivElement>(null),
     rail = useRef<HTMLDivElement>(null);
-  const sky = useRef<HTMLPictureElement>(null);
+  const sky = useRef<HTMLPictureElement>(null),
+    rear = useRef<HTMLPictureElement>(null);
+  const globe = useRef<HTMLDivElement>(null);
   const contextPlate = useRef<HTMLDivElement>(null);
   const urls = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
-  const skyState = useRef<"waiting" | "ready" | "failed">("waiting");
+  const scenery = useRef<Record<Scenery, { status: LoadStatus; src: string }>>({
+    sky: { status: "waiting", src: "" },
+    rear: { status: "waiting", src: "" },
+  });
   const ready = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
   const failed = useRef<Record<CameraLayer, boolean>>({ near: false, mid: false, wide: false });
   const wake = useRef<() => void>(() => {}),
@@ -86,13 +162,18 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     let idle: ReturnType<typeof setTimeout>, compositionTimer: ReturnType<typeof setTimeout> | undefined;
     let maskMode = "",
       maskVersion = 0,
-      maskStatus: "waiting" | "ready" | "failed" = "waiting",
+      maskStatus: LoadStatus = "waiting",
       bypass = false,
       recoverAt: number | null = null;
     function prepareMattes() {
       const mode = planes.near.art + (compact.matches ? "2" : "3");
       if (maskMode === mode) return;
       maskMode = mode;
+      const layout = planes.wide.art === "phone-orbit" ? "phone" : "wide";
+      for (const name of ["sky", "rear"] as const) {
+        if (!scenery.current[name].src.includes("/" + name + "-" + layout + "-"))
+          scenery.current[name] = { status: "waiting", src: "" };
+      }
       const version = ++maskVersion;
       maskStatus = "waiting";
       if (!CSS.supports("mask-image", "url(/)")) {
@@ -114,16 +195,15 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       setLevel(next);
       prepareMattes();
     }
+    function compositionStatus(): LoadStatus {
+      const states = [maskStatus, scenery.current.sky.status, scenery.current.rear.status];
+      return states.includes("failed") ? "failed" : states.includes("waiting") ? "waiting" : "ready";
+    }
     function boundCompositionWait() {
-      if (compositionTimer || bypass || (maskStatus !== "waiting" && skyState.current !== "waiting"))
-        return;
+      if (compositionTimer || bypass || compositionStatus() !== "waiting") return;
       compositionTimer = setTimeout(() => {
         compositionTimer = undefined;
-        if (
-          visible &&
-          (scrollY - top) / travel > 0.01 &&
-          (maskStatus === "waiting" || skyState.current === "waiting")
-        ) {
+        if (visible && (scrollY - top) / travel > 0.01 && compositionStatus() === "waiting") {
           bypass = true;
           request();
         }
@@ -160,12 +240,13 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         if (!two && ready.current.mid) available = Math.max(split, available);
         else if (ready.current.wide) available = 1;
       }
-      const composited = maskStatus === "ready" && skyState.current === "ready";
+      const status = compositionStatus();
+      const composited = status === "ready";
       if (composited && bypass) {
         bypass = false;
         if (display > 0.001 && display < 0.999) recoverAt = time;
       }
-      if (!bypass && maskStatus !== "failed" && skyState.current !== "failed" && !composited) {
+      if (!bypass && status === "waiting") {
         // Waiting for the actual photograph never spends the time reserved for its optional layers.
         if (available > display + 0.001) boundCompositionWait();
         available = Math.min(target, display);
@@ -191,14 +272,16 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       const shot = cameraShot(planes, display, two);
       // The first and last stops use the actual opaque painting, including the edge of the hull.
       const inTransit = composited && display > 0.001 && display < 0.999;
-      if (sky.current) {
-        sky.current.style.opacity = inTransit ? "1" : "0";
+      // Same sphere texture and transform on both sides of the rear rail. The
+      // circular clip covers precisely the far metal that passes behind the globe.
+      const show = inTransit ? "1" : "0";
+      if (sky.current && rear.current && globe.current) {
+        sky.current.style.opacity = rear.current.style.opacity = globe.current.style.opacity = show;
         if (inTransit) {
           const bg = planetPose(planes, settings.planet, shot);
-          sky.current.style.width = planes.wide.width + "px";
-          sky.current.style.height = planes.wide.height + "px";
-          sky.current.style.transform =
-            "translate3d(" + bg.x + "px," + bg.y + "px,0) scale(" + bg.sx + "," + bg.sy + ")";
+          positionLayer(sky.current, planes.wide, bg);
+          positionLayer(rear.current, planes.wide, shot.ring);
+          positionLayer(globe.current, planes.wide, bg);
         }
       }
       // Preserve the artist's full exposure right at either end of the move.
@@ -214,10 +297,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
           const plane = planes[pose.layer];
           const background = 'url("' + src + '")';
           if (plate.style.backgroundImage !== background) plate.style.backgroundImage = background;
-          plate.style.width = plane.width + "px";
-          plate.style.height = plane.height + "px";
-          plate.style.transform =
-            "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+          positionLayer(plate, plane, pose);
         }
       }
       for (const name of ["wide", "mid", "near"] as const) {
@@ -230,12 +310,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         el.style.opacity = String(alpha);
         if (!pose || alpha === 0) continue;
         const plane = planes[name];
-        const width = plane.width + "px",
-          height = plane.height + "px";
-        if (el.style.width !== width) el.style.width = width;
-        if (el.style.height !== height) el.style.height = height;
-        el.style.transform =
-          "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+        positionLayer(el, plane, pose);
         el.classList.toggle(
           "camera-detail",
           name === shot.detail.layer && shot.t > 0.004 && shot.t < 0.96,
@@ -244,7 +319,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         if (inTransit) {
           const matte = subjectMattes[plane.art];
           if (el.dataset.matte !== matte) {
-            el.style.setProperty("--subject-matte", 'url("/opening/masks/' + matte + '.png")');
+            el.style.setProperty(
+              "--subject-matte",
+              'url("' + artUrl("/opening/masks/" + matte + ".png") + '")',
+            );
             el.dataset.matte = matte;
           }
         }
@@ -278,6 +356,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         innerWidth <= 700,
         settings.landmarks,
       );
+      if (globe.current) {
+        const disk = settings.planet[planes.wide.art];
+        globe.current.style.clipPath = `circle(${planes.wide.width * disk.radius}px at ${disk.x * 100}% ${disk.y * 100}%)`;
+      }
       setDesktop(!compact.matches);
       setInteractive(!reduce.matches);
       if (requested) prepareMattes();
@@ -364,6 +446,12 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     prime.current();
     wake.current();
   };
+  const sceneryResult = (name: Scenery, status: LoadStatus, src: string) => {
+    scenery.current[name] = { status, src };
+    if (name === "sky" && globe.current && status === "ready")
+      globe.current.style.backgroundImage = 'url("' + src + '")';
+    wake.current();
+  };
   return (
     <section
       className="orbit-opening"
@@ -379,42 +467,12 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       <span id="ring-reveal" className="reveal-destination" aria-hidden="true" />
       <div className="opening-frame" ref={stage}>
         {level > 0 && (
-          <picture className="opening-environment" ref={sky} aria-hidden="true">
-            <source
-              media="(max-width: 700px)"
-              srcSet="/opening/sky-phone-720.webp 720w, /opening/sky-phone-full.webp 1344w"
-              sizes="100vw"
-            />
-            <source
-              type="image/webp"
-              srcSet="/opening/sky-wide-720.webp 720w, /opening/sky-wide-full.webp 2880w"
-              sizes="100vw"
-            />
-            <img
-              loading="lazy"
-              alt=""
-              decoding="async"
-              fetchPriority="low"
-              onLoad={async (event) => {
-                const img = event.currentTarget,
-                  src = img.currentSrc;
-                try {
-                  await img.decode();
-                } catch {
-                  if (!img.naturalWidth) return;
-                }
-                if (img.isConnected && src === img.currentSrc) {
-                  skyState.current = "ready";
-                  wake.current();
-                }
-              }}
-              onError={() => {
-                skyState.current = "failed";
-                wake.current();
-              }}
-            />
-          </picture>
+          <>
+            <SceneryPicture name="sky" element={sky} onResult={sceneryResult} />
+            <SceneryPicture name="rear" element={rear} onResult={sceneryResult} />
+          </>
         )}
+        <div ref={globe} className="opening-planet" aria-hidden="true" />
         <div ref={contextPlate} className="opening-bookend" aria-hidden="true" />
         {level > 0 && (!desktop || level > 1) && (
           <OpeningPlate

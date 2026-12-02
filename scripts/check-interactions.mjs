@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { checkMovingOcclusion } from "./check-orbit-geometry.mjs";
 
 const idleFrame = (page) =>
   page.evaluate(
@@ -123,7 +124,7 @@ export async function inspectStationHandoffs(page) {
 
   let release;
   const gate = new Promise((resolve) => (release = resolve));
-  await page.route("**/tradego-room-*.webp", async (route) => {
+  await page.route("**/tradego-room-*.webp*", async (route) => {
     await gate;
     await route.continue().catch(() => {});
   });
@@ -144,7 +145,7 @@ export async function inspectStationHandoffs(page) {
     );
   } finally {
     release();
-    await page.unroute("**/tradego-room-*.webp");
+    await page.unroute("**/tradego-room-*.webp*");
   }
   await idleFrame(page);
   assert.ok(page.url().endsWith("#htp"));
@@ -343,6 +344,7 @@ export async function inspectOpeningFrames(browser, baseURL) {
         registered.distance < 2 && registered.separated && registered.sky,
         "Unregistered hull or duplicated planetary background: " + JSON.stringify(registered),
       );
+      await checkMovingOcclusion(page, seek);
       await seek(0.9);
       const limbError = await page.locator(".opening-frame").evaluate((frame) => {
         const sky = frame.querySelector(".opening-environment").getBoundingClientRect();
@@ -391,20 +393,20 @@ export async function inspectFirstPaint(browser, baseURL) {
       await hydration;
       await r.continue();
     });
-    await page.route("**/opening/phone-window-*.avif", (r) => r.fulfill({ status: 404, body: "" }));
+    await page.route("**/opening/phone-window-*.avif*", (r) => r.fulfill({ status: 404, body: "" }));
     await page.goto("/", { waitUntil: "commit" });
     await page.waitForFunction(() => {
       const i = document.querySelector(".opening-near img");
-      return i?.complete && !i.naturalWidth && i.currentSrc.endsWith(".avif");
+      return i?.complete && !i.naturalWidth && i.currentSrc.split("?", 1)[0].endsWith(".avif");
     });
     release();
     await page.waitForFunction(() => {
       const i = document.querySelector(".opening-near img");
-      return i.naturalWidth > 0 && i.currentSrc.endsWith(".webp");
+      return i.naturalWidth > 0 && i.currentSrc.split("?", 1)[0].endsWith(".webp");
     });
     await page.waitForLoadState("networkidle");
     assert.ok(
-      !finished.some((p) => /(?:sky-|orbit-|approach-)/.test(p)),
+      !finished.some((p) => /(?:sky-|rear-|orbit-|approach-)/.test(p)),
       "Idle mobile loaded later scenes on an unknown connection",
     );
     await page.locator(".scroll-cue").click();
@@ -416,7 +418,7 @@ export async function inspectFirstPaint(browser, baseURL) {
     );
     await page.waitForLoadState("networkidle");
     assert.ok(
-      !finished.some((p) => /sky-wide|\/orbit-fallback/.test(p)),
+      !finished.some((p) => /(?:sky|rear)-wide|\/orbit-fallback/.test(p)),
       "Portrait fetched the desktop fallback",
     );
     const tab = await context.newPage();

@@ -1,14 +1,22 @@
 import type { ReactEventHandler } from "react";
 import portraits from "@/public/opening/room-portraits.json";
 
+import { artUrl, artSet } from "@/lib/orbit-art";
+
 function candidates(name: string) {
   const base = "/orbit/" + name + "-";
-  if (name.endsWith("-portrait")) {
-    const fullWidth = name === "ring-portrait" ? 934 : 929;
-    return base + "720.webp 720w, " + base + "full.webp " + fullWidth + "w";
-  }
-  return base + "720.webp 720w, " + base + "1280.webp 1280w, " + base + "full.webp 2172w";
+  if (name.endsWith("-portrait"))
+    return artSet(base, [
+      ["720.webp", 720],
+      ["full.webp", name === "ring-portrait" ? 934 : 929],
+    ]);
+  return artSet(base, [
+    ["720.webp", 720],
+    ["1280.webp", 1280],
+    ["full.webp", 2172],
+  ]);
 }
+
 export function OrbitPicture({
   scene,
   portrait,
@@ -32,7 +40,7 @@ export function OrbitPicture({
   onLoad?: ReactEventHandler<HTMLImageElement>;
   onError?: ReactEventHandler<HTMLImageElement>;
 }) {
-  const jpeg = (key: string) => "/orbit/" + key + "-fallback.jpg";
+  const jpeg = (key: string) => artUrl("/orbit/" + key + "-fallback.jpg");
   const room = scene.endsWith("-room") ? scene.slice(0, -5) : "";
   const roomArt = Object.hasOwn(portraits, room) ? portraits[room as keyof typeof portraits] : null;
   const roomBase = "/opening/" + room + "-room-phone-";
@@ -44,14 +52,17 @@ export function OrbitPicture({
             <source
               type="image/webp"
               media="(max-width: 700px) and (orientation: portrait)"
-              srcSet={roomBase + "720.webp 720w, " + roomBase + "full.webp " + roomArt.width + "w"}
+              srcSet={artSet(roomBase, [
+                ["720.webp", 720],
+                ["full.webp", roomArt.width],
+              ])}
               sizes="max(100vw, 49svh)"
             />
           )}
           <source
             type="image/jpeg"
             media="(max-width: 700px) and (orientation: portrait)"
-            srcSet={roomBase + "fallback.jpg"}
+            srcSet={artUrl(roomBase + "fallback.jpg")}
           />
         </>
       )}

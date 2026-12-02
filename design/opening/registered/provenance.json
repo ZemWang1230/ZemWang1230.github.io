@@ -27,9 +27,9 @@
       0.124
     ]
   },
-  "method": "The locked high-resolution paintings and existing structural alpha mattes supply source material. Child-camera imagery was projected into its parent about the configured window anchor at the ratio of apparent window-band widths. Three isolated ImageGen repair paintings provided surrounding junction geometry. Constrained minimum-error graph cuts assign each surface to one source across levels. All three desktop and two mobile plates were sampled from these two shared foreground fields with premultiplied filtering, then encoded as straight RGBA. The cleared exterior and gaps retain actual transparency.",
-  "finalTopology": "The desktop front rail at docking is taken from the continuous original outer rail. The previously protruding diagonal member is excluded. Its opposite rear span is rerouted above the intermediate camera and clipped to the calibrated far planetary limb. These local changes are evaluated in the same world coordinates in the two wider desktop frames. The final mobile far PNG was supplied after a physically justified inverse-ellipse alpha correction at the rear rail (center 0.49046, 0.49391 and radii 0.33862, 0.16355). This final correction covers the rear rail on the right at x>0.68, y<0.49 and the left at x<0.32, y<0.505. The protected mobile close field never touches either correction.",
-  "rendering": "Place a single clean sky beneath the registered foreground. In common-world coordinates, sample the wider plate outside the finer plate's coverage. Inside, replace both color and alpha with the finer sample. This avoids applying edge alpha twice and prevents the station from fading through its own silhouette. The five color masters are standard straight RGBA. The WebP calibration copies are archived under design and use quality 85 at width 720 or 92 at full width, method 4 and exact=true.",
+  "method": "The native registered miniature and its historical ImageGen repairs are retained from the baseline commit. Source-resolution steel from the original locked paintings restores the rear trusses. The production script surveys the occupied deck normal to the projected circular centerline, then remaps its photographed material in premultiplied space. Near-window detail uses the same fixed window-brace calibration as the original camera rig.",
+  "finalTopology": "Each layout uses one affine projection of a planar circle for the complete load-bearing centerline. The left rear station moves 135 native pixels outward along the wide back arc, leaving an exposed truss between its docking house and the planet. Two registered rear masters carry the complete rear semicircle, including real steel beneath the left dock and a contact overlap at the right turn. The front layer contains the forward deck, front station, towers and independent ships. Rear-girder sampling is independent of every camera planet mask.",
+  "rendering": "Render the sky, the unoccluded rear master at the ring transform, the circular planet at its own transform, then the registered near structures. For the static stills, apply the camera-specific circular holdout to the rear layer before placing the front. The approach exposes only the bottom of the rear girder at its top edge. The two close camera footprints contain zero rear opacity above 5/255. The calibration WebP copies use quality 85 at width 720 or 92 at full width, method 4 and exact=true.",
   "checks": [
     {
       "child": "window",
@@ -41,7 +41,7 @@
         727.417
       ],
       "silhouetteIntersectionOverUnion": 0.999893,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.256,
+      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.314,
       "meanAbsoluteAlphaErrorAcrossFootprint": 0.054
     },
     {
@@ -53,9 +53,9 @@
         1092.733,
         683.338
       ],
-      "silhouetteIntersectionOverUnion": 0.99939,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 2.623,
-      "meanAbsoluteAlphaErrorAcrossFootprint": 0.102
+      "silhouetteIntersectionOverUnion": 0.99918,
+      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 2.563,
+      "meanAbsoluteAlphaErrorAcrossFootprint": 0.115
     },
     {
       "child": "phone-window",
@@ -67,7 +67,7 @@
         320.967
       ],
       "silhouetteIntersectionOverUnion": 0.99955,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.262,
+      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.279,
       "meanAbsoluteAlphaErrorAcrossFootprint": 0.084
     }
   ],
@@ -147,8 +147,8 @@
         "height": 1801,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 3276335,
-        "sha256": "45c5386d17217c656e3f21119a73ca5f4f92d85c41cfcb93b0fb8c28ffc8ff59"
+        "bytes": 3357240,
+        "sha256": "49f54d3381ae9eddf096dd00d1a3ccc6dd016cfb53c39717a5b46344f4d77522"
       },
       "webp": [
         {
@@ -157,8 +157,8 @@
           "height": 450,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 68976,
-          "sha256": "15a732d8769d1d5ffcfdf279e4778732c06abec714fe96b47191a532137195f3"
+          "bytes": 71294,
+          "sha256": "a7a98f5acf82adfc2b21cd65021f2527e4d1ca9c1a1c28325a1ba302908346d7"
         },
         {
           "path": "design/opening/registered/webp/approach-full.webp",
@@ -166,8 +166,8 @@
           "height": 1801,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 686632,
-          "sha256": "ad7c1cab690c91d3abfe53e3e3e322fbcd2ed967d8dd50544b557acd5fea9300"
+          "bytes": 707154,
+          "sha256": "1579ad9512e28455892c8a75813b5a30a2d00d577512c11895c2b4c2d4386ee8"
         }
       ]
     },
@@ -179,8 +179,8 @@
         "height": 1801,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 1310885,
-        "sha256": "d578b3a11d598ee73a8597ece91ed01ce5072d800cf722ce0a7abde99d90ef0a"
+        "bytes": 1299962,
+        "sha256": "c497dd6dedf7850401c61bc8e556bf736b0082e740d1dcd36aa75d506738f415"
       },
       "webp": [
         {
@@ -189,8 +189,8 @@
           "height": 450,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 35650,
-          "sha256": "411c398bbcd0e9ea4c8ef7882fe570185aa13570b408c788a09da878127c6629"
+          "bytes": 35202,
+          "sha256": "74a1425b5143ddeb2990ce7014e5852177bc480605c419b4ed8bd431f39ec1a5"
         },
         {
           "path": "design/opening/registered/webp/orbit-full.webp",
@@ -198,8 +198,8 @@
           "height": 1801,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 337354,
-          "sha256": "407041cfa8de2b679f50704506afce66f2bb22c5a66a99afbd3d8658731ae827"
+          "bytes": 337488,
+          "sha256": "16792b8315cc602636c6ec98f29f0c82536ba104385d0fb8de8fa45844a44a21"
         }
       ]
     },
@@ -243,8 +243,8 @@
         "height": 2912,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 362166,
-        "sha256": "c415557f5edf84e3f094465c09810324cbeda33c297bebf7a18a3bead52d1826"
+        "bytes": 305549,
+        "sha256": "c2d4616b3f918229dd19cc712e3e8d1fd699a0c401336a9b94303a30183cdc96"
       },
       "webp": [
         {
@@ -253,8 +253,8 @@
           "height": 1560,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 31786,
-          "sha256": "b89ec1f2d5945b45d9cacd608c1328bcd33ef4667425364029c0dad625e6b0a2"
+          "bytes": 32462,
+          "sha256": "95ea00834b521bb62d1f5203966ffe8dda0adfb402cb6e8cf73d9ecb219c0b57"
         },
         {
           "path": "design/opening/registered/webp/phone-orbit-full.webp",
@@ -262,8 +262,8 @@
           "height": 2912,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 88986,
-          "sha256": "f601e4cf8536a40a385460a8c7185d72eedc3e0df7ae893ee53f4efc18553815"
+          "bytes": 91146,
+          "sha256": "a7087bc724007ab909c45a05ce32a080aa68caa0421e6d5336c1ca8f9647e76f"
         }
       ]
     }
@@ -275,8 +275,8 @@
       "height": 616,
       "format": "JPEG",
       "mode": "RGB",
-      "bytes": 308680,
-      "sha256": "2885361ac8642f15b340039f674d49e62f76b782ec3961e7896638e20a687049"
+      "bytes": 309874,
+      "sha256": "842d6311449518dc946c281d785213d2d6be59bd43d000563c2b1d306338c426"
     },
     {
       "path": "design/opening/registered/previews/phone.jpg",
@@ -284,8 +284,220 @@
       "height": 539,
       "format": "JPEG",
       "mode": "RGB",
-      "bytes": 155498,
-      "sha256": "3e9b9e29eaf7cb8169811d91eb01e00f0317b1549d27a7d09f09848f4282805c"
+      "bytes": 156523,
+      "sha256": "e978e0e17077e43cfcb093496c440a94bb956ef9807208c7ad459316b5dd1e17"
+    }
+  ],
+  "circularProjection": {
+    "source": {
+      "path": "design/opening/registered/project-ring.py",
+      "sha256": "83b841f3c5575ad72ff5dae4eb734354e72b7dc07e521b6c0b30d497f6e1550c"
+    },
+    "inputCommit": "441978a0dd9dcabbf853f63dc2516a97347aca4e",
+    "rebuild": "uv run design/opening/registered/project-ring.py",
+    "verify": "uv run design/opening/registered/project-ring.py --check",
+    "coordinates": "Native pixels from the top left. The model parameters are [cx, cy, a, s, b]. x=cx+a*cos(t), y=cy+s*cos(t)+b*sin(t). Positive sin(t) is nearest the viewer. Negative sin(t) is the back semicircle. The parameters specify the projected basis of a true circle. The corresponding ellipse is convex everywhere.",
+    "survey": "Read the delivered PNGs, including photographic color/opacity and the complete hidden arc. Every 0.1 degree sample alpha along the analytic outward normal. Measure the centered 12th and 88th percentiles within one connected opaque girder profile. Occupied stations and towers are excluded from the residual survey. A separate 3600-direction check covers the combined silhouette and 1801 directions verify the unmasked rear centerline, including both turnarounds. The close 33×33 window patches are checked against the baseline. RMS and P95 are native perpendicular pixels.",
+    "layouts": {
+      "orbit": {
+        "size": [
+          2880,
+          1801
+        ],
+        "projectionParameters": [
+          1477,
+          903,
+          1268,
+          -14,
+          220
+        ],
+        "circleCenter": [
+          1442.016,
+          897.20417
+        ],
+        "circleRadius": 748.5984,
+        "centerlineLimbIntersections": [
+          [
+            710.949,
+            736.145
+          ],
+          [
+            2167.038,
+            710.81
+          ]
+        ],
+        "total": {
+          "samples": 2182,
+          "rms": 1.012,
+          "p95": 2.0
+        },
+        "sections": {
+          "nearLeft": {
+            "samples": 583,
+            "rms": 1.218,
+            "p95": 2.5
+          },
+          "nearRight": {
+            "samples": 297,
+            "rms": 1.107,
+            "p95": 1.5
+          },
+          "rightTurn": {
+            "samples": 313,
+            "rms": 1.605,
+            "p95": 3.0
+          },
+          "rearLeft": {
+            "samples": 458,
+            "rms": 0.455,
+            "p95": 1.0
+          },
+          "rearRight": {
+            "samples": 531,
+            "rms": 0.442,
+            "p95": 1.0
+          }
+        },
+        "rearCenterlineCoveredSamples": 1801,
+        "continuousFullRingSamples": 3600,
+        "anchorPatchMaxPremultipliedError": 1,
+        "childCameraCoverage": {
+          "approach": {
+            "rawRearPixels": 77976,
+            "visibleRearPixels": 11721,
+            "visibleRearBounds": [
+              0,
+              0,
+              1926,
+              28
+            ]
+          },
+          "window": {
+            "rawRearPixels": 0,
+            "visibleRearPixels": 0,
+            "visibleRearBounds": null
+          }
+        }
+      },
+      "phone-orbit": {
+        "size": [
+          1344,
+          2912
+        ],
+        "projectionParameters": [
+          690,
+          1475,
+          533,
+          -16,
+          131
+        ],
+        "circleCenter": [
+          659.17824,
+          1438.26592
+        ],
+        "circleRadius": 455.10528,
+        "centerlineLimbIntersections": [
+          [
+            204.08,
+            1435.756
+          ],
+          [
+            1110.787,
+            1381.962
+          ]
+        ],
+        "total": {
+          "samples": 2176,
+          "rms": 0.636,
+          "p95": 1.5
+        },
+        "sections": {
+          "nearLeft": {
+            "samples": 583,
+            "rms": 0.596,
+            "p95": 1.0
+          },
+          "nearRight": {
+            "samples": 326,
+            "rms": 0.552,
+            "p95": 1.375
+          },
+          "rightTurn": {
+            "samples": 291,
+            "rms": 1.161,
+            "p95": 2.5
+          },
+          "rearLeft": {
+            "samples": 470,
+            "rms": 0.461,
+            "p95": 1.0
+          },
+          "rearRight": {
+            "samples": 506,
+            "rms": 0.401,
+            "p95": 1.0
+          }
+        },
+        "rearCenterlineCoveredSamples": 1801,
+        "continuousFullRingSamples": 3600,
+        "anchorPatchMaxPremultipliedError": 0,
+        "childCameraCoverage": {
+          "phone-window": {
+            "rawRearPixels": 0,
+            "visibleRearPixels": 0,
+            "visibleRearBounds": null
+          }
+        }
+      }
+    }
+  },
+  "registrationScope": "These footprint checks compare near-only rasters. The rear ring is sampled separately at a common world transform and is occluded per camera.",
+  "previewMethod": "Camera poses from lib/opening-camera.ts at the labeled progress percentages. Each contact sheet uses the rectified sphere, the independent complete rear rail and the near structures. The first and last views use the still painting.",
+  "depthLayers": [
+    {
+      "path": "design/opening/registered/near-approach.png",
+      "width": 2880,
+      "height": 1801,
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 3318079,
+      "sha256": "e86082d6b00847a12d1da253b73886fc2a21805d3ff05bfa4342720d7344f6ff"
+    },
+    {
+      "path": "design/opening/registered/near-orbit.png",
+      "width": 2880,
+      "height": 1801,
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1095986,
+      "sha256": "e85e229098e7108650a071f82c44db56bd6fbfa983d9ac47bd8cac1a43c1063a"
+    },
+    {
+      "path": "design/opening/registered/rear-orbit.png",
+      "width": 2880,
+      "height": 1801,
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 370434,
+      "sha256": "cc0d0edfcfafa141d3940d26779808069f59bbe72def4f1df1824989572f9df9"
+    },
+    {
+      "path": "design/opening/registered/near-phone-orbit.png",
+      "width": 1344,
+      "height": 2912,
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 273242,
+      "sha256": "62c56e11aaed24afecf833fa567e1668a48737b18495f521f77dc893063387fe"
+    },
+    {
+      "path": "design/opening/registered/rear-phone-orbit.png",
+      "width": 1344,
+      "height": 2912,
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 121305,
+      "sha256": "c00a9a18c1578b884a59fe98ad098af596ce725013fa5b4d28acb9bc65a00261"
     }
   ]
 }

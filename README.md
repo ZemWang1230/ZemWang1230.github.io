@@ -24,7 +24,7 @@
 
 首页由配准的舷窗、港站、全环画面构成。桌面母版为 2880 × 1801，手机首尾母版为 1344 × 2912。浏览器按视口与像素密度选择 AVIF，另提供 WebP 和 JPEG。前景与行星各自使用固定遮罩和预设镜头，开场入口先抵达全环，再进入职位。四个舱室为手机另备 1344 × 1679 的取景。
 
-制作源图、局部重绘与尺寸见[开场美术记录](design/opening/provenance.json)、[镜头合成记录](design/opening/compositing/provenance.json)、[舱内竖图记录](design/opening/mobile-rooms/sources.json)和[原轨道环素材](design/orbit/sources.json)。调整滚动距离、窗框跟踪点、星体取景和站标位置使用 `config.yaml`。调整开场母版或配准前景后，运行 `npm run art:opening` 可重建开场 AVIF、中远景 WebP/JPEG 和镜头遮罩。
+制作源图、局部重绘与尺寸见[开场美术记录](design/opening/provenance.json)、[镜头合成记录](design/opening/compositing/provenance.json)、[舱内竖图记录](design/opening/mobile-rooms/sources.json)和[原轨道环素材](design/orbit/sources.json)。调整滚动距离、窗框跟踪点、星体取景和站标位置使用 `config.yaml`。调整开场母版或配准前景后，运行 `npm run art:opening` 可重建校圆后的天空、完整后轨、前景遮罩和开场各档图片。
 
 ## 发布与验证
 

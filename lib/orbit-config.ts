@@ -61,11 +61,11 @@ for (const name of [
     where = "opening.planet." + name;
   if (!Array.isArray(disk) || disk.length !== 4)
     throw Error("config.yaml: " + where + " needs [center x, center y, radius x, radius y]");
+  numberIn(disk[3], 0.01, 3, where); // Vertical radius of the unrectified art, used by the offline encoder.
   planet[name] = {
     x: numberIn(disk[0], -2, 3, where),
     y: numberIn(disk[1], -2, 3, where),
-    rx: numberIn(disk[2], 0.01, 3, where),
-    ry: numberIn(disk[3], 0.01, 3, where),
+    radius: numberIn(disk[2], 0.01, 3, where),
   };
 }
 
