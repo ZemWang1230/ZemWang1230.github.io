@@ -1,140 +1,146 @@
 {
   "coordinates": "The registered plates use uncropped source pixels. The camera anchors and horizontal planetary radius are in config.yaml. The complete ring projection and raster measurements are in registered/provenance.json.",
   "sourcePaintings": "design/opening/provenance.json",
-  "subjectIsolation": "design/opening/compositing/provenance.json",
+  "subjectIsolation": "design/opening/registered/provenance.json",
   "delivery": "The browser draws the full rear semicircle below its own uniformly scaled planetary disc and the near subjects above it. The geometry production source also writes still-camera RGBA composites and calibration WebP files. The browser delivery encoder consumes these registered masters.",
   "images": [
     {
       "path": "design/opening/registered/approach.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "49f54d3381ae9eddf096dd00d1a3ccc6dd016cfb53c39717a5b46344f4d77522"
+      "sha256": "955c45c451c3dca1a04824c6247fbaf3e092c67f0485262c1685d95a91d4428d"
     },
     {
       "path": "design/opening/registered/near-approach.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "e86082d6b00847a12d1da253b73886fc2a21805d3ff05bfa4342720d7344f6ff"
+      "sha256": "056db6b3ec9fa1fbfb9fce87fc62a5cbf8493630e160c3b97907409af5ae0e69"
     },
     {
       "path": "design/opening/registered/near-orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "e85e229098e7108650a071f82c44db56bd6fbfa983d9ac47bd8cac1a43c1063a"
+      "sha256": "c9b07ebdcdc58786f14977f0caaf78f129bf3a24621b355fe11932392b1a63c9"
     },
     {
       "path": "design/opening/registered/near-phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "62c56e11aaed24afecf833fa567e1668a48737b18495f521f77dc893063387fe"
+      "sha256": "2106458a3eba586bdbcc054d223dc91045f04b956883e65dd1d91cb08a6bc79a"
     },
     {
       "path": "design/opening/registered/orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "c497dd6dedf7850401c61bc8e556bf736b0082e740d1dcd36aa75d506738f415"
+      "sha256": "3c6aff57d909e5af3841543e0bab215fd05f037664193c6cc8733371205267ea"
     },
     {
       "path": "design/opening/registered/phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "c2d4616b3f918229dd19cc712e3e8d1fd699a0c401336a9b94303a30183cdc96"
+      "sha256": "e95ef5da450011db23294f7834859ea644048119f793473674b7423739e916a3"
     },
     {
       "path": "design/opening/registered/phone-window.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "1dc979ab49c542787d2afbb847d914737f8cd6acd2b68cf6970609f0e37e0488"
+      "sha256": "947a1474b81b0b172a41683be8ba8e898776c65acb6b5dda023c9a69a04b1dc4"
     },
     {
       "path": "design/opening/registered/previews/desktop.jpg",
       "width": 1380,
       "height": 616,
-      "sha256": "842d6311449518dc946c281d785213d2d6be59bd43d000563c2b1d306338c426"
+      "sha256": "dc06ee01edd4ba36c408d30fce9ccced108ebf95f648687019cca3f67bcdc156"
     },
     {
       "path": "design/opening/registered/previews/phone.jpg",
       "width": 960,
       "height": 539,
-      "sha256": "e978e0e17077e43cfcb093496c440a94bb956ef9807208c7ad459316b5dd1e17"
+      "sha256": "001bdefa046a4babad0ed7745c6bd23e1b4f979cab1367e52a27053834ef3ef3"
     },
     {
       "path": "design/opening/registered/rear-orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "cc0d0edfcfafa141d3940d26779808069f59bbe72def4f1df1824989572f9df9"
+      "sha256": "d71b1d0bad7538342d164cc414a64106f4ac6919f721b47a9432cad7ee6b4211"
     },
     {
       "path": "design/opening/registered/rear-phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "c00a9a18c1578b884a59fe98ad098af596ce725013fa5b4d28acb9bc65a00261"
+      "sha256": "e83a71230698f9992d243ac964f7b75a4d5c735f6e3cfd42293bc5c5b6477e7e"
     },
     {
       "path": "design/opening/registered/webp/approach-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "a7a98f5acf82adfc2b21cd65021f2527e4d1ca9c1a1c28325a1ba302908346d7"
+      "sha256": "71030d3e0e9c7c7382707bc55e19af8bccb68f4ad5dcadc634521f196ed32259"
     },
     {
       "path": "design/opening/registered/webp/approach-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "1579ad9512e28455892c8a75813b5a30a2d00d577512c11895c2b4c2d4386ee8"
+      "sha256": "8f366008705096d045a5f0e179041c7bd6733caa70d913e1d8962b0b5557c221"
     },
     {
       "path": "design/opening/registered/webp/orbit-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "74a1425b5143ddeb2990ce7014e5852177bc480605c419b4ed8bd431f39ec1a5"
+      "sha256": "095543c0dd55b24dfcee4adaa99ba796f06767e735143e5abc8f7a68707e06f6"
     },
     {
       "path": "design/opening/registered/webp/orbit-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "16792b8315cc602636c6ec98f29f0c82536ba104385d0fb8de8fa45844a44a21"
+      "sha256": "2d5deb6e0583b1c8822a93f48c0ea103b1c476d899c98fdc2468467b34add66f"
     },
     {
       "path": "design/opening/registered/webp/phone-orbit-720.webp",
       "width": 720,
       "height": 1560,
-      "sha256": "95ea00834b521bb62d1f5203966ffe8dda0adfb402cb6e8cf73d9ecb219c0b57"
+      "sha256": "5e38fab9897f084400deed6ab250d3f500e74ef5c5aac4102a0e3acd080a56cb"
     },
     {
       "path": "design/opening/registered/webp/phone-orbit-full.webp",
       "width": 1344,
       "height": 2912,
-      "sha256": "a7087bc724007ab909c45a05ce32a080aa68caa0421e6d5336c1ca8f9647e76f"
+      "sha256": "1cae8dbcfcd0bb7abbb9b79685871322543e3b35102b60183c103f0069e069fe"
     },
     {
       "path": "design/opening/registered/webp/phone-window-720.webp",
       "width": 720,
       "height": 1560,
-      "sha256": "b33b551de8079bb6f18f19500b1339b831a817e1b768730098877c2c6d09e998"
+      "sha256": "31e01595a4ffeeb71a6ddd451eee81b8ed1ff354394caae18877295be147394c"
     },
     {
       "path": "design/opening/registered/webp/phone-window-full.webp",
       "width": 1344,
       "height": 2912,
-      "sha256": "fe963370032e313f06b951b3288534ec6dba93c12a488dbd67b6f79cad013b35"
+      "sha256": "ccb8035deea2de3b2f67075c2740bf257e9b979d803b7bbf32d2df3720e8898b"
     },
     {
       "path": "design/opening/registered/webp/window-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "e0459fb935feea494729f41c22da3f329565b29e926b9d7b63aa1f8756669e16"
+      "sha256": "0a8e84ac83d7db082946f48c57d34393e6f45565f8c270a1abc5dceed48009eb"
     },
     {
       "path": "design/opening/registered/webp/window-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "21dea2eaf4141df985cc983f94648f6caff6a265b32c95f5bc518ce9e9b3d244"
+      "sha256": "9c2dd5e4e613eaaed88c021fb0eec2268efb26bc38a7bb02a8887f2a6e1570af"
     },
     {
       "path": "design/opening/registered/window.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "f0c3cec441d197170a0e451f2a3335cade68937b61b74b0cd1c27c047fb12483"
+      "sha256": "22ab4ec563f8dc8650e3e2d80c8dcce49f27a86b1097a42779fe21735d136ce9"
+    },
+    {
+      "path": "design/opening/registered/phone-window-overscan.png",
+      "width": 4096,
+      "height": 2560,
+      "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28"
     }
   ],
   "depth": {
@@ -154,5 +160,6 @@
       "rear": "rear-phone-orbit.png"
     },
     "holdout": "At every camera pose the spherical planet covers the complete back half. The front stations, antennae and flight craft remain in the near field. All images share their camera origin and dimensions."
-  }
+  },
+  "portraitDetail": "design/opening/registered/overscan.json"
 }

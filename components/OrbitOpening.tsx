@@ -13,6 +13,7 @@ import {
   type CameraPlane,
 } from "@/lib/opening-camera";
 import { artUrl, artSet } from "@/lib/orbit-art";
+import detailFrames from "@/public/opening/detail-frames.json";
 import { icons } from "@/lib/site-icons";
 import { OpeningPlate } from "./OpeningPlate";
 import { SiteIcon } from "./SiteIcon";
@@ -33,12 +34,12 @@ function decodeMatte(key: string) {
   return result;
 }
 
-type Scenery = "sky" | "rear";
+type Scenery = "sky" | "rear" | "detail";
 type LoadStatus = "waiting" | "ready" | "failed";
 
 function positionLayer(
   element: HTMLElement,
-  plane: CameraPlane,
+  plane: Pick<CameraPlane, "width" | "height">,
   pose: { x: number; y: number; scale: number },
 ) {
   const width = plane.width + "px",
@@ -46,6 +47,28 @@ function positionLayer(
   if (element.style.width !== width) element.style.width = width;
   if (element.style.height !== height) element.style.height = height;
   element.style.transform = "translate3d(" + pose.x + "px," + pose.y + "px,0) scale(" + pose.scale + ")";
+}
+
+function positionCrop(
+  element: HTMLElement,
+  plane: CameraPlane,
+  pose: { x: number; y: number; scale: number },
+  crop: { nativeFrame: number[]; bbox: number[] },
+) {
+  const [left, top, width, height] = crop.bbox;
+  const px = plane.width / crop.nativeFrame[0],
+    py = plane.height / crop.nativeFrame[1];
+  positionLayer(
+    element,
+    { width: width * px, height: height * py },
+    { x: pose.x + left * px * pose.scale, y: pose.y + top * py * pose.scale, scale: pose.scale },
+  );
+}
+function detailSet(key: keyof typeof detailFrames) {
+  return artSet(
+    "/opening/" + key + "-",
+    detailFrames[key].widths.map((w) => [w + ".webp", w]),
+  );
 }
 
 function SceneryPicture({
@@ -57,30 +80,42 @@ function SceneryPicture({
   element: RefObject<HTMLPictureElement | null>;
   onResult: (name: Scenery, status: LoadStatus, src: string) => void;
 }) {
-  const base = "/opening/" + name + "-";
+  const classes = {
+    sky: "opening-environment opening-planet",
+    rear: "opening-rear",
+    detail: "opening-front-detail",
+  };
   return (
-    <picture
-      className={name === "sky" ? "opening-environment" : "opening-rear"}
-      ref={element}
-      aria-hidden="true"
-    >
-      <source
-        media="(max-width: 700px)"
-        type="image/webp"
-        srcSet={artSet(base + "phone-", [
-          ["720.webp", 720],
-          ["full.webp", 1344],
-        ])}
-        sizes="100vw"
-      />
-      <source
-        type="image/webp"
-        srcSet={artSet(base + "wide-", [
-          ["720.webp", 720],
-          ["full.webp", 2880],
-        ])}
-        sizes="100vw"
-      />
+    <picture className={classes[name]} ref={element} aria-hidden="true">
+      {name === "sky" ? (
+        <source
+          type="image/webp"
+          srcSet={artSet("/opening/earth-", [
+            ["720.webp", 720],
+            ["1280.webp", 1280],
+            ["1920.webp", 1920],
+            ["3072.webp", 3072],
+          ])}
+          sizes="(max-width: 700px) 140vw, (max-aspect-ratio: 8/5) 180vh, 116vw"
+        />
+      ) : name === "detail" ? (
+        <source
+          type="image/webp"
+          media="(max-width: 700px)"
+          srcSet={detailSet("front-phone-detail")}
+          sizes="245vw"
+        />
+      ) : (
+        <>
+          <source
+            type="image/webp"
+            media="(max-width: 700px)"
+            srcSet={detailSet("rear-phone-detail")}
+            sizes="250vw"
+          />
+          <source type="image/webp" srcSet={detailSet("rear-wide-detail")} sizes="175vw" />
+        </>
+      )}
       <img
         loading="lazy"
         alt=""
@@ -114,13 +149,16 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     rail = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLPictureElement>(null),
     rear = useRef<HTMLPictureElement>(null);
-  const globe = useRef<HTMLDivElement>(null);
+  const phoneDetail = useRef<HTMLPictureElement>(null),
+    detailDecodedAt = useRef(-Infinity);
+  const [requestedDetail, setRequestedDetail] = useState(false);
   const contextPlate = useRef<HTMLDivElement>(null),
     layoutPoster = useRef<HTMLDivElement>(null);
   const urls = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
   const scenery = useRef<Record<Scenery, { status: LoadStatus; src: string }>>({
     sky: { status: "waiting", src: "" },
     rear: { status: "waiting", src: "" },
+    detail: { status: "waiting", src: "" },
   });
   const failed = useRef<Record<CameraLayer, string>>({ near: "", mid: "", wide: "" });
   const wake = useRef<() => void>(() => {}),
@@ -151,6 +189,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       travel = 1,
       requested = 0,
       skipMid = false;
+    let midHandoff: number | null = null;
     let visible =
       root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight;
     let landscape = frame.clientWidth > frame.clientHeight;
@@ -182,17 +221,19 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       if (maskMode === mode) return;
       maskMode = mode;
       const layout = planes.wide.art === "phone-orbit" ? "phone" : "wide";
-      for (const name of ["sky", "rear"] as const) {
-        if (!scenery.current[name].src.includes("/" + name + "-" + layout + "-"))
-          scenery.current[name] = { status: "waiting", src: "" };
-      }
+      if (!scenery.current.rear.src.includes("/rear-" + layout + "-"))
+        scenery.current.rear = { status: "waiting", src: "" };
       const version = ++maskVersion;
       maskStatus = "waiting";
       if (!CSS.supports("mask-image", "url(/)")) {
         maskStatus = "failed";
         return;
       }
-      const keys = [subjectMattes[planes.near.art], subjectMattes[planes.wide.art]];
+      const keys = [
+        subjectMattes[planes.near.art],
+        "front-" + planes.near.art,
+        subjectMattes[planes.wide.art],
+      ];
       if (!compact.matches) keys.push(subjectMattes.approach);
       Promise.all(keys.map(decodeMatte)).then((flags) => {
         if (version === maskVersion) {
@@ -209,7 +250,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     }
     function compositionStatus(): LoadStatus {
       const states = [maskStatus, scenery.current.sky.status, scenery.current.rear.status];
-      return states.includes("failed") ? "failed" : states.includes("waiting") ? "waiting" : "ready";
+      if (states.includes("failed")) return "failed";
+      // Overscan refines a working foreground. Its transfer never changes the
+      // depth order or switches the already decoded globe to a flat exposure.
+      return states.includes("waiting") ? "waiting" : "ready";
     }
     function boundCompositionWait() {
       if (compositionTimer || bypass || compositionStatus() !== "waiting") return;
@@ -236,17 +280,23 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       const target = clamp((scrollY - top) / travel);
       lastPinned = scrollY >= top && scrollY <= top + travel + 1 ? target : null;
       if (target > 0.005) {
+        if (planes.near.art === "phone-window" && target < 0.89 && !phoneDetail.current)
+          setRequestedDetail(true);
         prepare(target > 0.09 ? 2 : 1);
       }
       if (target < 0.005 && display < 0.01) {
         skipMid = false;
         bypass = false;
       }
-      if (target > 0.62 && !decoded("mid") && decoded("wide")) skipMid = true;
+      if (skipMid && decoded("mid")) {
+        skipMid = false;
+        if (!compact.matches && display > 0.001 && display < 0.999) midHandoff = time;
+      }
+      if (!compact.matches && target > 0.62 && !decoded("mid") && decoded("wide")) skipMid = true;
       const two = compact.matches || rejected("mid") || skipMid;
-      const split = cameraShot(planes, 0, two).split;
+      const split = cameraShot(planes, 0, two, compact.matches).split;
       if (holding) {
-        const wanted = cameraShot(planes, target, two);
+        const wanted = cameraShot(planes, target, two, compact.matches);
         const required = [wanted.detail, wanted.exterior].filter((p) => p.opacity > 0.001);
         const settled = (layer: CameraLayer) => {
           const img = refs[layer].current?.querySelector("img");
@@ -309,45 +359,80 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         skipMid = false;
         bypass = false;
       }
-      const shot = cameraShot(planes, display, two);
+      const shot = cameraShot(planes, display, two, compact.matches);
+      const levelMix = midHandoff === null ? 1 : ease(time - midHandoff, 0, 180);
+      if (levelMix === 1) midHandoff = null;
+      const previousLevels =
+        midHandoff === null ? null : cameraShot(planes, display, true, compact.matches);
       const nearest = shot.t < 0.5 ? shot.detail.layer : shot.exterior.layer;
       if (decoded(nearest)) previousStill = urls.current[nearest];
       // The first and last stops use the actual opaque painting, including the edge of the hull.
       const inTransit = composited && display > 0.001 && display < 0.999;
-      // Same sphere texture and transform on both sides of the rear rail. The
-      // circular clip covers precisely the far metal that passes behind the globe.
-      const show = inTransit ? "1" : "0";
-      if (sky.current && rear.current && globe.current) {
-        sky.current.style.opacity = rear.current.style.opacity = globe.current.style.opacity = show;
+      // Real depth order: the complete rear span, the photographed globe, then the
+      // foreground structure. The black space outside the photograph stays still.
+      if (sky.current && rear.current) {
+        sky.current.style.opacity = rear.current.style.opacity = inTransit ? "1" : "0";
         if (inTransit) {
-          const bg = planetPose(planes, settings.planet, shot);
-          positionLayer(sky.current, planes.wide, bg);
-          positionLayer(rear.current, planes.wide, shot.ring);
-          positionLayer(globe.current, planes.wide, bg);
+          const disk = planetPose(planes, settings.planet, shot);
+          const rearCrop =
+            detailFrames[planes.wide.art === "phone-orbit" ? "rear-phone-detail" : "rear-wide-detail"];
+          positionCrop(rear.current, planes.wide, shot.ring, rearCrop);
+          positionLayer(sky.current, { width: disk.diameter, height: disk.diameter }, disk);
         }
       }
-      // Preserve the artist's full exposure right at either end of the move.
-      const closeContext = shot.detail.layer === "near" ? 1 - ease(display, 0.001, 0.12) : 0;
-      const farContext = shot.exterior.layer === "wide" ? ease(display, 0.935, 0.997) : 0;
+      // This registered overscan supplies the cheeks, sockets and sides of the
+      // inhabited station outside the narrow opening photograph, at optical resolution.
+      const showDetail =
+        inTransit &&
+        planes.near.art === "phone-window" &&
+        shot.detail.layer === "near" &&
+        scenery.current.detail.status === "ready";
+      const detailMix = showDetail ? ease(time - detailDecodedAt.current, 0, 180) : 0;
+      if (phoneDetail.current) {
+        phoneDetail.current.style.opacity = String(shot.detail.opacity * detailMix);
+        if (showDetail)
+          positionCrop(
+            phoneDetail.current,
+            planes.near,
+            shot.detail,
+            detailFrames["front-phone-detail"],
+          );
+      }
+      // Cover the feathered edges of the close exposure as it leaves the viewport.
+      // Only metal is carried here; the moving globe always comes from one photograph.
       const plate = contextPlate.current;
       if (plate) {
-        const pose = closeContext > 0 ? shot.detail : shot.exterior;
-        const alpha = inTransit ? Math.max(closeContext, farContext) : 0;
+        const alpha = inTransit && shot.detail.layer === "near" ? 1 - ease(display, 0.001, 0.12) : 0;
         plate.style.opacity = String(alpha);
-        const src = urls.current[pose.layer];
+        const src = urls.current.near;
         if (alpha > 0 && src) {
-          const plane = planes[pose.layer];
-          const background = 'url("' + src + '")';
-          if (plate.style.backgroundImage !== background) plate.style.backgroundImage = background;
-          positionLayer(plate, plane, pose);
+          const image = 'url("' + src + '")';
+          if (plate.style.backgroundImage !== image) plate.style.backgroundImage = image;
+          const matte = "front-" + planes.near.art;
+          if (plate.dataset.matte !== matte) {
+            plate.style.maskImage = 'url("' + artUrl("/opening/masks/" + matte + ".png") + '")';
+            plate.dataset.matte = matte;
+          }
+          positionLayer(plate, planes.near, shot.detail);
         }
       }
       for (const name of ["wide", "mid", "near"] as const) {
         const el = refs[name].current;
         if (!el) continue;
-        const pose =
+        const current =
           name === shot.detail.layer ? shot.detail : name === shot.exterior.layer ? shot.exterior : null;
-        const alpha = pose && !rejected(name) && (name === "near" || decoded(name)) ? pose.opacity : 0;
+        const prior =
+          previousLevels &&
+          (name === previousLevels.detail.layer
+            ? previousLevels.detail
+            : name === previousLevels.exterior.layer
+              ? previousLevels.exterior
+              : null);
+        const pose = current ?? prior;
+        const weight = previousLevels
+          ? (prior?.opacity ?? 0) * (1 - levelMix) + (current?.opacity ?? 0) * levelMix
+          : (current?.opacity ?? 0);
+        const alpha = !rejected(name) && (name === "near" || decoded(name)) ? weight : 0;
         el.style.opacity = String(alpha);
         if (!pose || alpha === 0) continue;
         const plane = planes[name];
@@ -375,7 +460,12 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       }
       if (rail.current) rail.current.style.transform = "scaleX(" + display + ")";
       destination(target > 0.96);
-      if (Math.abs(available - display) > 0.0001 || coverage > 0) {
+      if (
+        Math.abs(available - display) > 0.0001 ||
+        coverage > 0 ||
+        midHandoff !== null ||
+        (showDetail && detailMix < 1)
+      ) {
         lastTime = time;
         frameId = requestAnimationFrame(paint);
       } else lastTime = 0;
@@ -409,12 +499,9 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         layoutPoster.current.style.backgroundImage = 'url("' + previousStill + '")';
         frame.classList.add("holding-layout");
         skipMid = false;
+        midHandoff = null;
       }
       planes = nextPlanes;
-      if (globe.current) {
-        const disk = settings.planet[planes.wide.art];
-        globe.current.style.clipPath = `circle(${planes.wide.width * disk.radius}px at ${disk.x * 100}% ${disk.y * 100}%)`;
-      }
       setDesktop(!compact.matches);
       setInteractive(!reduce.matches);
       if (requested) prepareMattes();
@@ -436,7 +523,11 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       clearTimeout(idle);
       idle = setTimeout(() => prepare(), 380);
     }
-    const intent = () => prepare();
+    const intent = () => {
+      if (planes.near.art === "phone-window" && !reduce.matches && (scrollY - top) / travel < 0.89)
+        setRequestedDetail(true);
+      prepare();
+    };
     wake.current = request;
     prime.current = intent;
     const size = new ResizeObserver(measure);
@@ -500,9 +591,14 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     wake.current();
   };
   const sceneryResult = (name: Scenery, status: LoadStatus, src: string) => {
+    const layer = name === "sky" ? sky.current : name === "rear" ? rear.current : phoneDetail.current;
+    const variant = matchMedia("(max-width: 700px)").matches ? "phone" : "wide";
+    if (name === "rear" && src && !src.includes("/rear-" + variant + "-")) return;
+    if (status === "failed" && scenery.current[name].status === "ready") return;
+    if (status === "ready" && layer) layer.style.backgroundImage = 'url("' + src + '")';
+    if (name === "detail" && status === "ready" && scenery.current.detail.status !== "ready")
+      detailDecodedAt.current = performance.now();
     scenery.current[name] = { status, src };
-    if (name === "sky" && globe.current && status === "ready")
-      globe.current.style.backgroundImage = 'url("' + src + '")';
     wake.current();
   };
   return (
@@ -521,11 +617,10 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       <div className="opening-frame" ref={stage}>
         {level > 0 && (
           <>
-            <SceneryPicture name="sky" element={sky} onResult={sceneryResult} />
             <SceneryPicture name="rear" element={rear} onResult={sceneryResult} />
+            <SceneryPicture name="sky" element={sky} onResult={sceneryResult} />
           </>
         )}
-        <div ref={globe} className="opening-planet" aria-hidden="true" />
         <div ref={contextPlate} className="opening-bookend" aria-hidden="true" />
         {level > 0 && (!desktop || level > 1) && (
           <OpeningPlate
@@ -539,6 +634,9 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         )}
         {level > 0 && desktop && (
           <OpeningPlate layer="mid" element={mid} scene="approach" onReady={loaded} onFailed={broken} />
+        )}
+        {requestedDetail && (
+          <SceneryPicture name="detail" element={phoneDetail} onResult={sceneryResult} />
         )}
         <OpeningPlate
           layer="near"

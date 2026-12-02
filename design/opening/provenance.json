@@ -279,8 +279,8 @@
           "height": 450,
           "format": "WebP",
           "quality": 83,
-          "bytes": 89794,
-          "sha256": "9a3b4e2c9d529ea5822e23ee9bbc7d8e469936dcd6903297996adc9bf80e05b8"
+          "bytes": 90778,
+          "sha256": "aad3718cdbbe0dfee84f6441c7a23ce6a9be80cdc7647008765bd2af5d755ce9"
         },
         {
           "path": "public/opening/window-1280.webp",
@@ -288,8 +288,8 @@
           "height": 800,
           "format": "WebP",
           "quality": 88,
-          "bytes": 316450,
-          "sha256": "b382d1d01df2a0e9d38107ed6a8e1711820796484de1148ab4b1f65ba1ff10be"
+          "bytes": 314538,
+          "sha256": "543991e9b784c612754c071ddba40c88df3303f1f0bab339204deef640a50007"
         },
         {
           "path": "public/opening/window-full.webp",
@@ -297,8 +297,8 @@
           "height": 1801,
           "format": "WebP",
           "quality": 91,
-          "bytes": 1479492,
-          "sha256": "f8ae9490e65c9626a1d24e78f6b5ad9fbdd077e678893feee926de40c40b7faf"
+          "bytes": 1413716,
+          "sha256": "7fe1fa375e110a1f65facf48e4745f5f2523ad353ac6fd33e028b3960777b72e"
         },
         {
           "path": "public/opening/window-fallback.jpg",
@@ -306,10 +306,12 @@
           "height": 600,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 173238,
-          "sha256": "311c86ad139705e8cd6299a4eafc680744a6488c7799ef456e3a29f3e17b5cb1"
+          "bytes": 173749,
+          "sha256": "e25c0d74ab23e84c0456a9ef322207917ddc916cc0fdbe75129914c5f2302702"
         }
-      ]
+      ],
+      "deliveryForeground": "design/opening/registered/window.png",
+      "deliveryBackdrop": "design/opening/photography/earth.png"
     },
     {
       "key": "approach",
@@ -529,8 +531,8 @@
           "height": 450,
           "format": "WebP",
           "quality": 83,
-          "bytes": 70536,
-          "sha256": "b459f6626822f0b4437b6367f1b7a13462b015e450d1583c8efc950fdbfe9298"
+          "bytes": 62122,
+          "sha256": "4633130070d5ca2a391bc5e0697513bd591901272af7ca33b4bfab04ffdcebef"
         },
         {
           "path": "public/opening/approach-1280.webp",
@@ -538,8 +540,8 @@
           "height": 800,
           "format": "WebP",
           "quality": 88,
-          "bytes": 214108,
-          "sha256": "e7b3957e97850b01735ad4e5c1dfc1188400cb9ca85659ca1ba0db304263aeff"
+          "bytes": 203308,
+          "sha256": "28038898ce1598a472320af09588052360e97f384f0e3a37e553b9d94edd3740"
         },
         {
           "path": "public/opening/approach-full.webp",
@@ -547,8 +549,8 @@
           "height": 1801,
           "format": "WebP",
           "quality": 91,
-          "bytes": 763270,
-          "sha256": "323b564272a07a46e5eab4cd22fa2e55b730f740ad2214e3895047e91762dadb"
+          "bytes": 925126,
+          "sha256": "e44facde1812fc556e45e01446faaa196ff73840b014b85301bd864672501f42"
         },
         {
           "path": "public/opening/approach-fallback.jpg",
@@ -556,12 +558,12 @@
           "height": 600,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 130407,
-          "sha256": "1f55fc003213f3c53e3aa909cf4a94842f9951ef2f9d76a7728efd19ba4e86e4"
+          "bytes": 120081,
+          "sha256": "ca0d7bf0d079f87b7b41a067d4eb2a3d28cef1888a23f33983a2ebbb2d4ec99e"
         }
       ],
       "deliveryForeground": "design/opening/registered/approach.png",
-      "deliveryBackdrop": "design/opening/compositing/sky-wide.png"
+      "deliveryBackdrop": "design/opening/photography/earth.png"
     },
     {
       "key": "orbit",
@@ -781,8 +783,8 @@
           "height": 450,
           "format": "WebP",
           "quality": 83,
-          "bytes": 49482,
-          "sha256": "da5922bf6a64885c9a471679154b3030574375ae643000a3ee3d6114e936ba65"
+          "bytes": 39540,
+          "sha256": "0cf51d816d4a4af95d94bbe5ec2511a85319a29a5541e1d9dd632c5f3b561fcb"
         },
         {
           "path": "public/opening/orbit-1280.webp",
@@ -790,8 +792,8 @@
           "height": 800,
           "format": "WebP",
           "quality": 88,
-          "bytes": 187292,
-          "sha256": "96f6db0a97abc244c33dfca3c75dbbb9a56b41b4fcbfc568c901980594c33495"
+          "bytes": 137238,
+          "sha256": "b4ba4eeb02860be8bc7f75d493463daaf18b733f4f05501107e53d321c5ba325"
         },
         {
           "path": "public/opening/orbit-full.webp",
@@ -799,8 +801,8 @@
           "height": 1801,
           "format": "WebP",
           "quality": 91,
-          "bytes": 752996,
-          "sha256": "76599f79c4440de87416c003ea4c818e093ea7385fb9ced27e73ee38c10a7af6"
+          "bytes": 609424,
+          "sha256": "fc589bc966b48d1724ae75129a6165b1544ac589e95354634e80e174da220b06"
         },
         {
           "path": "public/opening/orbit-fallback.jpg",
@@ -808,12 +810,12 @@
           "height": 600,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 104250,
-          "sha256": "3f38a85822dc8e43aa8aa5e439aabb525b1187f32c3537c3de61907090f7ae19"
+          "bytes": 81024,
+          "sha256": "c4693a946afaa383af818744dc81d53f2dc0a3ba6ccf2f6ed1c00eb06eed4024"
         }
       ],
       "deliveryForeground": "design/opening/registered/orbit.png",
-      "deliveryBackdrop": "design/opening/compositing/sky-wide.png"
+      "deliveryBackdrop": "design/opening/photography/earth.png"
     },
     {
       "key": "phone-window",
@@ -1023,8 +1025,8 @@
           "height": 1560,
           "format": "WebP",
           "quality": 83,
-          "bytes": 156238,
-          "sha256": "8c3192b0cf477404f1a8a115722b173db08e12907906c6169c6e6b4a7d83296a"
+          "bytes": 137466,
+          "sha256": "7596f4016d8ccfc38a1d944ce7e5b81a7482db13fbed788ea1ac71f5ff034852"
         },
         {
           "path": "public/opening/phone-window-1280.webp",
@@ -1032,8 +1034,8 @@
           "height": 2773,
           "format": "WebP",
           "quality": 88,
-          "bytes": 478296,
-          "sha256": "027d4ff89b6c48a3d143fb01cb678165f0ab83f462e97e68af694ebd2804bb01"
+          "bytes": 426524,
+          "sha256": "829c1f4a15115b37fac0a53b55fb8014cbb481616b7bc2468fad90bddc2dc3ee"
         },
         {
           "path": "public/opening/phone-window-full.webp",
@@ -1041,8 +1043,8 @@
           "height": 2912,
           "format": "WebP",
           "quality": 91,
-          "bytes": 626642,
-          "sha256": "979711e7db912fd6626763216a2f83d554bdb71baa7fd2b2e1e890b32eca258d"
+          "bytes": 570126,
+          "sha256": "a1fc2ce8779c4e83e129a5a8939e5577eea76a0c73abdf937c0b832279494325"
         },
         {
           "path": "public/opening/phone-window-fallback.jpg",
@@ -1050,10 +1052,12 @@
           "height": 1560,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 203586,
-          "sha256": "e46c46fe1cd9a6892cd66f7c29bcda61b01a894f11fee7bd8231ad65c06fb357"
+          "bytes": 181270,
+          "sha256": "697967ca3c31f9d8899317ba70b41f7efe9ecb8d61a945209d65670ce860dbf0"
         }
-      ]
+      ],
+      "deliveryForeground": "design/opening/registered/phone-window.png",
+      "deliveryBackdrop": "design/opening/photography/earth.png"
     },
     {
       "key": "phone-orbit",
@@ -1264,8 +1268,8 @@
           "height": 1560,
           "format": "WebP",
           "quality": 83,
-          "bytes": 87444,
-          "sha256": "3141a5a1f3c681e281f383f1d7dec66524242f32e5698769640bfdd2c16cb08b"
+          "bytes": 57416,
+          "sha256": "16670103784ef1df1303afd6a7cd419eae01643100452792636f2aef35ec11c1"
         },
         {
           "path": "public/opening/phone-orbit-1280.webp",
@@ -1273,8 +1277,8 @@
           "height": 2773,
           "format": "WebP",
           "quality": 88,
-          "bytes": 261786,
-          "sha256": "140eebc1c93b51a84b42be77fbf8649ad043526aebaa8590dd7b4437f271e352"
+          "bytes": 187612,
+          "sha256": "1c94ff9ba4d064f21ca4a6cf773e0531569ec35828b19af75b28a3fe6bab4b63"
         },
         {
           "path": "public/opening/phone-orbit-full.webp",
@@ -1282,8 +1286,8 @@
           "height": 2912,
           "format": "WebP",
           "quality": 91,
-          "bytes": 346726,
-          "sha256": "c43437b8396fbf35a45989eb49bb5b00c03e1e2c695c442221d75698dc9a9f89"
+          "bytes": 241966,
+          "sha256": "4e05363ededef6d7c1be64e621fec56b33cc4286d1bc8722c497d156b56fe6a4"
         },
         {
           "path": "public/opening/phone-orbit-fallback.jpg",
@@ -1291,12 +1295,12 @@
           "height": 1560,
           "format": "JPEG",
           "quality": 83,
-          "bytes": 125843,
-          "sha256": "a30ff2d7c64c417db2020631a18c1ad884a929f9f9a109edf9d4b8f3b4ea6350"
+          "bytes": 74416,
+          "sha256": "b6410121bd9e34fed60cf7fc6f7a3e3229352745649dbef3a618253b956dccc5"
         }
       ],
       "deliveryForeground": "design/opening/registered/phone-orbit.png",
-      "deliveryBackdrop": "design/opening/compositing/sky-phone.png"
+      "deliveryBackdrop": "design/opening/photography/earth.png"
     }
   ]
 }

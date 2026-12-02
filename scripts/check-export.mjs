@@ -5,7 +5,8 @@ import { checkOrbitGeometry } from "./check-orbit-geometry.mjs";
 import { projects } from "../lib/experience.ts";
 import { formatDisplayDate } from "../lib/articles.ts";
 import { articleImagePath, renderMarkdown } from "../lib/markdown.ts";
-import "../lib/orbit-config.ts";
+import { openingSettings } from "../lib/orbit-config.ts";
+import { cameraPlanes, cameraShot, planetPose } from "../lib/opening-camera.ts";
 
 const root = join(process.cwd(), "out");
 assert.equal(formatDisplayDate("2025-01-22T00:44:00+08:00"), "January 22, 2025");
@@ -93,6 +94,8 @@ for (const name of [
   "front-phone-orbit",
   "front-approach",
   "front-approach-edge",
+  "front-window-edge",
+  "front-phone-window-edge",
   "phone-window-edge",
 ]) {
   accessSync(join(root, "opening/masks", name + ".png"));
@@ -101,6 +104,62 @@ for (const { id } of projects) {
   assert.ok(mobileRooms[id]?.width >= 1170, "Missing 3x portrait interior: " + id);
   for (const suffix of ["720.webp", "full.webp", "fallback.jpg"])
     accessSync(join(root, "opening", id + "-room-phone-" + suffix));
+}
+const cameraDetails = JSON.parse(readFileSync(join(root, "opening/detail-frames.json"), "utf8"));
+for (const key of ["front-phone-detail", "rear-wide-detail", "rear-phone-detail"]) {
+  const detail = cameraDetails[key];
+  assert.ok(detail.bbox[2] > 0 && detail.bbox[3] > 0 && detail.nativeFrame.every((n) => n > 0));
+  for (const width of detail.widths) accessSync(join(root, "opening", key + "-" + width + ".webp"));
+}
+for (const width of [720, 1280, 1920, 3072])
+  accessSync(join(root, "opening", "earth-" + width + ".webp"));
+for (const [w, h, two] of [
+  [1440, 900, false],
+  [1503, 731, false],
+  [390, 844, true],
+  [844, 390, true],
+]) {
+  const planes = cameraPlanes(w, h, w <= 700, openingSettings.landmarks);
+  const state = (p) => {
+    const shot = cameraShot(planes, p, two),
+      bg = planetPose(planes, openingSettings.planet, shot),
+      r = (bg.diameter * bg.scale) / 2;
+    return [
+      bg.x + r,
+      bg.y + r,
+      r,
+      shot.ring.x + planes.wide.pinX * shot.ring.scale,
+      shot.ring.y + planes.wide.pinY * shot.ring.scale,
+    ];
+  };
+  let previous = Infinity;
+  for (let i = 0; i <= 200; i++) {
+    const radius = state(i / 200)[2];
+    assert.ok(radius <= previous + 0.001, "Globe reversed its pullback");
+    previous = radius;
+    if (!two) {
+      const normal = cameraShot(planes, i / 200, false, false);
+      const missingMid = cameraShot(planes, i / 200, true, false);
+      assert.deepEqual(normal.ring, missingMid.ring, "A late exposure changed the physical camera");
+      assert.deepEqual(
+        planetPose(planes, openingSettings.planet, normal),
+        planetPose(planes, openingSettings.planet, missingMid),
+        "A late exposure moved the planet",
+      );
+    }
+  }
+  if (!two) {
+    const t = cameraShot(planes, 0, false).split,
+      dt = 0.0001,
+      site = state(t),
+      before = state(t - dt),
+      after = state(t + dt);
+    for (let i = 0; i < site.length; i++)
+      assert.ok(
+        Math.abs(after[i] - site[i] - (site[i] - before[i])) / dt < 2,
+        "Camera velocity jumps at the middle exposure",
+      );
+  }
 }
 await checkOrbitGeometry(root);
 assert.match(home, /\/opening\/phone-window-\d+\.avif\?v=[0-9a-f]{12}/, "Unversioned opening art");

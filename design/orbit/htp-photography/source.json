@@ -1,0 +1,93 @@
+{
+  "foreground": {
+    "revision": "357ba66fea5dad5097863cf821f8139b2ac3d0cd",
+    "path": "design/orbit/htp-port.png",
+    "sha256": "07d19d4638a20b7bfaaaae93a623c523a01c1d74167ae5aea39bf6ac8472084b",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "earth": {
+    "path": "design/opening/photography/earth.png",
+    "bytes": 13423030,
+    "sha256": "3ec4332661f6deb0baf56e3c00309b0475905d51e78c82ee1a7527f1dd6897aa",
+    "credit": "Apollo 17 crew / NASA Johnson Space Center, Earth Science and Remote Sensing Unit. Astronaut photograph AS17-148-22727, December 7, 1972.",
+    "record": "https://science.nasa.gov/resource/the-blue-marble/",
+    "sourceScanSha256": "cb4c3d2da98ee72130ebfd2ea472fc84ede6726002c2a8c9cabd86e4deea9f0f"
+  },
+  "deepSpaceRGB": [
+    4,
+    7,
+    10
+  ],
+  "camera": {
+    "nativeCenterAndRadius": [
+      1809.236,
+      1017.288,
+      1020.04
+    ],
+    "clearRays": 193,
+    "medianCrestResidualPx": 2.06,
+    "p95CrestResidualPx": 4.493
+  },
+  "isolation": "Artist-defined native optical mattes and constrained segmentation preserve the original station, thin railings, masts, closed girder and three craft. The far-return survey follows the original steel, including its cold shadow face. The three open trussed fittings are independently keyed. Beacon bloom and exhaust are recovered in linear light from their local old backgrounds.",
+  "physicalMatte": {
+    "path": "design/orbit/htp-photography/foreground-matte.png",
+    "bytes": 27482,
+    "sha256": "caa20cef654f1dcad578034797aa6470491bddeaa99b5b5c21dcdedccad07b74"
+  },
+  "compositor": {
+    "path": "design/orbit/htp-photography/compose.py",
+    "bytes": 28296,
+    "sha256": "e45dcf4a3376177848f2a8f293c8d50ffa424a7f74641b9596d62f1462edc1cb"
+  },
+  "candidate": {
+    "path": "design/orbit/htp-port.png",
+    "bytes": 2117236,
+    "sha256": "a08adea92bb17043ec88f1ceebc9218859f0a3231aefe3484e0afcd5a3ac3513"
+  },
+  "validation": {
+    "opaqueForegroundPixelsEqualToSource": 541224,
+    "uncoveredPixelsEqualToNewBackground": 986627,
+    "continuousFarGirderColumns": 552,
+    "cleanUnobstructedLimbRays": 152,
+    "minimumFarGirderOpacity": 255,
+    "verifiedAperturesNativeXY": [
+      [
+        925,
+        580
+      ],
+      [
+        945,
+        580
+      ],
+      [
+        972,
+        580
+      ],
+      [
+        1359,
+        610
+      ],
+      [
+        1019,
+        606
+      ],
+      [
+        1280,
+        623
+      ]
+    ],
+    "reviewedCoverCrops": [
+      [
+        668,
+        388
+      ],
+      [
+        349,
+        200
+      ]
+    ]
+  }
+}

@@ -22,9 +22,11 @@
 
 职位、项目名、说明和实际项目链接统一维护在 `lib/experience.ts`。首页 `/#project-luxrwa` 定位港站，`/experience/#luxrwa` 直接打开项目内景。星图内换站会更新当前链接。从首页出发再返回，会恢复原站的滚动位置。
 
-首页由配准的舷窗、港站、全环画面构成。桌面母版为 2880 × 1801，手机首尾母版为 1344 × 2912。浏览器按视口与像素密度选择 AVIF，另提供 WebP 和 JPEG。前景与行星各自使用固定遮罩和预设镜头，开场入口先抵达全环，再进入职位。四个舱室为手机另备 1344 × 1679 的取景。
+首页的舷窗、港站、全环来自同一套离线三维梁体和配准舱体。桌面母版为 2880 × 1801，手机首尾母版为 1344 × 2912。浏览器按屏幕密度选图，近景细节、远弧与行星各自等比移动。开场入口先抵达全环，再进入职位。四个舱室为手机另备 1344 × 1679 的取景。
 
-制作源图、局部重绘与尺寸见[开场美术记录](design/opening/provenance.json)、[镜头合成记录](design/opening/compositing/provenance.json)、[舱内竖图记录](design/opening/mobile-rooms/sources.json)和[原轨道环素材](design/orbit/sources.json)。调整滚动距离、窗框跟踪点、星体取景和站标位置使用 `config.yaml`。调整开场母版或配准前景后，运行 `npm run art:opening` 可重建校圆后的天空、完整后轨、前景遮罩和开场各档图片。
+地球使用 Apollo 17 的 AS17-148-22727 实拍，经过镜头滚转与定向曝光处理。原始扫描、摄影机、离线制造源和许可记录都在仓库中。[NASA 原照](https://science.nasa.gov/resource/the-blue-marble/) · [摄影来源](design/opening/photography/source.json) · [环梁制作](design/opening/fabricated-ring/README.md) · [站体配准](design/opening/registered/provenance.json) · [舱内源图](design/opening/mobile-rooms/sources.json)
+
+调整镜头停点和四个站标使用 `config.yaml`。更新制作母版后，`npm run art:opening` 生成浏览器实际使用的照相底、细节图、遮罩和 AVIF、WebP、JPEG。普通开发和 Pages 构建直接读取已提交的静态资产。
 
 ## 发布与验证
 

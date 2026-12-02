@@ -245,6 +245,11 @@ body:has(.immersive) .search-panel {
 .site-drawer nav a:hover {
   color: var(--chrome-highlight);
 }
+.drawer-photo-credit {
+  color: var(--chrome-dim);
+  font-size: 0.78rem;
+  text-underline-offset: 0.2em;
+}
 body:has(.site-drawer[open]) {
   overflow: hidden;
 }

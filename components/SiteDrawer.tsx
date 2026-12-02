@@ -158,6 +158,11 @@ export function SiteDrawer({ immersive = false }: { immersive?: boolean }) {
             </a>
           ))}
         </nav>
+        {immersive && (
+          <a className="drawer-photo-credit" href="https://science.nasa.gov/resource/the-blue-marble/">
+            Earth photograph · Apollo 17 / NASA
+          </a>
+        )}
       </dialog>
     </>
   );

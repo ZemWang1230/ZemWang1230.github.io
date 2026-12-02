@@ -27,50 +27,254 @@
       0.124
     ]
   },
-  "method": "The native registered miniature and its historical ImageGen repairs are retained from the baseline commit. Source-resolution steel from the original locked paintings restores the rear trusses. The production script surveys the occupied deck normal to the projected circular centerline, then remaps its photographed material in premultiplied space. Near-window detail uses the same fixed window-brace calibration as the original camera rig.",
-  "finalTopology": "Each layout uses one affine projection of a planar circle for the complete load-bearing centerline. The left rear station moves 135 native pixels outward along the wide back arc, leaving an exposed truss between its docking house and the planet. Two registered rear masters carry the complete rear semicircle, including real steel beneath the left dock and a contact overlap at the right turn. The front layer contains the forward deck, front station, towers and independent ships. Rear-girder sampling is independent of every camera planet mask.",
-  "rendering": "Render the sky, the unoccluded rear master at the ring transform, the circular planet at its own transform, then the registered near structures. For the static stills, apply the camera-specific circular holdout to the rear layer before placing the front. The approach exposes only the bottom of the rear girder at its top edge. The two close camera footprints contain zero rear opacity above 5/255. The calibration WebP copies use quality 85 at width 720 or 92 at full width, method 4 and exact=true.",
-  "checks": [
-    {
-      "child": "window",
-      "parent": "approach",
-      "childFootprintInParentPixels": [
-        1236.192,
-        685.591,
-        1163.221,
-        727.417
-      ],
-      "silhouetteIntersectionOverUnion": 0.999893,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.314,
-      "meanAbsoluteAlphaErrorAcrossFootprint": 0.054
+  "method": "The native high-resolution station windows and masts are taken from the original optical mattes. The other port buildings and independent craft are rotoscoped out of the historical registered foregrounds. All historical track spans are excluded. The replacement girder and bolted receiving sleeves are triangulated metal components sharing the same perspective camera and ray-traced finishes.",
+  "finalTopology": "The planet is bounded by the calibrated spherical disk. An unoccluded far half includes its two distant ports. The foreground holds the near girder, near observation building and turn station. Each sleeve is a short hollow, chamfered section with a radial end flange. The actual incoming girder hides the bore on sight lines looking along the tube.",
+  "rendering": "Apply deep space, rear girder/ports, the photographic sphere, then front girder/ports. Static foregrounds include the same camera-specific planet holdout. The close camera loads native steel and window detail, with optical alpha and no interpolated edge fillers.",
+  "checks": {
+    "windowBraceMaxRGBAError": {
+      "window": 0,
+      "approach": 0,
+      "orbit": 1,
+      "phone-window": 0,
+      "phone-orbit": 1
     },
-    {
-      "child": "approach",
-      "parent": "orbit",
-      "childFootprintInParentPixels": [
-        1220.364,
-        697.516,
-        1092.733,
-        683.338
-      ],
-      "silhouetteIntersectionOverUnion": 0.99918,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 2.563,
-      "meanAbsoluteAlphaErrorAcrossFootprint": 0.115
+    "cameraOverlap": {
+      "window to approach": {
+        "childFootprintInParentPixels": [
+          1236.192,
+          685.591,
+          1163.221,
+          727.417
+        ],
+        "silhouetteIoU": 0.99771,
+        "meanPremultipliedColorErrorOnUnion": 5.1
+      },
+      "approach to orbit": {
+        "childFootprintInParentPixels": [
+          1220.364,
+          697.516,
+          1092.733,
+          683.338
+        ],
+        "silhouetteIoU": 0.99843,
+        "meanPremultipliedColorErrorOnUnion": 5.41
+      },
+      "phone-window to phone-orbit": {
+        "childFootprintInParentPixels": [
+          817.516,
+          1443.411,
+          148.139,
+          320.967
+        ],
+        "silhouetteIoU": 0.99995,
+        "meanPremultipliedColorErrorOnUnion": 0.27
+      }
     },
-    {
-      "child": "phone-window",
-      "parent": "phone-orbit",
-      "childFootprintInParentPixels": [
-        817.516,
-        1443.411,
-        148.139,
-        320.967
-      ],
-      "silhouetteIntersectionOverUnion": 0.99955,
-      "meanAbsolutePremultipliedRGBErrorOnVisiblePixels": 0.279,
-      "meanAbsoluteAlphaErrorAcrossFootprint": 0.084
+    "towerConnectivity": {
+      "approach": {
+        "beaconPixels": [
+          [
+            1924,
+            356
+          ],
+          [
+            2128,
+            203
+          ]
+        ],
+        "bothHaveContinuousOpaquePathToObservationWindow": true
+      },
+      "orbit": {
+        "beaconPixels": [
+          [
+            1951,
+            833
+          ],
+          [
+            2028,
+            775
+          ]
+        ],
+        "bothHaveContinuousOpaquePathToObservationWindow": true
+      },
+      "phone-window": {
+        "beaconPixels": [
+          [
+            720,
+            307
+          ],
+          [
+            1082,
+            62
+          ]
+        ],
+        "bothHaveContinuousOpaquePathToObservationWindow": true
+      },
+      "phone-orbit": {
+        "beaconPixels": [
+          [
+            897,
+            1477
+          ],
+          [
+            937,
+            1450
+          ]
+        ],
+        "bothHaveContinuousOpaquePathToObservationWindow": true
+      },
+      "overscan": {
+        "beaconPixels": [
+          [
+            2010,
+            450
+          ],
+          [
+            2299,
+            254
+          ]
+        ],
+        "bothHaveContinuousOpaquePathToObservationWindow": true
+      }
+    },
+    "braceReference": "Native close and desktop exposures use the historical optical window brace. The portrait exterior is independently sampled against the overscan miniature on the exact native far-camera pixel grid.",
+    "navigationAnchors": {
+      "atlas-wide": {
+        "htp": {
+          "pixel": [
+            734,
+            187
+          ],
+          "buildingAlpha": 255
+        },
+        "tradego": {
+          "pixel": [
+            1907,
+            245
+          ],
+          "buildingAlpha": 222
+        },
+        "luxrwa": {
+          "pixel": [
+            1384,
+            447
+          ],
+          "buildingAlpha": 255
+        },
+        "timelock": {
+          "pixel": [
+            224,
+            316
+          ],
+          "buildingAlpha": 255
+        }
+      },
+      "atlas-phone": {
+        "htp": {
+          "pixel": [
+            76,
+            1008
+          ],
+          "buildingAlpha": 255
+        },
+        "tradego": {
+          "pixel": [
+            746,
+            254
+          ],
+          "buildingAlpha": 255
+        },
+        "luxrwa": {
+          "pixel": [
+            677,
+            706
+          ],
+          "buildingAlpha": 255
+        },
+        "timelock": {
+          "pixel": [
+            120,
+            1240
+          ],
+          "buildingAlpha": 255
+        }
+      }
+    },
+    "unoccupiedSpans": {
+      "orbit/near": {
+        "rect": [
+          444,
+          974,
+          1422,
+          1198
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "orbit/rear": {
+        "rect": [
+          704,
+          613,
+          1393,
+          797
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "phone-orbit/near": {
+        "rect": [
+          247,
+          1542,
+          669,
+          1647
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "phone-orbit/rear": {
+        "rect": [
+          395,
+          1312,
+          886,
+          1434
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "atlas-wide/near": {
+        "rect": [
+          335,
+          384,
+          1131,
+          541
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "atlas-wide/rear": {
+        "rect": [
+          873,
+          142,
+          1630,
+          209
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "atlas-phone/near": {
+        "rect": [
+          190,
+          978,
+          376,
+          1159
+        ],
+        "maxPhotographicAlpha": 0
+      },
+      "atlas-phone/rear": {
+        "rect": [
+          242,
+          453,
+          481,
+          634
+        ],
+        "maxPhotographicAlpha": 0
+      }
     }
-  ],
+  },
   "repairGenerations": [
     {
       "sourceCamera": "approach",
@@ -115,8 +319,8 @@
         "height": 1801,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 8746628,
-        "sha256": "f0c3cec441d197170a0e451f2a3335cade68937b61b74b0cd1c27c047fb12483"
+        "bytes": 9169879,
+        "sha256": "22ab4ec563f8dc8650e3e2d80c8dcce49f27a86b1097a42779fe21735d136ce9"
       },
       "webp": [
         {
@@ -125,8 +329,8 @@
           "height": 450,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 117846,
-          "sha256": "e0459fb935feea494729f41c22da3f329565b29e926b9d7b63aa1f8756669e16"
+          "bytes": 112796,
+          "sha256": "0a8e84ac83d7db082946f48c57d34393e6f45565f8c270a1abc5dceed48009eb"
         },
         {
           "path": "design/opening/registered/webp/window-full.webp",
@@ -134,8 +338,8 @@
           "height": 1801,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 1513170,
-          "sha256": "21dea2eaf4141df985cc983f94648f6caff6a265b32c95f5bc518ce9e9b3d244"
+          "bytes": 1543572,
+          "sha256": "9c2dd5e4e613eaaed88c021fb0eec2268efb26bc38a7bb02a8887f2a6e1570af"
         }
       ]
     },
@@ -147,8 +351,8 @@
         "height": 1801,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 3357240,
-        "sha256": "49f54d3381ae9eddf096dd00d1a3ccc6dd016cfb53c39717a5b46344f4d77522"
+        "bytes": 3622025,
+        "sha256": "955c45c451c3dca1a04824c6247fbaf3e092c67f0485262c1685d95a91d4428d"
       },
       "webp": [
         {
@@ -157,8 +361,8 @@
           "height": 450,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 71294,
-          "sha256": "a7a98f5acf82adfc2b21cd65021f2527e4d1ca9c1a1c28325a1ba302908346d7"
+          "bytes": 62438,
+          "sha256": "71030d3e0e9c7c7382707bc55e19af8bccb68f4ad5dcadc634521f196ed32259"
         },
         {
           "path": "design/opening/registered/webp/approach-full.webp",
@@ -166,8 +370,8 @@
           "height": 1801,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 707154,
-          "sha256": "1579ad9512e28455892c8a75813b5a30a2d00d577512c11895c2b4c2d4386ee8"
+          "bytes": 731862,
+          "sha256": "8f366008705096d045a5f0e179041c7bd6733caa70d913e1d8962b0b5557c221"
         }
       ]
     },
@@ -179,8 +383,8 @@
         "height": 1801,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 1299962,
-        "sha256": "c497dd6dedf7850401c61bc8e556bf736b0082e740d1dcd36aa75d506738f415"
+        "bytes": 1430744,
+        "sha256": "3c6aff57d909e5af3841543e0bab215fd05f037664193c6cc8733371205267ea"
       },
       "webp": [
         {
@@ -189,8 +393,8 @@
           "height": 450,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 35202,
-          "sha256": "74a1425b5143ddeb2990ce7014e5852177bc480605c419b4ed8bd431f39ec1a5"
+          "bytes": 33956,
+          "sha256": "095543c0dd55b24dfcee4adaa99ba796f06767e735143e5abc8f7a68707e06f6"
         },
         {
           "path": "design/opening/registered/webp/orbit-full.webp",
@@ -198,8 +402,8 @@
           "height": 1801,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 337488,
-          "sha256": "16792b8315cc602636c6ec98f29f0c82536ba104385d0fb8de8fa45844a44a21"
+          "bytes": 341094,
+          "sha256": "2d5deb6e0583b1c8822a93f48c0ea103b1c476d899c98fdc2468467b34add66f"
         }
       ]
     },
@@ -211,8 +415,8 @@
         "height": 2912,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 3284649,
-        "sha256": "1dc979ab49c542787d2afbb847d914737f8cd6acd2b68cf6970609f0e37e0488"
+        "bytes": 3598586,
+        "sha256": "947a1474b81b0b172a41683be8ba8e898776c65acb6b5dda023c9a69a04b1dc4"
       },
       "webp": [
         {
@@ -221,8 +425,8 @@
           "height": 1560,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 178038,
-          "sha256": "b33b551de8079bb6f18f19500b1339b831a817e1b768730098877c2c6d09e998"
+          "bytes": 210020,
+          "sha256": "31e01595a4ffeeb71a6ddd451eee81b8ed1ff354394caae18877295be147394c"
         },
         {
           "path": "design/opening/registered/webp/phone-window-full.webp",
@@ -230,8 +434,8 @@
           "height": 2912,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 577834,
-          "sha256": "fe963370032e313f06b951b3288534ec6dba93c12a488dbd67b6f79cad013b35"
+          "bytes": 726164,
+          "sha256": "ccb8035deea2de3b2f67075c2740bf257e9b979d803b7bbf32d2df3720e8898b"
         }
       ]
     },
@@ -243,8 +447,8 @@
         "height": 2912,
         "format": "PNG",
         "mode": "RGBA",
-        "bytes": 305549,
-        "sha256": "c2d4616b3f918229dd19cc712e3e8d1fd699a0c401336a9b94303a30183cdc96"
+        "bytes": 364581,
+        "sha256": "e95ef5da450011db23294f7834859ea644048119f793473674b7423739e916a3"
       },
       "webp": [
         {
@@ -253,8 +457,8 @@
           "height": 1560,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 32462,
-          "sha256": "95ea00834b521bb62d1f5203966ffe8dda0adfb402cb6e8cf73d9ecb219c0b57"
+          "bytes": 31620,
+          "sha256": "5e38fab9897f084400deed6ab250d3f500e74ef5c5aac4102a0e3acd080a56cb"
         },
         {
           "path": "design/opening/registered/webp/phone-orbit-full.webp",
@@ -262,8 +466,8 @@
           "height": 2912,
           "format": "WEBP",
           "mode": "RGBA",
-          "bytes": 91146,
-          "sha256": "a7087bc724007ab909c45a05ce32a080aa68caa0421e6d5336c1ca8f9647e76f"
+          "bytes": 107852,
+          "sha256": "1cae8dbcfcd0bb7abbb9b79685871322543e3b35102b60183c103f0069e069fe"
         }
       ]
     }
@@ -275,8 +479,8 @@
       "height": 616,
       "format": "JPEG",
       "mode": "RGB",
-      "bytes": 309874,
-      "sha256": "842d6311449518dc946c281d785213d2d6be59bd43d000563c2b1d306338c426"
+      "bytes": 282230,
+      "sha256": "dc06ee01edd4ba36c408d30fce9ccced108ebf95f648687019cca3f67bcdc156"
     },
     {
       "path": "design/opening/registered/previews/phone.jpg",
@@ -284,175 +488,21 @@
       "height": 539,
       "format": "JPEG",
       "mode": "RGB",
-      "bytes": 156523,
-      "sha256": "e978e0e17077e43cfcb093496c440a94bb956ef9807208c7ad459316b5dd1e17"
+      "bytes": 147727,
+      "sha256": "001bdefa046a4babad0ed7745c6bd23e1b4f979cab1367e52a27053834ef3ef3"
     }
   ],
   "circularProjection": {
-    "source": {
-      "path": "design/opening/registered/project-ring.py",
-      "sha256": "83b841f3c5575ad72ff5dae4eb734354e72b7dc07e521b6c0b30d497f6e1550c"
-    },
-    "inputCommit": "441978a0dd9dcabbf853f63dc2516a97347aca4e",
+    "source": "design/opening/fabricated-ring/render.py",
+    "assembly": "design/opening/registered/project-ring.py",
+    "sourceCommit": "357ba66fea5dad5097863cf821f8139b2ac3d0cd",
+    "geometryAndCameras": "design/opening/fabricated-ring/geometry.json",
+    "photography": "design/opening/photography/source.json",
     "rebuild": "uv run design/opening/registered/project-ring.py",
-    "verify": "uv run design/opening/registered/project-ring.py --check",
-    "coordinates": "Native pixels from the top left. The model parameters are [cx, cy, a, s, b]. x=cx+a*cos(t), y=cy+s*cos(t)+b*sin(t). Positive sin(t) is nearest the viewer. Negative sin(t) is the back semicircle. The parameters specify the projected basis of a true circle. The corresponding ellipse is convex everywhere.",
-    "survey": "Read the delivered PNGs, including photographic color/opacity and the complete hidden arc. Every 0.1 degree sample alpha along the analytic outward normal. Measure the centered 12th and 88th percentiles within one connected opaque girder profile. Occupied stations and towers are excluded from the residual survey. A separate 3600-direction check covers the combined silhouette and 1801 directions verify the unmasked rear centerline, including both turnarounds. The close 33×33 window patches are checked against the baseline. RMS and P95 are native perpendicular pixels.",
-    "layouts": {
-      "orbit": {
-        "size": [
-          2880,
-          1801
-        ],
-        "projectionParameters": [
-          1477,
-          903,
-          1268,
-          -14,
-          220
-        ],
-        "circleCenter": [
-          1442.016,
-          897.20417
-        ],
-        "circleRadius": 748.5984,
-        "centerlineLimbIntersections": [
-          [
-            710.949,
-            736.145
-          ],
-          [
-            2167.038,
-            710.81
-          ]
-        ],
-        "total": {
-          "samples": 2182,
-          "rms": 1.012,
-          "p95": 2.0
-        },
-        "sections": {
-          "nearLeft": {
-            "samples": 583,
-            "rms": 1.218,
-            "p95": 2.5
-          },
-          "nearRight": {
-            "samples": 297,
-            "rms": 1.107,
-            "p95": 1.5
-          },
-          "rightTurn": {
-            "samples": 313,
-            "rms": 1.605,
-            "p95": 3.0
-          },
-          "rearLeft": {
-            "samples": 458,
-            "rms": 0.455,
-            "p95": 1.0
-          },
-          "rearRight": {
-            "samples": 531,
-            "rms": 0.442,
-            "p95": 1.0
-          }
-        },
-        "rearCenterlineCoveredSamples": 1801,
-        "continuousFullRingSamples": 3600,
-        "anchorPatchMaxPremultipliedError": 1,
-        "childCameraCoverage": {
-          "approach": {
-            "rawRearPixels": 77976,
-            "visibleRearPixels": 11721,
-            "visibleRearBounds": [
-              0,
-              0,
-              1926,
-              28
-            ]
-          },
-          "window": {
-            "rawRearPixels": 0,
-            "visibleRearPixels": 0,
-            "visibleRearBounds": null
-          }
-        }
-      },
-      "phone-orbit": {
-        "size": [
-          1344,
-          2912
-        ],
-        "projectionParameters": [
-          690,
-          1475,
-          533,
-          -16,
-          131
-        ],
-        "circleCenter": [
-          659.17824,
-          1438.26592
-        ],
-        "circleRadius": 455.10528,
-        "centerlineLimbIntersections": [
-          [
-            204.08,
-            1435.756
-          ],
-          [
-            1110.787,
-            1381.962
-          ]
-        ],
-        "total": {
-          "samples": 2176,
-          "rms": 0.636,
-          "p95": 1.5
-        },
-        "sections": {
-          "nearLeft": {
-            "samples": 583,
-            "rms": 0.596,
-            "p95": 1.0
-          },
-          "nearRight": {
-            "samples": 326,
-            "rms": 0.552,
-            "p95": 1.375
-          },
-          "rightTurn": {
-            "samples": 291,
-            "rms": 1.161,
-            "p95": 2.5
-          },
-          "rearLeft": {
-            "samples": 470,
-            "rms": 0.461,
-            "p95": 1.0
-          },
-          "rearRight": {
-            "samples": 506,
-            "rms": 0.401,
-            "p95": 1.0
-          }
-        },
-        "rearCenterlineCoveredSamples": 1801,
-        "continuousFullRingSamples": 3600,
-        "anchorPatchMaxPremultipliedError": 0,
-        "childCameraCoverage": {
-          "phone-window": {
-            "rawRearPixels": 0,
-            "visibleRearPixels": 0,
-            "visibleRearBounds": null
-          }
-        }
-      }
-    }
+    "check": "uv run design/opening/registered/project-ring.py --check"
   },
-  "registrationScope": "These footprint checks compare near-only rasters. The rear ring is sampled separately at a common world transform and is occluded per camera.",
-  "previewMethod": "Camera poses from lib/opening-camera.ts at the labeled progress percentages. Each contact sheet uses the rectified sphere, the independent complete rear rail and the near structures. The first and last views use the still painting.",
+  "registrationScope": "Each child camera is a crop and a uniform magnification about the same physical observation-window diagonal. The four exterior panoramic lenses use their own calibrated projections of the same steelwork.",
+  "previewMethod": "The registered opening stops are composited with the Apollo 17 disk using the source camera scale. Additional native-detail crops show the window brace and coupled metalwork.",
   "depthLayers": [
     {
       "path": "design/opening/registered/near-approach.png",
@@ -460,8 +510,8 @@
       "height": 1801,
       "format": "PNG",
       "mode": "RGBA",
-      "bytes": 3318079,
-      "sha256": "e86082d6b00847a12d1da253b73886fc2a21805d3ff05bfa4342720d7344f6ff"
+      "bytes": 3223351,
+      "sha256": "056db6b3ec9fa1fbfb9fce87fc62a5cbf8493630e160c3b97907409af5ae0e69"
     },
     {
       "path": "design/opening/registered/near-orbit.png",
@@ -469,8 +519,8 @@
       "height": 1801,
       "format": "PNG",
       "mode": "RGBA",
-      "bytes": 1095986,
-      "sha256": "e85e229098e7108650a071f82c44db56bd6fbfa983d9ac47bd8cac1a43c1063a"
+      "bytes": 1022957,
+      "sha256": "c9b07ebdcdc58786f14977f0caaf78f129bf3a24621b355fe11932392b1a63c9"
     },
     {
       "path": "design/opening/registered/rear-orbit.png",
@@ -478,8 +528,8 @@
       "height": 1801,
       "format": "PNG",
       "mode": "RGBA",
-      "bytes": 370434,
-      "sha256": "cc0d0edfcfafa141d3940d26779808069f59bbe72def4f1df1824989572f9df9"
+      "bytes": 484177,
+      "sha256": "d71b1d0bad7538342d164cc414a64106f4ac6919f721b47a9432cad7ee6b4211"
     },
     {
       "path": "design/opening/registered/near-phone-orbit.png",
@@ -487,8 +537,8 @@
       "height": 2912,
       "format": "PNG",
       "mode": "RGBA",
-      "bytes": 273242,
-      "sha256": "62c56e11aaed24afecf833fa567e1668a48737b18495f521f77dc893063387fe"
+      "bytes": 265955,
+      "sha256": "2106458a3eba586bdbcc054d223dc91045f04b956883e65dd1d91cb08a6bc79a"
     },
     {
       "path": "design/opening/registered/rear-phone-orbit.png",
@@ -496,8 +546,151 @@
       "height": 2912,
       "format": "PNG",
       "mode": "RGBA",
-      "bytes": 121305,
-      "sha256": "c00a9a18c1578b884a59fe98ad098af596ce725013fa5b4d28acb9bc65a00261"
+      "bytes": 131909,
+      "sha256": "e83a71230698f9992d243ac964f7b75a4d5c735f6e3cfd42293bc5c5b6477e7e"
     }
-  ]
+  ],
+  "repairSourceUse": "The retained ImageGen records document the observation-building photography used in the mattes. All girder and sleeve pixels are ray-traced from the current mesh.",
+  "stationHardware": {
+    "photographicReference": "design/opening/approach.png",
+    "housingFinish": {
+      "reference": "design/opening/window.png",
+      "sourcePlaneCorners": {
+        "cast_cover": [
+          [
+            1869,
+            1507
+          ],
+          [
+            1944,
+            1507
+          ],
+          [
+            1945,
+            1635
+          ],
+          [
+            1869,
+            1642
+          ]
+        ],
+        "milled_cover": [
+          [
+            214,
+            786
+          ],
+          [
+            272,
+            801
+          ],
+          [
+            272,
+            1027
+          ],
+          [
+            214,
+            1040
+          ]
+        ],
+        "sleeve_side": [
+          [
+            1362,
+            1249
+          ],
+          [
+            1463,
+            1249
+          ],
+          [
+            1449,
+            1293
+          ],
+          [
+            1350,
+            1293
+          ]
+        ],
+        "sleeve_roof": [
+          [
+            1516,
+            543
+          ],
+          [
+            1632,
+            544
+          ],
+          [
+            1645,
+            587
+          ],
+          [
+            1524,
+            586
+          ]
+        ],
+        "sleeve_skin": [
+          [
+            2150,
+            1252
+          ],
+          [
+            2248,
+            1252
+          ],
+          [
+            2234,
+            1294
+          ],
+          [
+            2137,
+            1294
+          ]
+        ],
+        "sleeve_burnished": [
+          [
+            749,
+            529
+          ],
+          [
+            881,
+            530
+          ],
+          [
+            866,
+            579
+          ],
+          [
+            733,
+            578
+          ]
+        ]
+      },
+      "surface": "Planar optical samples are rectified and fitted with a robust quadratic log-irradiance field in scene-linear light. Their residual albedo, milled height detail and roughness have individual face UVs. Captive fasteners, narrow cut edges, the two lower inspection leaves and the inboard dark seal are physical geometry."
+    },
+    "calibration": "The native colonnade, vent upright, spring inspection cheek and hydraulic pump retain their cast edges and fasteners. The short top cover uses the native window photograph outside its original viewport. Only these individual fixed components are placed in the registered camera.",
+    "depth": "An inboard transfer housing fills the main port sockets. The lower pump sits behind the ray-traced suspension bracket, inspection plate and girder; the window bulkhead and its facing spring cheek sit above them."
+  },
+  "portraitOverscan": {
+    "file": "phone-window-overscan.png",
+    "nativeFrame": [
+      1344,
+      2912
+    ],
+    "bbox": [
+      -1792,
+      -256,
+      5120,
+      3200
+    ],
+    "size": [
+      4096,
+      2560
+    ],
+    "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28",
+    "reference": "phone-window",
+    "scale": 0.8,
+    "outerGirderHandoffPixels": 6,
+    "method": "An 80-sample off-axis perspective rendering of the original near girder and its mounted couplings shares the full surveyed portrait extent with the native photographic observation buildings. Both antennae, their foot rings and the vent housing form one unbroken optical cutout. The two central portrait glazing bays retain their native exposure. The visible roof, outer bays, shoulders, pump rack and side assemblies come from full-resolution desktop photography in the same station coordinates. The native portrait still and the far observation block are sampled from this same continuous exposure."
+  },
+  "antennaAssembly": "Two complete antennae retain their lamp, mast, foot rings and shared vent housing as one native cutout in every opening exposure. Former medium and close tower bases were removed before compositing."
 }

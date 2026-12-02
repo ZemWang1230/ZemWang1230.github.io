@@ -6,7 +6,14 @@ function edgeFade(distance) {
 }
 
 // Feather trusses that exit a finer photograph as the wider exposure takes over.
-for (const key of ["window", "registered-approach", "front-approach", "phone-window"]) {
+for (const key of [
+  "window",
+  "registered-approach",
+  "front-approach",
+  "phone-window",
+  "front-window",
+  "front-phone-window",
+]) {
   const base = "public/opening/masks/" + key;
   const { data, info } = await sharp(base + ".png")
     .ensureAlpha()

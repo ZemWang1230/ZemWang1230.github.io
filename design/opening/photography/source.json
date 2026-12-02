@@ -1,0 +1,63 @@
+{
+  "credit": "Apollo 17 crew / NASA Johnson Space Center, Earth Science and Remote Sensing Unit. Astronaut photograph AS17-148-22727, December 7, 1972.",
+  "record": "https://science.nasa.gov/resource/the-blue-marble/",
+  "download": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg",
+  "mediaGuidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "source": {
+    "file": "as17-148-22727.jpg",
+    "size": [
+      4579,
+      4579
+    ],
+    "sha256": "cb4c3d2da98ee72130ebfd2ea472fc84ede6726002c2a8c9cabd86e4deea9f0f"
+  },
+  "use": "Photographic layer of a fictional orbital structure. The original film scan is registered, rolled and directionally graded. No clouds or continents are generated; the dark background and the ring are compositing elements.",
+  "rollDegrees": 112.0,
+  "viewSpaceSunDirection": [
+    -0.6525828132832817,
+    -0.4015894235589426,
+    0.6425430776943082
+  ],
+  "spaceRGB": [
+    4,
+    7,
+    10
+  ],
+  "sourceLimb": {
+    "center": [
+      2304.6,
+      2326.6
+    ],
+    "semiaxes": [
+      1544.4,
+      1519.4
+    ],
+    "majorAxisDegrees": 68.5
+  },
+  "output": [
+    {
+      "file": "earth.png",
+      "size": [
+        3072,
+        3072
+      ],
+      "sha256": "3ec4332661f6deb0baf56e3c00309b0475905d51e78c82ee1a7527f1dd6897aa"
+    },
+    {
+      "file": "atlas-wide.png",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "49af9123bd64b73dba6b0e91994f86f10ace973629512698535cd17be8309f88"
+    },
+    {
+      "file": "atlas-phone.png",
+      "size": [
+        934,
+        1685
+      ],
+      "sha256": "771cd3deec79ebddb360f39ce9fd84d7b0267ceb82d5142ff695787269a4eb83"
+    }
+  ]
+}

@@ -327,8 +327,8 @@
             720,
             450
           ],
-          "sha256": "e120b422aa2a51599c67a49fbd85440347837a5840f881a87635d1e96b6a14b8",
-          "bytes": 38550,
+          "sha256": "c9eac264cc46737019fc9c104d0658df1e128f00b8e7ba87564755b5950d6624",
+          "bytes": 31426,
           "quality": 83
         },
         {
@@ -337,8 +337,8 @@
             2880,
             1801
           ],
-          "sha256": "f733392412670ee09b30b683b39f1efe28ec1a67e06814a738aad29f9ae79637",
-          "bytes": 556072,
+          "sha256": "24e392d152da29fd4f22d575fd5c6506b86849325bc8988093d97eb5fe628763",
+          "bytes": 438106,
           "quality": 90
         }
       ],
@@ -411,7 +411,7 @@
         "majorAxisDegrees": -7.28,
         "measurement": "Robust free-angle ellipse fit to the atmospheric blue/green edge across 720 radial profiles, in the registered PNG pixel coordinates."
       },
-      "sphericalDelivery": "Rectify the atmosphere to the horizontal source radius before encoding; preserve the distant stars and sun.",
+      "sphericalDelivery": "The current static field is projected from the Apollo photograph, with the sun off camera. The earlier clean painting is retained as historical artwork.",
       "rearSource": "design/opening/registered/rear-orbit.png",
       "rearFiles": [
         {
@@ -420,8 +420,9 @@
             720,
             450
           ],
-          "bytes": 13896,
-          "sha256": "c850a75a1b3e42ee717c52fd1b3f5ed73a0a9f545a92c756d9ddb7b28b757e54"
+          "quality": 83,
+          "bytes": 14412,
+          "sha256": "93193cce238eb8cb845c83e2f481f606c4d5d426fee33b42b0d15651d85c95c2"
         },
         {
           "path": "public/opening/rear-wide-full.webp",
@@ -429,10 +430,12 @@
             2880,
             1801
           ],
-          "bytes": 109328,
-          "sha256": "fce14a779404864f435ddcf37ee264a88a3168d6aa5b51775ffc72dd7781e501"
+          "quality": 90,
+          "bytes": 107644,
+          "sha256": "732675a4762296a6ae8af61b19e9a71704ab4e2fc900e155383b568050727972"
         }
-      ]
+      ],
+      "deliverySource": "design/opening/photography/earth.png"
     },
     {
       "layout": "phone",
@@ -470,8 +473,8 @@
             720,
             1560
           ],
-          "sha256": "72e8e7fa85bbe6cf213bc122ccf811109a42bcf4581a56dae6aeb3203c4bbf72",
-          "bytes": 79162,
+          "sha256": "4821f35132a4567c6bebc81168731d35b0b4d96007052311360289870d34bf1a",
+          "bytes": 51936,
           "quality": 83
         },
         {
@@ -480,8 +483,8 @@
             1344,
             2912
           ],
-          "sha256": "9bb119d3c04a41e1b83a44dbd37fba927d815175b11907cf95a678b2353e6812",
-          "bytes": 295244,
+          "sha256": "7967ce7f777575e62f6d7960a11b17acf96c9cb3bc989955611a87b9f7640eb9",
+          "bytes": 208500,
           "quality": 90
         }
       ],
@@ -542,7 +545,7 @@
         "majorAxisDegrees": 90.15,
         "measurement": "Robust free-angle ellipse fit to the atmospheric blue/green edge across 720 radial profiles, in the registered PNG pixel coordinates."
       },
-      "sphericalDelivery": "Rectify the atmosphere to the horizontal source radius before encoding; preserve the distant stars and sun.",
+      "sphericalDelivery": "The current static field is projected from the Apollo photograph, with the sun off camera. The earlier clean painting is retained as historical artwork.",
       "rearSource": "design/opening/registered/rear-phone-orbit.png",
       "rearFiles": [
         {
@@ -551,8 +554,9 @@
             720,
             1560
           ],
-          "bytes": 17572,
-          "sha256": "db5cbf4bed97593d32ff86814e35e6f5d2bb7020d0c648686f7c0186a2ed385d"
+          "quality": 83,
+          "bytes": 16446,
+          "sha256": "5b68e9f4eec7c44e7ddd85b88f4ab82d207aed8cf4a05910b41f0e1ec228e928"
         },
         {
           "path": "public/opening/rear-phone-full.webp",
@@ -560,10 +564,12 @@
             1344,
             2912
           ],
-          "bytes": 46350,
-          "sha256": "1284d1b76d2f31be8c43cb5b16976dbcdea290252fda5d5585d2534ed3b09ee3"
+          "quality": 90,
+          "bytes": 40344,
+          "sha256": "08d982778d68004dec4416523163b24578c2c39a7eb7947e314ba363db638071"
         }
-      ]
+      ],
+      "deliverySource": "design/opening/photography/earth.png"
     }
   ],
   "planetGeometry": {
@@ -737,5 +743,202 @@
       ]
     }
   },
-  "scopeChecks": "All five final mattes were decoded as RGBA, including exact pure-white RGB, zero-alpha sky, 255-alpha foreground, and fractional edge coverage. The four sky WebPs were decoded and re-encoded byte-for-byte from their registered masters. The previously recorded five opening masters and twenty browser stills were separately checked against their original hashes."
+  "scopeChecks": "All five final mattes were decoded as RGBA, including exact pure-white RGB, zero-alpha sky, 255-alpha foreground, and fractional edge coverage. The four sky WebPs were decoded and re-encoded byte-for-byte from their registered masters. The previously recorded five opening masters and twenty browser stills were separately checked against their original hashes.",
+  "photographicPlanet": {
+    "source": "design/opening/photography/earth.png",
+    "credit": "Apollo 17 crew / NASA Johnson Space Center",
+    "record": "design/opening/photography/source.json",
+    "files": [
+      {
+        "path": "public/opening/earth-720.webp",
+        "size": [
+          720,
+          720
+        ],
+        "quality": 83,
+        "bytes": 116502,
+        "sha256": "52a49078eb2384b631a96639c5e9358ec48f298bbb3f059aa91f2d432688d6b7"
+      },
+      {
+        "path": "public/opening/earth-1280.webp",
+        "size": [
+          1280,
+          1280
+        ],
+        "quality": 86,
+        "bytes": 315824,
+        "sha256": "f5c78f8f319d3c5c902843a2e2b1170193134c2241977725a7e89cc41942f03d"
+      },
+      {
+        "path": "public/opening/earth-1920.webp",
+        "size": [
+          1920,
+          1920
+        ],
+        "quality": 88,
+        "bytes": 588578,
+        "sha256": "fa734d732e700d2edf53235bf3f028e985c706a9cb1e72149cdec4f3675e95c0"
+      },
+      {
+        "path": "public/opening/earth-3072.webp",
+        "size": [
+          3072,
+          3072
+        ],
+        "quality": 90,
+        "bytes": 1228652,
+        "sha256": "ad0fdf69985bc1394362a59ca2e637ff8df67b7bd7981782321399a5996675bc"
+      }
+    ]
+  },
+  "detailRenditions": {
+    "rear-wide-detail": {
+      "source": "design/opening/fabricated-ring/delivery-rear-wide.png",
+      "sha256": "d98180c7298d07c19a97950053dfd17f08b5a2fa21cedebf6e9baa302a40eaf6",
+      "files": [
+        {
+          "path": "public/opening/rear-wide-detail-720.webp",
+          "size": [
+            720,
+            85
+          ],
+          "quality": 85,
+          "bytes": 16592,
+          "sha256": "377bf6dd1a7f5269d72e2975638d87542b223278863a79ca8e6b3d3a13f4256c"
+        },
+        {
+          "path": "public/opening/rear-wide-detail-1440.webp",
+          "size": [
+            1440,
+            170
+          ],
+          "quality": 85,
+          "bytes": 43728,
+          "sha256": "76203409815ef671348e34c0820ff1913314b0072a9ce24ee6b1dc045fd48540"
+        },
+        {
+          "path": "public/opening/rear-wide-detail-2560.webp",
+          "size": [
+            2560,
+            302
+          ],
+          "quality": 91,
+          "bytes": 117216,
+          "sha256": "c33b6b227eb25b5d91483d50a59b1fafbe07acab4141c4f2941a8f9e5197866b"
+        },
+        {
+          "path": "public/opening/rear-wide-detail-3840.webp",
+          "size": [
+            3840,
+            453
+          ],
+          "quality": 91,
+          "bytes": 209380,
+          "sha256": "1ecf4d5c2c3a4db00dd6cc9567b50a079e7439189ce7463e29bd1298c4d17ce7"
+        },
+        {
+          "path": "public/opening/rear-wide-detail-5260.webp",
+          "size": [
+            5260,
+            620
+          ],
+          "quality": 91,
+          "bytes": 278964,
+          "sha256": "63615662b711e495dc0f79bbac4621937cd8ef90f6496bc236be98bd28fb4646"
+        }
+      ]
+    },
+    "rear-phone-detail": {
+      "source": "design/opening/fabricated-ring/delivery-rear-phone.png",
+      "sha256": "42962731c1410365f818fe5674c111691043eb7266250a26df926418f69a061d",
+      "files": [
+        {
+          "path": "public/opening/rear-phone-detail-720.webp",
+          "size": [
+            720,
+            124
+          ],
+          "quality": 85,
+          "bytes": 19224,
+          "sha256": "41686436a0b0cc2d54d621489973990939b34ebe0c398b29bc62ab665016c1f7"
+        },
+        {
+          "path": "public/opening/rear-phone-detail-1440.webp",
+          "size": [
+            1440,
+            247
+          ],
+          "quality": 85,
+          "bytes": 50586,
+          "sha256": "2c7aa6677b1344d9c6f1da049c34e75d94c52c757b5c2ba3a1bd5cd8d6be3f3b"
+        },
+        {
+          "path": "public/opening/rear-phone-detail-2560.webp",
+          "size": [
+            2560,
+            439
+          ],
+          "quality": 91,
+          "bytes": 132492,
+          "sha256": "7db5bc18becd5d8145d928904e9b7bd68f27f93c5ecd0b7bbefce7e5966bb1af"
+        },
+        {
+          "path": "public/opening/rear-phone-detail-3339.webp",
+          "size": [
+            3339,
+            573
+          ],
+          "quality": 91,
+          "bytes": 166626,
+          "sha256": "aee1ce49b68dbe4e58400415b847b8466588741c5c8df9422a3df1ca96f6e56c"
+        }
+      ]
+    },
+    "front-phone-detail": {
+      "source": "design/opening/registered/phone-window-overscan.png",
+      "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28",
+      "files": [
+        {
+          "path": "public/opening/front-phone-detail-1024.webp",
+          "size": [
+            1024,
+            640
+          ],
+          "quality": 85,
+          "bytes": 94682,
+          "sha256": "a4ac40e58bbe2e30a08c09c27292b84438c6524851a83622ee52b8bc27f3be6f"
+        },
+        {
+          "path": "public/opening/front-phone-detail-2048.webp",
+          "size": [
+            2048,
+            1280
+          ],
+          "quality": 91,
+          "bytes": 352060,
+          "sha256": "8b6ea6e1d1e7a10ec81c66dcced1a48db340762aa2f7246996147f826aa62eb8"
+        },
+        {
+          "path": "public/opening/front-phone-detail-3072.webp",
+          "size": [
+            3072,
+            1920
+          ],
+          "quality": 91,
+          "bytes": 651618,
+          "sha256": "cc2fc85b7f4e326b5d7dd22dba806813ce56c12e6a04c110cc7f231059a7cf73"
+        },
+        {
+          "path": "public/opening/front-phone-detail-4096.webp",
+          "size": [
+            4096,
+            2560
+          ],
+          "quality": 91,
+          "bytes": 1004352,
+          "sha256": "654e13f9c273ab230e78c09dfc9debb5b2d7b4e387dddf1c06b65929602f7a71"
+        }
+      ]
+    }
+  }
 }

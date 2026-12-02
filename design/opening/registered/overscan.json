@@ -1,0 +1,22 @@
+{
+  "file": "phone-window-overscan.png",
+  "nativeFrame": [
+    1344,
+    2912
+  ],
+  "bbox": [
+    -1792,
+    -256,
+    5120,
+    3200
+  ],
+  "size": [
+    4096,
+    2560
+  ],
+  "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28",
+  "reference": "phone-window",
+  "scale": 0.8,
+  "outerGirderHandoffPixels": 6,
+  "method": "An 80-sample off-axis perspective rendering of the original near girder and its mounted couplings shares the full surveyed portrait extent with the native photographic observation buildings. Both antennae, their foot rings and the vent housing form one unbroken optical cutout. The two central portrait glazing bays retain their native exposure. The visible roof, outer bays, shoulders, pump rack and side assemblies come from full-resolution desktop photography in the same station coordinates. The native portrait still and the far observation block are sampled from this same continuous exposure."
+}

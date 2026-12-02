@@ -1,0 +1,1193 @@
+{
+  "unit": "metre",
+  "radius": 1000,
+  "bayCount": 128,
+  "bayPitchDegrees": 2.8125,
+  "nearPhysicalAnglesDegrees": [
+    11.25,
+    168.75
+  ],
+  "nearFarTransverseMagnificationRatio": 1.48475084,
+  "sectionRadiusAndHeight": {
+    "neutralAxis": [
+      1000,
+      0
+    ],
+    "upperOuterBead": [
+      1029.12,
+      17.35
+    ],
+    "upperInnerBead": [
+      970.88,
+      17.35
+    ],
+    "roofPanelOuterEdge": [
+      1023.21,
+      21.395
+    ],
+    "outerGlazingSill": [
+      1025.0,
+      -1.35
+    ],
+    "outerWarrenBearing": [
+      1028.5,
+      -8.25
+    ],
+    "innerWarrenBearing": [
+      971.5,
+      -8.25
+    ],
+    "innerGlazingSill": [
+      975.0,
+      -1.35
+    ],
+    "lowerOuterChord": [
+      1028.5,
+      -25.3
+    ],
+    "lowerInnerChord": [
+      971.5,
+      -25.3
+    ],
+    "guardRail": [
+      977.8,
+      25.9
+    ]
+  },
+  "silhouetteSectionVertices": [
+    [
+      977.8,
+      26.45
+    ],
+    [
+      977.25,
+      25.9
+    ],
+    [
+      978.35,
+      25.9
+    ],
+    [
+      1023.2,
+      21.395
+    ],
+    [
+      988.62,
+      21.465
+    ],
+    [
+      1028.2,
+      20.7
+    ],
+    [
+      973.9,
+      21.15
+    ],
+    [
+      1029.5,
+      17
+    ],
+    [
+      970.5,
+      17
+    ],
+    [
+      1030.37,
+      17.35
+    ],
+    [
+      969.63,
+      17.35
+    ],
+    [
+      1029.88,
+      -27.4
+    ],
+    [
+      1027.12,
+      -27.4
+    ],
+    [
+      970.12,
+      -27.4
+    ],
+    [
+      972.88,
+      -27.4
+    ],
+    [
+      1030.5,
+      -26.78
+    ],
+    [
+      969.5,
+      -26.78
+    ]
+  ],
+  "cameras": {
+    "window": {
+      "framePx": [
+        2880,
+        1801
+      ],
+      "principalPointPx": [
+        -1389.2009673,
+        -636.6074076
+      ],
+      "focalLengthPx": 40993.43556225,
+      "eyeMetres": [
+        0.0,
+        -4977.43911552,
+        859.42483674
+      ],
+      "screenRight": [
+        0.9999352126,
+        -0.001936761,
+        -0.0112169319
+      ],
+      "screenDown": [
+        -0.0113829085,
+        -0.1701353846,
+        -0.9853549514
+      ],
+      "ellipseMaxResidualPx": 1.47e-11,
+      "projectedHullHeightPxAtFrontAndBack": [
+        481.737,
+        328.435
+      ]
+    },
+    "approach": {
+      "framePx": [
+        2880,
+        1801
+      ],
+      "principalPointPx": [
+        675.0996405,
+        428.4680963
+      ],
+      "focalLengthPx": 16557.08890891,
+      "eyeMetres": [
+        0.0,
+        -4977.43911552,
+        859.42483674
+      ],
+      "screenRight": [
+        0.9999352126,
+        -0.001936761,
+        -0.0112169319
+      ],
+      "screenDown": [
+        -0.0113829085,
+        -0.1701353846,
+        -0.9853549514
+      ],
+      "ellipseMaxResidualPx": 6.31e-12,
+      "projectedHullHeightPxAtFrontAndBack": [
+        194.572,
+        132.654
+      ]
+    },
+    "orbit": {
+      "framePx": [
+        2880,
+        1801
+      ],
+      "principalPointPx": [
+        1476.5114777,
+        860.0856066
+      ],
+      "focalLengthPx": 6282.11090435,
+      "eyeMetres": [
+        0.0,
+        -4977.43911552,
+        859.42483674
+      ],
+      "screenRight": [
+        0.9999352126,
+        -0.001936761,
+        -0.0112169319
+      ],
+      "screenDown": [
+        -0.0113829085,
+        -0.1701353846,
+        -0.9853549514
+      ],
+      "ellipseMaxResidualPx": 2.53e-12,
+      "projectedHullHeightPxAtFrontAndBack": [
+        73.825,
+        50.332
+      ]
+    },
+    "phone-window": {
+      "framePx": [
+        1344,
+        2912
+      ],
+      "principalPointPx": [
+        -1164.2961251,
+        54.9556913
+      ],
+      "focalLengthPx": 23606.44615826,
+      "eyeMetres": [
+        0.0,
+        -4828.54948847,
+        1198.09765285
+      ],
+      "screenRight": [
+        0.9994900937,
+        -0.0076896494,
+        -0.0309906731
+      ],
+      "screenDown": [
+        -0.0319304327,
+        -0.2407022948,
+        -0.9700736326
+      ],
+      "ellipseMaxResidualPx": 8.59e-12,
+      "projectedHullHeightPxAtFrontAndBack": [
+        275.233,
+        190.094
+      ]
+    },
+    "phone-orbit": {
+      "framePx": [
+        1344,
+        2912
+      ],
+      "principalPointPx": [
+        689.1843503,
+        1449.4684389
+      ],
+      "focalLengthPx": 2601.95495433,
+      "eyeMetres": [
+        0.0,
+        -4828.54948847,
+        1198.09765285
+      ],
+      "screenRight": [
+        0.9994900937,
+        -0.0076896494,
+        -0.0309906731
+      ],
+      "screenDown": [
+        -0.0319304327,
+        -0.2407022948,
+        -0.9700736326
+      ],
+      "ellipseMaxResidualPx": 1.07e-12,
+      "projectedHullHeightPxAtFrontAndBack": [
+        30.337,
+        20.953
+      ]
+    },
+    "atlas-wide": {
+      "framePx": [
+        2172,
+        724
+      ],
+      "principalPointPx": [
+        1087.0500939,
+        309.9063604
+      ],
+      "focalLengthPx": 4674.73875232,
+      "eyeMetres": [
+        0.0,
+        -5011.84483528,
+        755.83096464
+      ],
+      "screenRight": [
+        0.9999935617,
+        0.0005351103,
+        0.0035482664
+      ],
+      "screenDown": [
+        0.0035883892,
+        -0.1491217316,
+        -0.9888123344
+      ],
+      "ellipseMaxResidualPx": 1.25e-12,
+      "projectedHullHeightPxAtFrontAndBack": [
+        55.032,
+        37.411
+      ]
+    },
+    "atlas-phone": {
+      "framePx": [
+        934,
+        1685
+      ],
+      "principalPointPx": [
+        403.6806172,
+        718.4975025
+      ],
+      "focalLengthPx": 2873.96220225,
+      "eyeMetres": [
+        0.0,
+        -4662.24119738,
+        1470.15883128
+      ],
+      "screenRight": [
+        0.6250519425,
+        -0.234749096,
+        -0.7444480714
+      ],
+      "screenDown": [
+        -0.7805831596,
+        -0.1879753319,
+        -0.5961167717
+      ],
+      "ellipseMaxResidualPx": 7.99e-13,
+      "projectedHullHeightPxAtFrontAndBack": [
+        33.193,
+        23.283
+      ]
+    }
+  },
+  "plates": {
+    "near-window.png": {
+      "sha256": "85e854960dff99eee036a130ba2504a0e90de84fb664984eec749b59a61ee10e",
+      "size": [
+        2880,
+        1801
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          81,
+          1.0
+        ],
+        "upperOuterBead": [
+          78,
+          1.0
+        ],
+        "upperInnerBead": [
+          84,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          79,
+          1.0
+        ],
+        "outerGlazingSill": [
+          79,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          78,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          84,
+          1.0
+        ],
+        "innerGlazingSill": [
+          85,
+          1.0
+        ],
+        "lowerOuterChord": [
+          78,
+          1.0
+        ],
+        "lowerInnerChord": [
+          84,
+          1.0
+        ],
+        "guardRail": [
+          84,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 79,
+        "medianDeviationPx": [
+          0.248,
+          0.242
+        ],
+        "p95DeviationPx": [
+          0.565,
+          0.579
+        ]
+      }
+    },
+    "near-approach.png": {
+      "sha256": "8edaf31a8f5cf4f393cc056c82703c257703cf2d6aaf91ecba08b381962607a4",
+      "size": [
+        2880,
+        1801
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          201,
+          1.0
+        ],
+        "upperOuterBead": [
+          192,
+          1.0
+        ],
+        "upperInnerBead": [
+          209,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          194,
+          1.0
+        ],
+        "outerGlazingSill": [
+          193,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          193,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          209,
+          1.0
+        ],
+        "innerGlazingSill": [
+          208,
+          1.0
+        ],
+        "lowerOuterChord": [
+          193,
+          1.0
+        ],
+        "lowerInnerChord": [
+          209,
+          1.0
+        ],
+        "guardRail": [
+          207,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 198,
+        "medianDeviationPx": [
+          0.241,
+          0.266
+        ],
+        "p95DeviationPx": [
+          0.699,
+          0.57
+        ]
+      }
+    },
+    "near-orbit.png": {
+      "sha256": "88eae04e707a64333811aaf37a033bdd3fb4f9d2717546faaf3ec5c83945c530",
+      "size": [
+        2880,
+        1801
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          1.0
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 693,
+        "medianDeviationPx": [
+          0.267,
+          0.249
+        ],
+        "p95DeviationPx": [
+          0.626,
+          0.607
+        ]
+      }
+    },
+    "rear-orbit.png": {
+      "sha256": "8a38f56d874a1918eb1e8c8784d053d9720799206aad346cc99cf4c9ee513055",
+      "size": [
+        2880,
+        1801
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          0.83449
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 699,
+        "medianDeviationPx": [
+          0.27,
+          0.246
+        ],
+        "p95DeviationPx": [
+          0.659,
+          0.62
+        ]
+      }
+    },
+    "near-phone-window.png": {
+      "sha256": "b5151949aeee52e8892c1695740c32a6f32958bd079c2a93f732b2542a59cf4d",
+      "size": [
+        1344,
+        2912
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          65,
+          1.0
+        ],
+        "upperOuterBead": [
+          63,
+          1.0
+        ],
+        "upperInnerBead": [
+          68,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          64,
+          1.0
+        ],
+        "outerGlazingSill": [
+          64,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          63,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          68,
+          1.0
+        ],
+        "innerGlazingSill": [
+          68,
+          1.0
+        ],
+        "lowerOuterChord": [
+          63,
+          1.0
+        ],
+        "lowerInnerChord": [
+          68,
+          1.0
+        ],
+        "guardRail": [
+          67,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 62,
+        "medianDeviationPx": [
+          0.18,
+          0.295
+        ],
+        "p95DeviationPx": [
+          0.592,
+          0.627
+        ]
+      }
+    },
+    "near-phone-orbit.png": {
+      "sha256": "fad57ff5ab55e35634553b9dbda2da96967d96d0e252bfe0565f195f37925f4c",
+      "size": [
+        1344,
+        2912
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          1.0
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          0.77747
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 693,
+        "medianDeviationPx": [
+          0.232,
+          0.202
+        ],
+        "p95DeviationPx": [
+          0.57,
+          0.643
+        ]
+      }
+    },
+    "rear-phone-orbit.png": {
+      "sha256": "da7e985eb752c40116f6b9974023c6e08e5c9539cc8dc695a979496133ca5783",
+      "size": [
+        1344,
+        2912
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          0.84979
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 699,
+        "medianDeviationPx": [
+          0.27,
+          0.227
+        ],
+        "p95DeviationPx": [
+          0.637,
+          0.61
+        ]
+      }
+    },
+    "near-atlas-wide.png": {
+      "sha256": "7972acc5a2e23e06f850d98a18ca8091f577fa740886ce40f47dd0617e893106",
+      "size": [
+        2172,
+        724
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          1.0
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          0.99861
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 693,
+        "medianDeviationPx": [
+          0.255,
+          0.247
+        ],
+        "p95DeviationPx": [
+          0.618,
+          0.634
+        ]
+      }
+    },
+    "rear-atlas-wide.png": {
+      "sha256": "400fea6906d6d4d0820470314a5d125af8c221ff39d90e0176229f0608deab5d",
+      "size": [
+        2172,
+        724
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          0.78442
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 699,
+        "medianDeviationPx": [
+          0.249,
+          0.249
+        ],
+        "p95DeviationPx": [
+          0.643,
+          0.623
+        ]
+      }
+    },
+    "near-atlas-phone.png": {
+      "sha256": "fc748d28b9fb292a516b8281cf2a5cba1a914cb707ccd1ef26505854faee7bee",
+      "size": [
+        934,
+        1685
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          1.0
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          0.88039
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 693,
+        "medianDeviationPx": [
+          0.158,
+          0.236
+        ],
+        "p95DeviationPx": [
+          0.599,
+          0.67
+        ]
+      }
+    },
+    "rear-atlas-phone.png": {
+      "sha256": "c79ed36d5283ecc5a276a09a7dc382fc21a3298cfbdf2e74760c13e7ad46c6d2",
+      "size": [
+        934,
+        1685
+      ],
+      "alphaSupportSamplesAndFraction": {
+        "neutralAxis": [
+          719,
+          1.0
+        ],
+        "upperOuterBead": [
+          719,
+          1.0
+        ],
+        "upperInnerBead": [
+          719,
+          1.0
+        ],
+        "roofPanelOuterEdge": [
+          719,
+          0.95271
+        ],
+        "outerGlazingSill": [
+          719,
+          1.0
+        ],
+        "outerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerWarrenBearing": [
+          719,
+          1.0
+        ],
+        "innerGlazingSill": [
+          719,
+          1.0
+        ],
+        "lowerOuterChord": [
+          719,
+          1.0
+        ],
+        "lowerInnerChord": [
+          719,
+          1.0
+        ],
+        "guardRail": [
+          719,
+          1.0
+        ]
+      },
+      "visibleSilhouette": {
+        "sections": 699,
+        "medianDeviationPx": [
+          0.243,
+          0.266
+        ],
+        "p95DeviationPx": [
+          0.634,
+          0.63
+        ]
+      }
+    }
+  },
+  "producerSha256": {
+    "render.py": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
+    "survey.py": "971b1bce868e8f146af6d1d49d609e6f8667fc60688fb6af8a6fea857b231520",
+    "alloy-finish.png": "10c3fce5c60202c5b511f396af9ba9e6227053432ff941ba77d248e11df3c694"
+  },
+  "componentMeasurements": {
+    "triangles": 1261076,
+    "gussets": 256,
+    "webEndsInShoes": 512,
+    "sealedPlantVessels": 140,
+    "closedBossEnds": 280,
+    "glazedRooms": 382,
+    "unlitRooms": 88,
+    "expandedWarmRooms": [
+      [
+        19,
+        2
+      ],
+      [
+        21,
+        0
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        31,
+        1
+      ],
+      [
+        31,
+        2
+      ],
+      [
+        33,
+        2
+      ]
+    ],
+    "glazingToLinerSetbackMetres": [
+      1.89,
+      2.21
+    ]
+  },
+  "surfaceReferences": {
+    "finish": {
+      "file": "alloy-finish.png",
+      "artist": "Rob Tuytel",
+      "license": "CC0",
+      "url": "https://polyhaven.com/a/blue_metal_plate",
+      "channels": [
+        "luminance",
+        "roughness",
+        "normalX",
+        "normalY"
+      ]
+    },
+    "principalMaterials": {
+      "cut": {
+        "linearBaseRGB": [
+          0.68,
+          0.608,
+          0.504
+        ],
+        "metallic": 0.94,
+        "nominalRoughness": 0.18
+      },
+      "eave": {
+        "linearBaseRGB": [
+          0.062,
+          0.069,
+          0.074
+        ],
+        "metallic": 0.61,
+        "nominalRoughness": 0.44
+      },
+      "web": {
+        "linearBaseRGB": [
+          0.066,
+          0.075,
+          0.081
+        ],
+        "metallic": 0.61,
+        "nominalRoughness": 0.43
+      },
+      "chord": {
+        "linearBaseRGB": [
+          0.131,
+          0.147,
+          0.154
+        ],
+        "metallic": 0.67,
+        "nominalRoughness": 0.37
+      },
+      "transfer": {
+        "linearBaseRGB": [
+          0.23,
+          0.235,
+          0.21
+        ],
+        "metallic": 0.68,
+        "nominalRoughness": 0.35
+      },
+      "liner": {
+        "linearBaseRGB": [
+          0.037,
+          0.048,
+          0.057
+        ],
+        "metallic": 0.28,
+        "nominalRoughness": 0.53
+      },
+      "housing": {
+        "linearBaseRGB": [
+          0.155,
+          0.185,
+          0.197
+        ],
+        "metallic": 0.69,
+        "nominalRoughness": 0.31
+      },
+      "braid": {
+        "linearBaseRGB": [
+          0.32,
+          0.219,
+          0.119
+        ],
+        "metallic": 0.64,
+        "nominalRoughness": 0.35
+      }
+    },
+    "metalFinishVariation": {
+      "polishedCut": 0.17,
+      "webTransferEaveChord": 0.38,
+      "standardCoated": 0.7
+    }
+  }
+}

@@ -4,10 +4,10 @@ import { artSet } from "./orbit-art";
 
 export type OpeningArt = keyof typeof plates;
 export const subjectMattes: Record<OpeningArt, string> = {
-  window: "window-edge",
+  window: "front-window-edge",
   approach: "front-approach-edge",
   orbit: "front-orbit",
-  "phone-window": "phone-window-edge",
+  "phone-window": "front-phone-window-edge",
   "phone-orbit": "front-phone-orbit",
 };
 export const openingDesktopSizes = "(max-aspect-ratio: 8/5) 160vh, 100vw";
@@ -66,65 +66,76 @@ export function cameraPlanes(w: number, h: number, portrait: boolean, landmarks:
   };
 }
 
-// The planetary limb has a different parallax from the much closer dock.
-// One clean background moves through all shots, independently of the registered foreground.
+// A single C1 path goes through the photographed stops. The same tangent on
+// both sides of the detail handoff avoids a catch or a change of pan direction.
+// A weighted harmonic mean preserves monotonicity for unevenly spaced stops.
+function cameraValue(p: number, split: number, two: boolean, start: number, mid: number, end: number) {
+  if (two) return start + (end - start) * p;
+  const left = (mid - start) / split,
+    right = (end - mid) / (1 - split);
+  const tangent = left * right <= 0 ? 0 : 3 / ((2 - split) / left + (1 + split) / right);
+  const first = p < split,
+    span = first ? split : 1 - split;
+  const u = first ? p / split : (p - split) / span,
+    u2 = u * u,
+    u3 = u2 * u;
+  const a = first ? start : mid,
+    b = first ? mid : end;
+  return (
+    (2 * u3 - 3 * u2 + 1) * a +
+    (u3 - 2 * u2 + u) * span * (first ? left : tangent) +
+    (-2 * u3 + 3 * u2) * b +
+    (u3 - u2) * span * (first ? tangent : right)
+  );
+}
+
 export function planetPose(
   planes: Record<CameraLayer, CameraPlane>,
   marks: PlanetFraming,
   shot: ReturnType<typeof cameraShot>,
 ) {
-  function framing(p: CameraPlane, pose: Pick<typeof shot.detail, "x" | "y" | "scale">) {
-    const mark = marks[p.art];
+  const { near, mid, wide } = planes;
+  function framing(plane: CameraPlane) {
+    const disk = marks[plane.art];
     return {
-      x: pose.x + p.width * mark.x * pose.scale,
-      y: pose.y + p.height * mark.y * pose.scale,
-      radius: p.width * mark.radius * pose.scale,
+      x: plane.targetX - plane.pinX + plane.width * disk.x,
+      y: plane.targetY - plane.pinY + plane.height * disk.y,
+      radius: plane.width * disk.radius,
     };
   }
-  const source = planes.wide,
-    base = marks[source.art];
-  const inner = planes[shot.detail.layer],
-    outer = planes[shot.exterior.layer];
-  const start = framing(inner, {
-    x: inner.targetX - inner.pinX,
-    y: inner.targetY - inner.pinY,
-    scale: 1,
-  });
-  const outerScale = inner.band / outer.band;
-  const projectedStart = framing(outer, {
-    x: inner.targetX - outer.pinX * outerScale,
-    y: inner.targetY - outer.pinY * outerScale,
-    scale: outerScale,
-  });
-  const current = framing(outer, shot.exterior);
-  // The initial parallax offset vanishes before the outer ring becomes visible.
-  // Beyond that point its rear trusses and the planetary limb share one projection.
-  const lock = outer.layer !== "wide" ? 1 : inner.layer === "mid" ? 0.52 : 0.62;
-  const s = clamp(shot.t / lock),
-    residual = (1 - s) * (1 - s * s);
-  const scale =
-    (current.radius * Math.pow(start.radius / projectedStart.radius, residual)) /
-    (source.width * base.radius);
+  const a = framing(near),
+    b = framing(mid),
+    c = framing(wide);
+  const sample = (x: number, y: number, z: number) =>
+    cameraValue(shot.progress, shot.split, shot.twoStops, x, y, z);
+  const radius = Math.exp(sample(Math.log(a.radius), Math.log(b.radius), Math.log(c.radius)));
   return {
-    x: current.x + (start.x - projectedStart.x) * residual - source.width * base.x * scale,
-    y: current.y + (start.y - projectedStart.y) * residual - source.height * base.y * scale,
-    scale,
+    x: sample(a.x, b.x, c.x) - radius,
+    y: sample(a.y, b.y, c.y) - radius,
+    scale: radius / c.radius,
+    diameter: 2 * c.radius,
   };
 }
 
 // All plates project the very same window brace to the very same screen pixel.
-// Interpolate its angular size in log space: pushing back reverses the identical camera path.
-export function cameraShot(planes: Record<CameraLayer, CameraPlane>, progress: number, two: boolean) {
+// Resolution handoff and optical movement are independent. If the middle image arrives
+// late the position, apparent size and direction of the rail still follow the same path.
+export function cameraShot(
+  planes: Record<CameraLayer, CameraPlane>,
+  progress: number,
+  twoPlates: boolean,
+  twoStops = twoPlates,
+) {
   const { near, mid, wide } = planes;
   const split = clamp(Math.log(near.band / mid.band) / Math.log(near.band / wide.band), 0.25, 0.75);
-  const firstLeg = !two && progress < split;
-  const from = two || firstLeg ? near : mid;
-  const to = two || !firstLeg ? wide : mid;
-  const t = clamp(two ? progress : firstLeg ? progress / split : (progress - split) / (1 - split));
-  const band = from.band * Math.pow(to.band / from.band, t);
-  const pan = ease(t, 0, 1);
-  const anchorX = from.targetX + (to.targetX - from.targetX) * pan;
-  const anchorY = from.targetY + (to.targetY - from.targetY) * pan;
+  const firstLeg = !twoPlates && progress < split;
+  const from = twoPlates || firstLeg ? near : mid;
+  const to = twoPlates || !firstLeg ? wide : mid;
+  const t = clamp(twoPlates ? progress : firstLeg ? progress / split : (progress - split) / (1 - split));
+  const at = (a: number, b: number, c: number) => cameraValue(progress, split, twoStops, a, b, c);
+  const band = Math.exp(at(Math.log(near.band), Math.log(mid.band), Math.log(wide.band)));
+  const anchorX = at(near.targetX, mid.targetX, wide.targetX),
+    anchorY = at(near.targetY, mid.targetY, wide.targetY);
   const pose = (plane: CameraPlane, opacity: number) => {
     const scale = band / plane.band;
     return {
@@ -138,6 +149,8 @@ export function cameraShot(planes: Record<CameraLayer, CameraPlane>, progress: n
   return {
     split,
     t,
+    twoStops,
+    progress,
     ring: pose(wide, 1),
     detail: pose(from, from.layer === "mid" ? 1 - ease(t, 0.08, 0.49) : 1 - ease(t, 0.49, 0.96)),
     exterior: pose(to, ease(t, 0, 0.12)),
