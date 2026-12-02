@@ -49,6 +49,17 @@ for (const scene of [
   accessSync(join(root, "orbit", scene + "-fallback.jpg"));
 }
 accessSync(join(root, ".nojekyll"));
+const opening = JSON.parse(readFileSync(join(root, "opening/plates.json"), "utf8"));
+for (const key of ["window", "approach", "orbit", "phone-window", "phone-orbit"]) {
+  assert.ok(
+    opening[key]?.width > 0 && opening[key]?.height > 0,
+    "Missing opening art dimensions: " + key,
+  );
+  for (const size of ["720", "1280", "full"])
+    accessSync(join(root, "opening", key + "-" + size + ".webp"));
+  accessSync(join(root, "opening", key + "-fallback.jpg"));
+}
+assert.ok(home.includes("/opening/window-"), "Opening artwork missing from initial HTML");
 console.log(
   `Static export verified: ${slugs.length} articles, taxonomy routes, search index and ${projects.length} stations.`,
 );

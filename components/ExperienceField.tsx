@@ -1,43 +1,126 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
 import type { ExperienceChapter, ExperienceProject } from "@/lib/experience";
 import type { StationPosition } from "@/lib/orbit-config";
 import { icons } from "@/lib/site-icons";
 import { OrbitPicture } from "./OrbitPicture";
 import { SiteIcon } from "./SiteIcon";
+import { takeHomeOrigin } from "./StationEntry";
 
 function plainClick(event: MouseEvent<HTMLAnchorElement>) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-function StationInterior({ project }: { project: ExperienceProject }) {
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [attempt, setAttempt] = useState(0);
+function StationInterior({
+  project,
+  projects,
+}: {
+  project?: ExperienceProject;
+  projects: ExperienceProject[];
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const id = project?.id ?? null;
+  const [frames, setFrames] = useState<{ front: string | null; back: string | null }>({
+    front: null,
+    back: null,
+  });
+  const [failure, setFailure] = useState<string | null>(null);
+  const [retry, setRetry] = useState({ id: "", count: 0 });
+  const attempt = retry.id === id ? retry.count : 0;
+  const keys = [
+    ...new Set([frames.back, frames.front, id].filter((key): key is string => key !== null)),
+  ];
 
+  useLayoutEffect(() => {
+    setFailure(null);
+    if (!id) return;
+    let cancelled = false;
+    const image = box.current?.querySelector<HTMLImageElement>(`[data-room="${id}"] img`);
+    if (!image) return;
+    async function loaded() {
+      if (!image) return;
+      try {
+        await image.decode();
+      } catch {
+        if (!image.complete || !image.naturalWidth) return;
+      }
+      if (!cancelled) setFrames((old) => (old.front === id ? old : { front: id, back: old.front }));
+    }
+    const error = () => {
+      if (!cancelled) setFailure(id);
+    };
+    image.addEventListener("load", loaded);
+    image.addEventListener("error", error);
+    if (image.complete) {
+      if (image.naturalWidth) void loaded();
+      else if (image.currentSrc) error();
+    }
+    return () => {
+      cancelled = true;
+      image.removeEventListener("load", loaded);
+      image.removeEventListener("error", error);
+    };
+  }, [id, attempt]);
+
+  useEffect(() => {
+    if (id && !frames.back) return;
+    // Keep the decoded outgoing image until the incoming dissolve (or map return) finishes.
+    const expiry = setTimeout(
+      () => setFrames((old) => (id ? { front: old.front, back: null } : { front: null, back: null })),
+      340,
+    );
+    return () => clearTimeout(expiry);
+  }, [id, frames.back, frames.front]);
+  const error = !!id && failure === id;
+  const pending = !!id && frames.front !== id && !error;
   return (
-    <div className={`station-interior interior-${status}`} aria-busy={status === "loading"}>
-      <OrbitPicture
-        key={attempt}
-        scene={`${project.id}-room`}
-        alt={project.room}
-        fallbackOnly={attempt > 0}
-        onLoad={() => setStatus("ready")}
-        onError={() => setStatus("error")}
-      />
-      {status === "loading" && (
-        <span className="scene-status" role="status">
-          Opening {project.room.toLowerCase()}…
+    <div
+      ref={box}
+      className={`station-interior ${!id ? "interior-leaving" : pending ? "interior-loading" : error ? "interior-error" : "interior-ready"}`}
+      aria-busy={pending}
+    >
+      {keys.map((key) => {
+        const item = projects.find((p) => p.id === key)!;
+        return (
+          <div
+            key={key}
+            data-room={key}
+            className={
+              "room-plate " +
+              (key === frames.front ? "room-front" : key === frames.back ? "room-back" : "room-pending")
+            }
+          >
+            <OrbitPicture
+              scene={key + "-room"}
+              alt={key === id ? item.room : ""}
+              fallbackOnly={retry.id === key && retry.count > 0}
+              key={retry.id === key ? retry.count : 0}
+              sizes="(max-width: 700px) max(100vw, 117svh), max(100vw, 159svh)"
+            />
+          </div>
+        );
+      })}
+      {pending && (
+        <span className="scene-status loading-status" role="status">
+          Opening {project?.room.toLowerCase()}…
         </span>
       )}
-      {status === "error" && (
+      {error && (
         <div className="scene-status" role="status">
           <span>Station image unavailable.</span>
           <button
             type="button"
             onClick={() => {
-              setStatus("loading");
-              setAttempt((n) => n + 1);
+              setFailure(null);
+              setRetry({ id: id!, count: attempt + 1 });
             }}
           >
             Retry image
@@ -68,7 +151,8 @@ export function ExperienceField({
   useLayoutEffect(() => {
     const known = (value: unknown) => projects.some((p) => p.id === value);
     const initial = location.hash.slice(1);
-    let source = history.state?.orbitalOrigin;
+    let source = history.state?.orbitalOrigin ?? takeHomeOrigin(initial);
+    if (known(source)) history.replaceState({ ...history.state, orbitalOrigin: source }, "");
     if (!known(source) && known(initial) && document.referrer) {
       const previous = new URL(document.referrer);
       if (previous.origin === location.origin && previous.pathname === "/") {
@@ -188,7 +272,7 @@ export function ExperienceField({
             })}
           </nav>
         </div>
-        {project && <StationInterior key={project.id} project={project} />}
+        <StationInterior project={project} projects={projects} />
       </div>
       <div className="atlas-bottom orbit-container">
         {project ? (

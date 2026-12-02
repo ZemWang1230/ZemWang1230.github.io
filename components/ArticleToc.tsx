@@ -47,8 +47,15 @@ export function ArticleToc({ headings }: { headings: ArticleHeading[] }) {
           <a
             href={`#${encodeURIComponent(heading.id)}`}
             onClick={(event) => {
+              if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+                return;
               event.currentTarget.closest("details")?.removeAttribute("open");
               setActiveId(heading.id);
+              const target = document.getElementById(heading.id);
+              if (target) {
+                target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+              }
             }}
             aria-current={activeId === heading.id ? "location" : undefined}
           >

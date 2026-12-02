@@ -21,8 +21,10 @@ export default function ArchivesPage() {
               <ul>
                 {group.articles.map((article) => (
                   <li key={article.slug}>
-                    <time dateTime={article.date}>{formatDisplayDate(article.date)}</time>
-                    <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                    <Link aria-label={article.title} href={`/articles/${article.slug}/`}>
+                      <time dateTime={article.date}>{formatDisplayDate(article.date)}</time>
+                      <span>{article.title}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>

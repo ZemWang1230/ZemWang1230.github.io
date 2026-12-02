@@ -13,6 +13,8 @@ const files = [
   "components/ExperienceField.tsx",
   "lib/experience.ts",
   "components/OrbitOpening.tsx",
+  "components/OpeningPlate.tsx",
+  "components/useReadingPosition.ts",
   "components/OrbitPicture.tsx",
   "components/StationEntry.tsx",
   "app/orbit.css",

@@ -1,8 +1,35 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { icons } from "@/lib/site-icons";
 import { SiteIcon } from "./SiteIcon";
+
+const handoffKey = "zem-home-station";
+export function takeHomeOrigin(station: string) {
+  try {
+    const handoff = sessionStorage.getItem(handoffKey);
+    sessionStorage.removeItem(handoffKey);
+    if (!handoff) return null;
+    const [id, stamp] = handoff.split("|");
+    const age = Date.now() - Number(stamp);
+    return id === station && age >= 0 && age < 120000 ? id : null;
+  } catch {
+    // Browsers with storage disabled can still use the same-origin referrer and native Back.
+    return null;
+  }
+}
+function warmMapRoute() {
+  if (
+    document.getElementById("orbital-map-document") ||
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  )
+    return;
+  const hint = document.createElement("link");
+  hint.id = "orbital-map-document";
+  hint.rel = "prefetch";
+  hint.href = "/experience/";
+  document.head.append(hint);
+}
 
 export function HomePosition() {
   useLayoutEffect(() => {
@@ -35,16 +62,32 @@ export function HomePosition() {
   return null;
 }
 
-export function StationEntry({ id, title }: { id: string; title: string }) {
+export function StationEntry({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children?: ReactNode;
+}) {
   return (
     <a
-      className="station-entry"
+      onPointerEnter={warmMapRoute}
+      onFocus={warmMapRoute}
+      className={children ? "station-image-entry" : "station-entry"}
       href={`/experience/#${id}`}
-      aria-label={`Enter ${title} station`}
+      tabIndex={children ? -1 : undefined}
+      aria-label={children ? `Explore ${title} from the port` : `Enter ${title} station`}
       onClick={(event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
           return;
         const stop = document.getElementById(`project-${id}`);
+        try {
+          sessionStorage.setItem(handoffKey, id + "|" + Date.now());
+        } catch {
+          /* Native history and referrer remain available. */
+        }
         if (stop)
           history.replaceState(
             { ...history.state, orbitalHome: { id, offset: -stop.getBoundingClientRect().top } },
@@ -53,7 +96,11 @@ export function StationEntry({ id, title }: { id: string; title: string }) {
           );
       }}
     >
-      Enter station <SiteIcon icon={icons.enter} size={17} />
+      {children ?? (
+        <>
+          Enter station <SiteIcon icon={icons.enter} size={17} />
+        </>
+      )}
     </a>
   );
 }

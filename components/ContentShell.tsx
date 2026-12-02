@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteDrawer } from "@/components/SiteDrawer";
+import { useReadingPosition } from "./useReadingPosition";
 
 export function ContentShell({
   title,
@@ -17,6 +18,7 @@ export function ContentShell({
   children: ReactNode;
 }) {
   const shellRef = useRef<HTMLDivElement>(null);
+  useReadingPosition(shellRef);
   const Title = titleAs;
 
   return (
@@ -28,7 +30,7 @@ export function ContentShell({
             {parent.label}
           </Link>
         )}
-        {title && <Title className="reading-title">{title}</Title>}
+        {title && <Title className="reading-title" tabIndex={-1}>{title}</Title>}
         {children}
       </main>
       <ScrollToTop targetRef={shellRef} />

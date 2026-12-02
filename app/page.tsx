@@ -47,11 +47,14 @@ export default function HomePage() {
               key={project.id}
             >
               <div className="station-art">
-                <OrbitPicture
-                  scene={`${project.id}-port`}
-                  lazy
-                  alt={`${project.room} station on the orbital ring`}
-                />
+                <StationEntry id={project.id} title={project.title}>
+                  <OrbitPicture
+                    scene={`${project.id}-port`}
+                    lazy
+                    sizes="(max-width: 700px) 174vw, 95vw"
+                    alt={`${project.room} station on the orbital ring`}
+                  />
+                </StationEntry>
               </div>
               <div className="station-copy">
                 <p className="station-position">

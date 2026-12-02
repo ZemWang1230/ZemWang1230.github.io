@@ -83,7 +83,7 @@ try {
         true,
       );
       assert.equal(
-        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("portrait")),
+        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("/phone-window-")),
         phone,
       );
       assert.ok(
@@ -101,7 +101,7 @@ try {
       await page.waitForFunction(() => {
         const frame = document.querySelector(".opening-frame");
         return (
-          Number(frame.style.getPropertyValue("--near-alpha")) < 0.35 &&
+          Number(getComputedStyle(frame.querySelector(".opening-near")).opacity) < 0.35 &&
           document.querySelector(".opening-wide img")?.naturalWidth > 0
         );
       });
@@ -114,14 +114,14 @@ try {
         );
       }
       await page.waitForFunction(
-        () => document.querySelector(".opening-frame").style.getPropertyValue("--near-alpha") === "1",
+        () => Number(getComputedStyle(document.querySelector(".opening-near")).opacity) > 0.999,
       );
 
       const entry = page.getByRole("link", { name: "Enter LuxRWA station", exact: true });
       await entry.scrollIntoViewIfNeeded();
       const originalY = await page.evaluate(() => scrollY);
       await entry.click();
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       assert.ok(page.url().endsWith("/experience/#luxrwa"));
       await page.getByRole("heading", { name: "LuxRWA", exact: true }).waitFor();
       assert.ok(
@@ -133,9 +133,11 @@ try {
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
       await page.getByRole("heading", { name: "TradeGo", exact: true }).waitFor();
       await page.reload({ waitUntil: "networkidle" });
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       assert.ok(
-        await page.locator(".interior-ready img").evaluate((i) => i.currentSrc.includes("tradego-room")),
+        await page
+          .locator(".interior-ready .room-front img")
+          .evaluate((i) => i.currentSrc.includes("tradego-room")),
       );
       await page.goBack();
       await page.waitForURL(/\/#project-luxrwa$/);
@@ -192,11 +194,11 @@ try {
       await page.getByText("Station image unavailable.").waitFor();
       await page.unroute("**/orbit/luxrwa-room-*.webp");
       await page.getByRole("button", { name: "Retry image" }).click();
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
       await switches.getByRole("link", { name: /TIMELOCK/i }).click();
       await page.waitForFunction(() =>
-        document.querySelector(".interior-ready img")?.currentSrc.includes("timelock-room"),
+        document.querySelector(".interior-ready .room-front img")?.currentSrc.includes("timelock-room"),
       );
       await page.getByRole("link", { name: "Star map", exact: true }).click();
       assert.equal(await page.evaluate(() => document.activeElement?.dataset.station), "timelock");
@@ -208,7 +210,9 @@ try {
         "relative",
       );
       assert.ok(
-        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("/orbit/ring")),
+        await page
+          .locator(".opening-near img")
+          .evaluate((i) => /\/opening\/(phone-)?orbit-/.test(new URL(i.currentSrc).pathname)),
       );
       requests.length = 0;
       await page.goto("/articles/erc-4626/#" + encodeURIComponent("滑点问题"), {

@@ -1,64 +1,53 @@
 import type { ReactEventHandler } from "react";
 
+function candidates(name: string) {
+  const base = "/orbit/" + name + "-";
+  if (name.endsWith("-portrait")) {
+    const fullWidth = name === "ring-portrait" ? 934 : 929;
+    return base + "720.webp 720w, " + base + "full.webp " + fullWidth + "w";
+  }
+  return base + "720.webp 720w, " + base + "1280.webp 1280w, " + base + "full.webp 2172w";
+}
 export function OrbitPicture({
   scene,
   portrait,
-  reducedScene,
   className,
   alt = "",
   priority = false,
   lazy = false,
   fallbackOnly = false,
+  sizes = "100vw",
   onLoad,
   onError,
 }: {
   scene: string;
   portrait?: string;
-  reducedScene?: string;
   className?: string;
   alt?: string;
   priority?: boolean;
   lazy?: boolean;
   fallbackOnly?: boolean;
+  sizes?: string;
   onLoad?: ReactEventHandler<HTMLImageElement>;
   onError?: ReactEventHandler<HTMLImageElement>;
 }) {
-  const file = (name: string, size: string) => `/orbit/${name}-${size}.webp`;
-  const jpeg = (name: string) => `/orbit/${name}-fallback.jpg`;
+  const jpeg = (key: string) => "/orbit/" + key + "-fallback.jpg";
   return (
     <picture className={className}>
-      {reducedScene && (
+      {portrait && (
         <>
-          <source
-            type="image/webp"
-            media="(prefers-reduced-motion: reduce) and (max-width: 700px)"
-            srcSet={file(`${reducedScene}-portrait`, "720")}
-          />
-          <source
-            type="image/jpeg"
-            media="(prefers-reduced-motion: reduce) and (max-width: 700px)"
-            srcSet={jpeg(`${reducedScene}-portrait`)}
-          />
-          <source
-            type="image/webp"
-            media="(prefers-reduced-motion: reduce)"
-            srcSet={file(reducedScene, "full")}
-          />
-          <source
-            type="image/jpeg"
-            media="(prefers-reduced-motion: reduce)"
-            srcSet={jpeg(reducedScene)}
-          />
+          {!fallbackOnly && (
+            <source
+              type="image/webp"
+              media="(max-width: 700px)"
+              srcSet={candidates(portrait)}
+              sizes="100vw"
+            />
+          )}
+          <source type="image/jpeg" media="(max-width: 700px)" srcSet={jpeg(portrait)} />
         </>
       )}
-      {!fallbackOnly && (
-        <>
-          <source type="image/webp" media="(max-width: 700px)" srcSet={file(portrait ?? scene, "720")} />
-          {portrait && <source type="image/jpeg" media="(max-width: 700px)" srcSet={jpeg(portrait)} />}
-          <source type="image/webp" media="(max-width: 1200px)" srcSet={file(scene, "1280")} />
-          <source type="image/webp" srcSet={file(scene, "full")} />
-        </>
-      )}
+      {!fallbackOnly && <source type="image/webp" srcSet={candidates(scene)} sizes={sizes} />}
       <img
         src={jpeg(scene)}
         width={2172}

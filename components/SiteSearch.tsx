@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { SiteIcon, type SiteIconData } from "@/components/SiteIcon";
 import { icons } from "@/lib/site-icons";
 import {
@@ -82,87 +80,70 @@ function isTaxonomyDoc(value: unknown): value is SearchIndex["tags"][number] {
 }
 
 export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
+  const panel = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const restoreFocus = useRef(true);
+  const keyboardSelection = useRef(false);
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchIndex | null>(null);
-  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
   const [selected, setSelected] = useState(0);
   const [shortcut, setShortcut] = useState("Ctrl+K");
-  const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeSearch = useCallback(() => {
+  const results = useMemo(() => (index ? searchSite(query, index) : emptyResults), [index, query]);
+  const hits = flattenSearchResults(results);
+
+  const closeSearch = useCallback((returnFocus = true) => {
+    restoreFocus.current = returnFocus;
+    panel.current?.close();
     setOpen(false);
-    buttonRef.current?.focus();
+    setQuery("");
+    setSelected(0);
+    if (returnFocus && opener.current?.isConnected) opener.current.focus({ preventScroll: true });
   }, []);
 
-  const results = useMemo(
-    () => (index ? searchSite(query, index) : emptyResults),
-    [index, query],
-  );
-  const hits = flattenSearchResults(results);
+  const openSearch = useCallback(() => {
+    if (!panel.current || panel.current.open) return;
+    onOpen?.();
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    restoreFocus.current = true;
+    keyboardSelection.current = false;
+    panel.current.showModal();
+    setOpen(true);
+    input.current?.focus({ preventScroll: true });
+  }, [onOpen]);
 
   useEffect(() => {
     setShortcut(isMac() ? "⌘K" : "Ctrl+K");
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.altKey) {
+    const toggle = (event: KeyboardEvent) => {
+      if (
+        event.isComposing ||
+        event.repeat ||
+        event.key.toLowerCase() !== "k" ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey
+      )
         return;
-      }
       event.preventDefault();
-      if (open) closeSearch();
-      else setOpen(true);
+      if (panel.current?.open) closeSearch();
+      else openSearch();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, closeSearch]);
+    window.addEventListener("keydown", toggle);
+    return () => window.removeEventListener("keydown", toggle);
+  }, [closeSearch, openSearch]);
 
   useEffect(() => {
-    if (!open) return;
-    onOpen?.();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeSearch();
-      if (event.key === "Tab" && dialogRef.current) {
-        const targets = dialogRef.current.querySelectorAll<HTMLElement>("input, button, a[href]");
-        const first = targets[0], last = targets[targets.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onOpen, closeSearch]);
-
-  useEffect(() => {
-    if (open) {
-      setMounted(true);
-      const frame = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(frame);
-    }
-
-    setVisible(false);
-    const timer = window.setTimeout(() => {
-      setMounted(false);
-      setQuery("");
-      setSelected(0);
-    }, 225);
-    return () => window.clearTimeout(timer);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
+    if (!open || index) return;
     let cancelled = false;
-    setStatus((current) => (current === "ready" ? current : "loading"));
+    setStatus("loading");
     loadSearchIndex()
-      .then((next) => {
-        if (cancelled) return;
-        setIndex(next);
-        setStatus("ready");
+      .then((data) => {
+        if (!cancelled) {
+          setIndex(data);
+          setStatus("ready");
+        }
       })
       .catch(() => {
         if (!cancelled) setStatus("error");
@@ -170,194 +151,196 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, [open]);
+  }, [open, index, attempt]);
 
   useEffect(() => {
-    if (open && visible) inputRef.current?.focus();
-  }, [open, visible]);
+    if (open && keyboardSelection.current) {
+      panel.current?.querySelector(`#search-hit-${selected}`)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [selected, open]);
 
-  useEffect(() => {
+  function changeQuery(value: string) {
+    keyboardSelection.current = false;
     setSelected(0);
-  }, [query]);
-
-  useEffect(() => {
-    document.getElementById(`search-hit-${selected}`)?.scrollIntoView({ block: "nearest" });
-  }, [selected, hits.length]);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [open]);
-
-  function moveSelection(offset: number) {
-    if (hits.length === 0) return;
-    setSelected((current) => (current + offset + hits.length) % hits.length);
+    setQuery(value);
+    const list = panel.current?.querySelector(".search-results");
+    if (list) list.scrollTop = 0;
   }
-
+  function hover(position: number) {
+    keyboardSelection.current = false;
+    setSelected(position);
+  }
   return (
     <>
       <button
-        ref={buttonRef}
-        type="button"
         className="menu-button"
+        type="button"
         aria-label="Search"
+        aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="site-search-dialog"
-        onClick={() => setOpen((value) => !value)}
+        onClick={openSearch}
       >
         <SiteIcon icon={icons.search} size={24} />
       </button>
-
-      {mounted
-        ? createPortal(
-            <>
-              <div
-                className={`search-backdrop${visible ? " is-open" : ""}`}
-                onClick={closeSearch}
-              />
-              <div
-                ref={dialogRef}
-                id="site-search-dialog"
-                className={`search-panel${visible ? " is-open" : ""}`}
-                role="dialog"
-                aria-modal="true"
-                aria-label="Search the site"
-              >
-                <div className="search-bar">
-                <label className="search-field">
-                  <SiteIcon icon={icons.search} size={22} />
-                  <input
-                    ref={inputRef}
-                    className="search-input"
-                    type="search"
-                    value={query}
-                    maxLength={SEARCH_QUERY_MAX_LENGTH}
-                    placeholder="Search the site"
-                    aria-label="Search query"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    enterKeyHint="search"
-                    role="combobox"
-                    aria-expanded="true"
-                    aria-controls="site-search-results"
-                    aria-autocomplete="list"
-                    aria-activedescendant={hits[selected] ? `search-hit-${selected}` : undefined}
-                    onChange={(event) => setQuery(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.nativeEvent.isComposing) return;
-                      if (event.key === "ArrowDown") {
-                        event.preventDefault();
-                        moveSelection(1);
-                      } else if (event.key === "ArrowUp") {
-                        event.preventDefault();
-                        moveSelection(-1);
-                      } else if (event.key === "Enter" && hits[selected]) {
-                        event.preventDefault();
-                        closeSearch();
-                        router.push(hits[selected].href);
-                      }
-                    }}
-                  />
-                </label>
-                <button className="menu-button" type="button" onClick={closeSearch} aria-label="Close search">
-                  <SiteIcon icon={icons.close} size={18} />
-                </button>
-                </div>
-
-                <div id="site-search-results" className="search-results" role="listbox">
-                  {status === "loading" ? (
-                    <div className="search-empty">
-                      <p>Gathering pages…</p>
-                    </div>
-                  ) : null}
-                  {status === "error" ? (
-                    <div className="search-empty">
-                      <p>Search is unavailable</p>
-                    </div>
-                  ) : null}
-                  {status === "ready" && query.trim() === "" ? (
-                    <div className="search-empty">
-                      <p>Start typing to look through the site</p>
-                      <ul className="search-scopes">
-                        <li>
-                          <SiteIcon icon={icons.article} size={14} />
-                          Articles
-                        </li>
-                        <li>
-                          <SiteIcon icon={icons.tag} size={14} />
-                          Tags
-                        </li>
-                        <li>
-                          <SiteIcon icon={icons.series} size={14} />
-                          Series
-                        </li>
-                      </ul>
-                    </div>
-                  ) : null}
-                  {status === "ready" && query.trim() !== "" && hits.length === 0 ? (
-                    <div className="search-empty">
-                      <p>Nothing matches</p>
-                      <span>Try a title, tag, or series name</span>
-                    </div>
-                  ) : null}
-                  {status === "ready" ? (
-                    <>
-                      <ResultGroup
-                        label="Articles"
-                        hits={results.articles}
-                        offset={0}
-                        selected={selected}
-                        onClose={closeSearch}
-                        onHover={setSelected}
-                      />
-                      <ResultGroup
-                        label="Tags"
-                        hits={results.tags}
-                        offset={results.articles.length}
-                        selected={selected}
-                        onClose={closeSearch}
-                        onHover={setSelected}
-                      />
-                      <ResultGroup
-                        label="Series"
-                        hits={results.series}
-                        offset={results.articles.length + results.tags.length}
-                        selected={selected}
-                        onClose={closeSearch}
-                        onHover={setSelected}
-                      />
-                    </>
-                  ) : null}
-                </div>
-
-                <div className="search-hint">
-                  <span>
-                    <kbd>↑</kbd>
-                    <kbd>↓</kbd>
-                    move
-                  </span>
-                  <span>
-                    <kbd>↵</kbd>
-                    open
-                  </span>
-                  <span>
-                    <kbd>esc</kbd>
-                    close
-                  </span>
-                  <span className="search-hint-toggle">
-                    <kbd>{shortcut}</kbd>
-                  </span>
-                </div>
-              </div>
-            </>,
-            document.body,
+      <dialog
+        ref={panel}
+        id="site-search-dialog"
+        className="search-panel"
+        aria-label="Search the site"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeSearch();
+        }}
+        onKeyDownCapture={(event) => {
+          if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeSearch();
+          }
+        }}
+        onClose={() => {
+          if (panel.current?.open) return;
+          setOpen(false);
+          if (restoreFocus.current && opener.current?.isConnected)
+            opener.current.focus({ preventScroll: true });
+        }}
+        onClick={(event) => {
+          if (event.target !== panel.current) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
           )
-        : null}
+            closeSearch();
+        }}
+      >
+        <div className="search-bar">
+          <label className="search-field">
+            <SiteIcon icon={icons.search} size={22} />
+            <input
+              ref={input}
+              className="search-input"
+              type="search"
+              value={query}
+              maxLength={SEARCH_QUERY_MAX_LENGTH}
+              placeholder="Search the site"
+              aria-label="Search query"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              role="combobox"
+              aria-expanded={open}
+              aria-controls="site-search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={hits[selected] ? `search-hit-${selected}` : undefined}
+              onChange={(event) => changeQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing || !hits.length) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  keyboardSelection.current = true;
+                  const step = event.key === "ArrowDown" ? 1 : -1;
+                  setSelected((n) => (n + step + hits.length) % hits.length);
+                } else if (event.key === "Enter" && hits[selected]) {
+                  event.preventDefault();
+                  panel.current?.querySelector<HTMLAnchorElement>(`#search-hit-${selected}`)?.click();
+                }
+              }}
+            />
+          </label>
+          <button
+            className="menu-button"
+            type="button"
+            onClick={() => closeSearch()}
+            aria-label="Close search"
+          >
+            <SiteIcon icon={icons.close} size={18} />
+          </button>
+        </div>
+        <div
+          id="site-search-results"
+          className="search-results"
+          role="listbox"
+          aria-label="Search results"
+        >
+          {open && status === "loading" && (
+            <div className="search-empty" role="status">
+              Gathering pages…
+            </div>
+          )}
+          {open && status === "error" && (
+            <div className="search-empty" role="status">
+              <p>Search is unavailable.</p>
+              <button
+                type="button"
+                className="search-retry"
+                onClick={() => {
+                  setAttempt((n) => n + 1);
+                  input.current?.focus();
+                }}
+              >
+                Retry search
+              </button>
+            </div>
+          )}
+          {open && status === "ready" && !query.trim() && (
+            <div className="search-empty">Search articles, tags and series.</div>
+          )}
+          {open && status === "ready" && query.trim() && !hits.length && (
+            <div className="search-empty" role="status">
+              <p>Nothing matches</p>
+              <span>Try a title, tag, or series name.</span>
+            </div>
+          )}
+          {open && status === "ready" && (
+            <>
+              <ResultGroup
+                label="Articles"
+                hits={results.articles}
+                offset={0}
+                selected={selected}
+                onClose={() => closeSearch(false)}
+                onHover={hover}
+              />
+              <ResultGroup
+                label="Tags"
+                hits={results.tags}
+                offset={results.articles.length}
+                selected={selected}
+                onClose={() => closeSearch(false)}
+                onHover={hover}
+              />
+              <ResultGroup
+                label="Series"
+                hits={results.series}
+                offset={results.articles.length + results.tags.length}
+                selected={selected}
+                onClose={() => closeSearch(false)}
+                onHover={hover}
+              />
+            </>
+          )}
+        </div>
+        <div className="search-hint">
+          <span>
+            <kbd>↑</kbd>
+            <kbd>↓</kbd> move
+          </span>
+          <span>
+            <kbd>↵</kbd> open
+          </span>
+          <span>
+            <kbd>esc</kbd> close
+          </span>
+          <span className="search-hint-toggle">
+            <kbd>{shortcut}</kbd>
+          </span>
+        </div>
+      </dialog>
     </>
   );
 }
@@ -393,7 +376,10 @@ function ResultGroup({
             aria-selected={selected === itemIndex}
             className={selected === itemIndex ? "is-active" : undefined}
             onClick={onClose}
-            onMouseEnter={() => onHover(itemIndex)}
+            onPointerMove={(event) => {
+              if (event.pointerType === "mouse" && (event.movementX || event.movementY))
+                onHover(itemIndex);
+            }}
           >
             <span className="search-hit-mark">
               <SiteIcon icon={kindIcons[hit.kind]} size={18} />
