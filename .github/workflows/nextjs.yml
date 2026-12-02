@@ -49,13 +49,23 @@ jobs:
       - name: Check project structure
         run: npm run check
 
+      - name: Check that article slugs cannot run service commands
+        run: |
+          for slug in up down delete; do
+            commands="$(make -n content "$slug")"
+            if grep -Eq 'compose (up|down|build) ' <<< "$commands"; then
+              echo "Article slug $slug also invokes a Docker service command"
+              exit 1
+            fi
+          done
+
       - name: Build static site
         run: npm run build
 
       - name: Verify the export and orbital navigation
         run: |
           npm run check:export
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps --no-shell chromium
           npm run test:orbit
 
       - name: Upload artifact

@@ -3,14 +3,25 @@
 
 .DEFAULT_GOAL := help
 
-ifneq ($(filter content,$(MAKECMDGOALS)),)
-  EXTRA := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-  SLUG := $(firstword $(EXTRA))
-  REST := $(wordlist 2,$(words $(EXTRA)),$(EXTRA))
-  $(foreach t,$(EXTRA),$(eval $(t):;@:))
+ifeq ($(firstword $(MAKECMDGOALS)),content)
+ifneq ($(words $(MAKECMDGOALS)),2)
+$(error Usage: make content <slug>)
 endif
 
-.PHONY: help up down delete preview check logs content
+.PHONY: content
+content: export ARTICLE_SLUG := $(word 2,$(MAKECMDGOALS))
+content:
+	@docker compose run --rm --build --no-deps web node scripts/new-article.mjs "$$ARTICLE_SLUG"
+
+# In this invocation the second word is data, even when it is "down" or "delete".
+%: ; @:
+
+else
+ifneq ($(filter content,$(MAKECMDGOALS)),)
+$(error Run make content <slug> as a separate command)
+endif
+
+.PHONY: help up down delete preview check logs
 
 help:
 	@echo "make up                Start the development site"
@@ -38,11 +49,4 @@ check:
 logs:
 	docker compose logs -f web
 
-content: export ARTICLE_SLUG := $(SLUG)
-content:
-	@if [ -z "$$ARTICLE_SLUG" ] || [ "$(words $(EXTRA))" != "1" ]; then \
-		echo "Usage: make content <slug>"; \
-		echo "Example: make content my-new-post"; \
-		exit 1; \
-	fi
-	@docker compose run --rm --build --no-deps web node scripts/new-article.mjs "$$ARTICLE_SLUG"
+endif

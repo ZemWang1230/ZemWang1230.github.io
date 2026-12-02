@@ -598,10 +598,13 @@
   .opening-frame {
     min-height: 360px;
   }
-  .opening-near img,
-  .opening-wide img {
+  .opening-near img {
     object-fit: cover;
     object-position: 50% 50%;
+  }
+  .opening-wide img {
+    object-fit: contain;
+    object-position: center;
   }
   .opening-mid {
     display: none;

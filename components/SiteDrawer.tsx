@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { icons } from "@/lib/site-icons";
@@ -26,19 +25,14 @@ export function SiteDrawer({ immersive = false }: { immersive?: boolean }) {
   return (
     <>
       <header className={`site-mast${immersive ? " mast-space" : ""}`}>
-        <Link className="site-wordmark" href="/" prefetch={false} aria-label="Zem Wang, home">
+        <a className="site-wordmark" href="/" aria-label="Zem Wang, home">
           <span className="orbit-mark" aria-hidden="true" /> Zem Wang
-        </Link>
+        </a>
         <nav className="mast-links" aria-label="Primary">
           {links.slice(1, 3).map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              prefetch={false}
-              aria-current={active(href) ? "page" : undefined}
-            >
+            <a key={href} href={href} aria-current={active(href) ? "page" : undefined}>
               {label}
-            </Link>
+            </a>
           ))}
         </nav>
         <div className="mast-tools">
@@ -83,16 +77,10 @@ export function SiteDrawer({ immersive = false }: { immersive?: boolean }) {
         </div>
         <nav>
           {links.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              prefetch={false}
-              onClick={close}
-              aria-current={active(href) ? "page" : undefined}
-            >
+            <a key={href} href={href} onClick={close} aria-current={active(href) ? "page" : undefined}>
               {label}
               <SiteIcon icon={icons.next} size={19} />
-            </Link>
+            </a>
           ))}
         </nav>
       </dialog>

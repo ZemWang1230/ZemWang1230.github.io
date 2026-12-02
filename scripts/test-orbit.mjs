@@ -106,6 +106,13 @@ try {
         );
       });
       await page.evaluate(() => scrollTo(0, 0));
+      if (phone) {
+        assert.equal(
+          await page.locator(".opening-wide img").evaluate((img) => getComputedStyle(img).objectFit),
+          "contain",
+          "The whole orbital ring must fit in the portrait reveal",
+        );
+      }
       await page.waitForFunction(
         () => document.querySelector(".opening-frame").style.getPropertyValue("--near-alpha") === "1",
       );
@@ -143,6 +150,21 @@ try {
       await page.goto("/experience/#unrecognised");
       await page.waitForURL(/\/experience\/$/);
       const map = page.getByRole("navigation", { name: "Choose a station" });
+      await map.getByRole("link", { name: "Enter TradeGo", exact: true }).click();
+      await page
+        .getByRole("navigation", { name: "Primary" })
+        .getByRole("link", { name: "Experience", exact: true })
+        .click();
+      await map.waitFor();
+      assert.ok(page.url().endsWith("/experience/"));
+      await map.getByRole("link", { name: "Enter Timelock Dapp", exact: true }).click();
+      await page.getByRole("button", { name: "Open navigation" }).click();
+      await page
+        .getByRole("dialog", { name: "Site navigation" })
+        .getByRole("link", { name: "Experience", exact: true })
+        .click();
+      await map.waitFor();
+      await page.getByRole("heading", { name: "Experience", exact: true }).waitFor();
       const markers = await map.locator("a").evaluateAll((anchors) =>
         anchors.map((a) => {
           const r = a.getBoundingClientRect();
