@@ -18,7 +18,7 @@
 
 ## 内容与场景
 
-文章保存在 `content/articles/<slug>/index.md`，图片放在同级 `images/` 下。开发和生产构建都会同步文章图片并生成搜索索引。正文链接、中文小节锚点、归档、系列和标签均可直接访问。
+文章保存在 `content/articles/<slug>/index.md`，图片放在同级 `images/` 下。容器默认按 `Asia/Shanghai` 写入文章时间，可通过 `BLOG_TZ` 调整。开发和生产构建都会同步文章图片并生成搜索索引。正文链接、中文小节锚点、归档、系列和标签均可直接访问。
 
 职位、项目名、说明和实际项目链接统一维护在 `lib/experience.ts`。首页 `/#project-luxrwa` 定位港站，`/experience/#luxrwa` 直接打开项目内景。星图内换站会更新当前链接。从首页出发再返回，会恢复原站的滚动位置。
 

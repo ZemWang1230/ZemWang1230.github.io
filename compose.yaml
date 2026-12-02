@@ -6,6 +6,8 @@ services:
     ports:
       - "127.0.0.1:${BLOG_PORT:-4173}:4173"
     init: true
+    environment:
+      TZ: ${BLOG_TZ:-Asia/Shanghai}
     restart: unless-stopped
     volumes:
       - ./app:/srv/blog/app:ro

@@ -1,4 +1,5 @@
 .article-body {
+  overflow-wrap: anywhere;
   --text-color: var(--ink);
   --bg-color: var(--paper);
   --drake-accent: var(--accent);

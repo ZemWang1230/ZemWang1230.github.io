@@ -240,6 +240,15 @@ try {
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         "Horizontal overflow",
       );
+      if (phone) {
+        for (const slug of ["erc-3643-t-rex", "solidity-data-layout"]) {
+          await page.goto("/articles/" + slug + "/", { waitUntil: "networkidle" });
+          assert.ok(
+            await page.locator(".content-shell").evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+            "Long identifiers overflowed the reading viewport: " + slug,
+          );
+        }
+      }
       checks.push(width + "px");
     } finally {
       await context.close();
