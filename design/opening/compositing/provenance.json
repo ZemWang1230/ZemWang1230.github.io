@@ -1,0 +1,673 @@
+{
+  "coordinates": "All paths are relative to the repository. Landmark centers and horizontal/vertical radii use fractions of the uncropped image width and height, measured from its upper-left corner. Source-pixel diagnostics use the native painting size listed per item.",
+  "software": {
+    "OpenCV": "5.1.0",
+    "NumPy": "2.0.0",
+    "Pillow": "12.2.0",
+    "libwebp": "1.6.0"
+  },
+  "matteProcessing": "Each unlocked, registered isolation painting supplies opacity only. SIFT matches within solid foreground and a RANSAC affine map align that opacity to its exact locked source. Dense DIS optical flow on a temporary same-background foreground composite adjusts local contours, with an eight-native-pixel displacement clamp. Real foreground photo colors always come from the locked master. Within a narrow contour band, the actual master colors and OpenCV GrabCut refine original-plate silhouette edges. Eroded opaque interiors remain hard foreground, including illuminated windows and people. Antialiased edges blend 67% source-refined coverage and 33% aligned painted coverage; all RGB channels are 255 at every pixel. White RGB is deliberately also stored under transparent pixels.",
+  "backplateProcessing": "An independent ImageGen removal painting for each final full-ring composition reconstructs natural clouds, nightside, limb and stars behind all infrastructure, ports and craft. Background-only SIFT + RANSAC registers the paint to the exact original high-detail master. Transfer is limited to softly expanded foreground silhouettes and explicit local ship exhaust corridors; unaffected color, celestial detail and star positions remain at source resolution. Craft coordinates in each record refer to the native removal painting and give center x/y, then the x/y radii of the local exhaust guard. The complete clean master is archived losslessly. WebP derivatives keep the aspect ratio with Lanczos, quality 83 at width 720 and 90 at original width, encoder method 6.",
+  "mattes": [
+    {
+      "key": "approach",
+      "input": {
+        "path": "design/opening/approach.png",
+        "size": [
+          2880,
+          1801
+        ],
+        "sha256": "79f0192ed3195af28619e8afd35d69e0325da082125c9785ee6885bc9ba4d3dc",
+        "bytes": 6870434
+      },
+      "isolationPainting": {
+        "path": "design/opening/compositing/paintings/approach.png",
+        "size": [
+          1586,
+          992
+        ],
+        "sha256": "3c2f84b945cc6d5d2b061ce3ee05534bb5bad866bae529df47dafdf80b69ddf4",
+        "bytes": 1519622
+      },
+      "mask": {
+        "path": "public/opening/masks/approach.png",
+        "size": [
+          1080,
+          675
+        ],
+        "sha256": "79da23decad2f9355c5abb0e2b8f2e377e6b44783a0cd8eda85e77e9e0417abd",
+        "bytes": 43668
+      },
+      "registration": {
+        "matches": 1359,
+        "inliers": 1225,
+        "medianAlignmentErrorInSourcePixels": 0.494,
+        "affineToReference": [
+          [
+            0.9999549,
+            -0.0000412,
+            0.0585962
+          ],
+          [
+            0.0001233,
+            0.9998839,
+            -0.3883083
+          ]
+        ]
+      },
+      "fullyClearFraction": 0.6468,
+      "fullyOpaqueFraction": 0.323,
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": true,
+        "input": "design/opening/approach.png",
+        "prompt": "Use case: background-extraction. Precision VFX holdout matte preparation. Isolate ONLY the foreground man-made transit station, its physically solid structural rail/antennas/catwalks, and visible miniature ships FROM THE SUPPLIED PHOTOGRAPH. REMOVE the entire blue planet, all its atmosphere and clouds, the sun, all stars and black interstellar background. Both the entire blue globe and the black between structures must be real 100 percent alpha=0 transparent. Return the actual opaque original colored metal photograph on real transparent alpha, with original framing. The transparent canvas has EXACTLY the same aspect ratio, framing, view, object scale and screen coordinates as the supplied image. Do not zoom out, recenter the subject or invent hidden portions. No cast shadow, paper, board, checker pattern, halo or line around cutout. An engineering VFX silhouette match is essential. Amber viewing windows, their visible warm interiors and people behind glass stay completely opaque; unlit black metal also stays intact. Only real gaps through trusses through which the planet or vacuum are visible should be transparent. Preserve all tiny lit tips, masts, handrails and separated service craft visible in the original.\nThis middle shot has an enormous blue planet occupying the RIGHT half. Every portion of the planet, including the blue behind the two masts, the city lights under the station and the cloud bands in the far right corner, must disappear. Keep the low observation station at center-right, the diagonal lower-left titanium bridge, its fine far ring rail across the mid-upper picture, both towers, and the small service launch just below.",
+        "outputId": "exec-d22b31c5-99f6-41c2-a5a4-08805fb19730.png"
+      }
+    },
+    {
+      "key": "window",
+      "input": {
+        "path": "design/opening/window.png",
+        "size": [
+          2880,
+          1801
+        ],
+        "sha256": "40a1d2ebc3be1734bf57e8f58527aa94350fd614740a35428a03a885e7c1f3d6",
+        "bytes": 8596610
+      },
+      "isolationPainting": {
+        "path": "design/opening/compositing/paintings/window.png",
+        "size": [
+          1586,
+          992
+        ],
+        "sha256": "1121515866fc19cf17a7bf929b5b6f600629193e79b2e8b4dfaa3daa0162367d",
+        "bytes": 2968227
+      },
+      "mask": {
+        "path": "public/opening/masks/window.png",
+        "size": [
+          1080,
+          675
+        ],
+        "sha256": "7ac9813d9a6737a939063e23fda78e78756403205c74cf0cce9d08e76b87b263",
+        "bytes": 30054
+      },
+      "registration": {
+        "matches": 1823,
+        "inliers": 1645,
+        "medianAlignmentErrorInSourcePixels": 0.468,
+        "affineToReference": [
+          [
+            0.9998522,
+            -0.0001485,
+            0.1170851
+          ],
+          [
+            0.0000437,
+            1.0000895,
+            -0.2940107
+          ]
+        ]
+      },
+      "fullyClearFraction": 0.1199,
+      "fullyOpaqueFraction": 0.8573,
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": true,
+        "input": "design/opening/window.png",
+        "prompt": "Use case: background-extraction. Precision VFX holdout matte preparation. Isolate ONLY the foreground man-made transit station, its physically solid structural rail/antennas/catwalks, and visible miniature ships FROM THE SUPPLIED PHOTOGRAPH. REMOVE the entire blue planet, all its atmosphere and clouds, the sun, all stars and black interstellar background. Both the entire blue globe and the black between structures must be real 100 percent alpha=0 transparent. Return the actual opaque original colored metal photograph on real transparent alpha, with original framing. The transparent canvas has EXACTLY the same aspect ratio, framing, view, object scale and screen coordinates as the supplied image. Do not zoom out, recenter the subject or invent hidden portions. No cast shadow, paper, board, checker pattern, halo or line around cutout. An engineering VFX silhouette match is essential. Amber viewing windows, their visible warm interiors and people behind glass stay completely opaque; unlit black metal also stays intact. Only real gaps through trusses through which the planet or vacuum are visible should be transparent. Preserve all tiny lit tips, masts, handrails and separated service craft visible in the original.\nKeep the entire huge close-up projecting window balcony that spans most of the photograph, exact cropped silhouette of every piece of its very dark under-hull, black-metal brace across the second pane and the gold inhabited windows. Top background and thin segment of blue planet in the upper right become clear; so do black exterior voids below housings. Keep the small maintenance craft beneath it.",
+        "outputId": "exec-bf3e916d-8ebb-47ff-b080-5f3774a8ac57.png"
+      }
+    },
+    {
+      "key": "orbit",
+      "input": {
+        "path": "design/opening/orbit.png",
+        "size": [
+          2880,
+          1801
+        ],
+        "sha256": "469e944c8bb10adb56299379cf71de98b23e4504004e36d4cb03ad818f03f745",
+        "bytes": 6214710
+      },
+      "isolationPainting": {
+        "path": "design/opening/compositing/paintings/orbit.png",
+        "size": [
+          1586,
+          992
+        ],
+        "sha256": "b0a795728135a4dd818bec76829833944c7aaa0c42ce54b02ba5427876452389",
+        "bytes": 527350
+      },
+      "mask": {
+        "path": "public/opening/masks/orbit.png",
+        "size": [
+          1080,
+          675
+        ],
+        "sha256": "4b9f8b61f8bff661bc2412b461ae657ef56d2bdb7a9a4ce76eab94250d8d5e80",
+        "bytes": 32876
+      },
+      "registration": {
+        "matches": 389,
+        "inliers": 351,
+        "medianAlignmentErrorInSourcePixels": 0.553,
+        "affineToReference": [
+          [
+            0.9997317,
+            -0.0001278,
+            0.127942
+          ],
+          [
+            0.0001599,
+            1.0010379,
+            -0.9343859
+          ]
+        ]
+      },
+      "fullyClearFraction": 0.9125,
+      "fullyOpaqueFraction": 0.0676,
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": true,
+        "input": "design/opening/orbit.png",
+        "prompt": "Use case: background-extraction. Precision VFX holdout matte preparation. Isolate ONLY the foreground man-made transit station, its physically solid structural rail/antennas/catwalks, and visible miniature ships FROM THE SUPPLIED PHOTOGRAPH. REMOVE the entire blue planet, all its atmosphere and clouds, the sun, all stars and black interstellar background. Both the entire blue globe and the black between structures must be real 100 percent alpha=0 transparent. Return the actual opaque original colored metal photograph on real transparent alpha, with original framing. The transparent canvas has EXACTLY the same aspect ratio, framing, view, object scale and screen coordinates as the supplied image. Do not zoom out, recenter the subject or invent hidden portions. No cast shadow, paper, board, checker pattern, halo or line around cutout. An engineering VFX silhouette match is essential. Amber viewing windows, their visible warm interiors and people behind glass stay completely opaque; unlit black metal also stays intact. Only real gaps through trusses through which the planet or vacuum are visible should be transparent. Preserve all tiny lit tips, masts, handrails and separated service craft visible in the original.\nTHIS IS A RING INFRASTRUCTURE CUTOUT. Keep only the slender, precisely bent EXPOSED arcs of orbital rail, four integrated port structures, and the small boats, with exact locations and the same original silhouette. The spherical planet inside the rail and every other background pixel must be completely absent/transparent. The far arc is hidden by the planet in the reference; do not reconstruct an imaginary missing arc behind where that planet was.",
+        "outputId": "exec-86c02c87-2701-46eb-aa6d-c87390e8dd66.png"
+      }
+    },
+    {
+      "key": "phone-window",
+      "input": {
+        "path": "design/opening/phone-window.png",
+        "size": [
+          1344,
+          2912
+        ],
+        "sha256": "7407c446d9f75a7a5b5763b59f62e3a77d55f1b7e6cebccb59620428942b8495",
+        "bytes": 4388101
+      },
+      "isolationPainting": {
+        "path": "design/opening/compositing/paintings/phone-window.png",
+        "size": [
+          852,
+          1846
+        ],
+        "sha256": "ad2b41a775fe05a521f9465f000b122474c9a5e5579409debf9a388271d295b7",
+        "bytes": 1544305
+      },
+      "mask": {
+        "path": "public/opening/masks/phone-window.png",
+        "size": [
+          1080,
+          2340
+        ],
+        "sha256": "1afcd3106296ba8d7b54b99ca881b77ae575405b2e8d483aef4d5f42a74739eb",
+        "bytes": 93861
+      },
+      "registration": {
+        "matches": 1665,
+        "inliers": 1527,
+        "medianAlignmentErrorInSourcePixels": 0.502,
+        "affineToReference": [
+          [
+            1.0010489,
+            -0.0001761,
+            -0.4787594
+          ],
+          [
+            0.0001387,
+            0.9995071,
+            0.1040419
+          ]
+        ]
+      },
+      "fullyClearFraction": 0.5629,
+      "fullyOpaqueFraction": 0.4128,
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": true,
+        "input": "design/opening/phone-window.png",
+        "prompt": "Use case: background-extraction. Precision VFX holdout matte preparation. Isolate ONLY the foreground man-made transit station, its physically solid structural rail/antennas/catwalks, and visible miniature ships FROM THE SUPPLIED PHOTOGRAPH. REMOVE the entire blue planet, all its atmosphere and clouds, the sun, all stars and black interstellar background. Both the entire blue globe and the black between structures must be real 100 percent alpha=0 transparent. Return the actual opaque original colored metal photograph on real transparent alpha, with original framing. The transparent canvas has EXACTLY the same aspect ratio, framing, view, object scale and screen coordinates as the supplied image. Do not zoom out, recenter the subject or invent hidden portions. No cast shadow, paper, board, checker pattern, halo or line around cutout. An engineering VFX silhouette match is essential. Amber viewing windows, their visible warm interiors and people behind glass stay completely opaque; unlit black metal also stays intact. Only real gaps through trusses through which the planet or vacuum are visible should be transparent. Preserve all tiny lit tips, masts, handrails and separated service craft visible in the original.\nThis is a very tall true 9:19.5 picture. Remove ALL the gray blue planet and all black sky, through to the far background. Keep the dark lower station, cropped sturdy sides, both thin masts and window band in the lower middle. Preserve their original position in the untouched tall canvas and do not center a floating smaller station.",
+        "outputId": "exec-687b5cf9-fe4c-4d56-b4bc-b76e9f6bfa80.png"
+      }
+    },
+    {
+      "key": "phone-orbit",
+      "input": {
+        "path": "design/opening/phone-orbit.png",
+        "size": [
+          1344,
+          2912
+        ],
+        "sha256": "0bc004441b9a3a77e9d0f7b26903432dd7ab56ad5f1cba0667b755a7914a71da",
+        "bytes": 3526886
+      },
+      "isolationPainting": {
+        "path": "design/opening/compositing/paintings/phone-orbit.png",
+        "size": [
+          852,
+          1846
+        ],
+        "sha256": "facbd4a3f05385640f8ac140f55683fb2f8813a183644710e1e87fb543a6a50c",
+        "bytes": 220257
+      },
+      "mask": {
+        "path": "public/opening/masks/phone-orbit.png",
+        "size": [
+          1080,
+          2340
+        ],
+        "sha256": "fc6045ba583f11b2db6a2b5198904f2775514431adcf2efb916cc3b7c792fae2",
+        "bytes": 47515
+      },
+      "registration": {
+        "matches": 117,
+        "inliers": 109,
+        "medianAlignmentErrorInSourcePixels": 0.487,
+        "affineToReference": [
+          [
+            0.9995333,
+            0.0001533,
+            -0.6229808
+          ],
+          [
+            -0.0000948,
+            0.9955373,
+            4.645776
+          ]
+        ]
+      },
+      "fullyClearFraction": 0.9726,
+      "fullyOpaqueFraction": 0.0202,
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": true,
+        "input": "design/opening/phone-orbit.png",
+        "prompt": "Use case: background-extraction. Precision VFX holdout matte preparation. Isolate ONLY the foreground man-made transit station, its physically solid structural rail/antennas/catwalks, and visible miniature ships FROM THE SUPPLIED PHOTOGRAPH. REMOVE the entire blue planet, all its atmosphere and clouds, the sun, all stars and black interstellar background. Both the entire blue globe and the black between structures must be real 100 percent alpha=0 transparent. Return the actual opaque original colored metal photograph on real transparent alpha, with original framing. The transparent canvas has EXACTLY the same aspect ratio, framing, view, object scale and screen coordinates as the supplied image. Do not zoom out, recenter the subject or invent hidden portions. No cast shadow, paper, board, checker pattern, halo or line around cutout. An engineering VFX silhouette match is essential. Amber viewing windows, their visible warm interiors and people behind glass stay completely opaque; unlit black metal also stays intact. Only real gaps through trusses through which the planet or vacuum are visible should be transparent. Preserve all tiny lit tips, masts, handrails and separated service craft visible in the original.\nThis is a very tall true 9:19.5 image. The entire field is transparent except for the actual thin orbital rail pixels encircling the original globe, 4 port stations, and tiny visible service boats. Ring stays small in the center-lower half, at its exact original screen position. Do not recreate the far arc where the opaque planet obscured it. Do not retain any of the globe or starfield.",
+        "outputId": "exec-10c2b0a2-a89c-4796-9f24-d1a6c6fd90b6.png"
+      }
+    }
+  ],
+  "cleanBackplates": [
+    {
+      "layout": "wide",
+      "source": {
+        "path": "design/opening/orbit.png",
+        "size": [
+          2880,
+          1801
+        ],
+        "sha256": "469e944c8bb10adb56299379cf71de98b23e4504004e36d4cb03ad818f03f745",
+        "bytes": 6214710
+      },
+      "cleanPainting": {
+        "path": "design/opening/compositing/paintings/sky-wide.png",
+        "size": [
+          1586,
+          992
+        ],
+        "sha256": "9bdc9cbe8e7d39a26cdad74fdfbe4afc1f2ace6cbbcad870e5e9f4a09bfec8d6",
+        "bytes": 2245610
+      },
+      "registeredMaster": {
+        "path": "design/opening/compositing/sky-wide.png",
+        "size": [
+          2880,
+          1801
+        ],
+        "sha256": "11ba1405e29d4bacba1545d21411cb8cbe0720cfcf63d787a94958a997f3e2b9",
+        "bytes": 5611251
+      },
+      "files": [
+        {
+          "path": "public/opening/sky-wide-720.webp",
+          "size": [
+            720,
+            450
+          ],
+          "sha256": "e3b5e8ee6184e52d3861f50bb621336a4418e65db4d902a1f6b974d060963fd2",
+          "bytes": 37132,
+          "quality": 83
+        },
+        {
+          "path": "public/opening/sky-wide-full.webp",
+          "size": [
+            2880,
+            1801
+          ],
+          "sha256": "d5df8113174aa3478b08856e9c92458d4adc5788ca697869a6345e6026613967",
+          "bytes": 556240,
+          "quality": 90
+        }
+      ],
+      "registration": {
+        "matches": 855,
+        "inliers": 706,
+        "medianAlignmentErrorInSourcePixels": 0.616,
+        "affineToReference": [
+          [
+            1.0003854,
+            -0.0011366,
+            0.584065
+          ],
+          [
+            0.0001162,
+            0.9977391,
+            0.7562856
+          ]
+        ]
+      },
+      "unchangedPixelsOutsideRepairPercent": 79.13,
+      "craftTrailGuards": [
+        [
+          182,
+          390,
+          42,
+          6
+        ],
+        [
+          333,
+          514,
+          48,
+          7
+        ],
+        [
+          1310,
+          390,
+          36,
+          6
+        ],
+        [
+          1325,
+          499,
+          47,
+          7
+        ],
+        [
+          1255,
+          684,
+          74,
+          9
+        ]
+      ],
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": false,
+        "input": "design/opening/orbit.png",
+        "prompt": "Use case: precise-object-edit. Make only one production VFX clean-plate edit on the supplied orbital photograph. Completely ERASE ALL human-built objects: the ENTIRE orbital ring from left edge to right, the entire front and back metal railway, its enormous nearest station, all towers and berth structures, all three further ports, every tiny shuttle and their short engine trails. Reconstruct the natural clouds and nightside surface where the engineering crossed them, and ordinary dark space where the orbital installation crossed space. The resulting photograph is exclusively the same bare planet, original sun, distant stars and faint galactic dust, with absolutely no orbital ring, no stations, scaffolding or spacecraft and no orbit traces. Preserve the precise center, both radii and original framing of the planet, orientation of its cloud spiral, daylight left and night right, the upper-left sun, all cloud and star positions outside the removed areas, the camera, sharp edges, dimensions and full photographic composition. No new planetary ring or atmospheric stripe, no labels. The clean plate must register tightly back to the original.\nRetain this exact 16:10 desktop frame.",
+        "outputId": "exec-b14ef511-28cc-4e7c-b355-7a0f1a8c0e53.png"
+      }
+    },
+    {
+      "layout": "phone",
+      "source": {
+        "path": "design/opening/phone-orbit.png",
+        "size": [
+          1344,
+          2912
+        ],
+        "sha256": "0bc004441b9a3a77e9d0f7b26903432dd7ab56ad5f1cba0667b755a7914a71da",
+        "bytes": 3526886
+      },
+      "cleanPainting": {
+        "path": "design/opening/compositing/paintings/sky-phone.png",
+        "size": [
+          852,
+          1846
+        ],
+        "sha256": "980a34f7c8a1b669f142eabfa2ea1d713b1826dd1dffbdf4e0852f494908a0b7",
+        "bytes": 1796107
+      },
+      "registeredMaster": {
+        "path": "design/opening/compositing/sky-phone.png",
+        "size": [
+          1344,
+          2912
+        ],
+        "sha256": "c984a3bf599c70d60f727288c401ddf718f9b7cf5dd0bae5470f715944b38168",
+        "bytes": 3291843
+      },
+      "files": [
+        {
+          "path": "public/opening/sky-phone-720.webp",
+          "size": [
+            720,
+            1560
+          ],
+          "sha256": "16cdfe5cf6b6ad5a42d463701ae17dbee06f192ebe61702902d8109ddbe70287",
+          "bytes": 79728,
+          "quality": 83
+        },
+        {
+          "path": "public/opening/sky-phone-full.webp",
+          "size": [
+            1344,
+            2912
+          ],
+          "sha256": "1566c2768eaed70c9a0675ef33f72880823b02eb843dad0225ede1263ce75421",
+          "bytes": 302088,
+          "quality": 90
+        }
+      ],
+      "registration": {
+        "matches": 783,
+        "inliers": 734,
+        "medianAlignmentErrorInSourcePixels": 0.467,
+        "affineToReference": [
+          [
+            1.0004911,
+            0.000043,
+            0.0448426
+          ],
+          [
+            0.0002721,
+            0.9996886,
+            0.8193927
+          ]
+        ]
+      },
+      "unchangedPixelsOutsideRepairPercent": 91.33,
+      "craftTrailGuards": [
+        [
+          100,
+          858,
+          41,
+          6
+        ],
+        [
+          648,
+          932,
+          33,
+          6
+        ],
+        [
+          649,
+          1061,
+          42,
+          7
+        ]
+      ],
+      "generation": {
+        "tool": "image_gen.imagegen",
+        "transparentBackground": false,
+        "input": "design/opening/phone-orbit.png",
+        "prompt": "Use case: precise-object-edit. Make only one production VFX clean-plate edit on the supplied orbital photograph. Completely ERASE ALL human-built objects: the ENTIRE orbital ring from left edge to right, the entire front and back metal railway, its enormous nearest station, all towers and berth structures, all three further ports, every tiny shuttle and their short engine trails. Reconstruct the natural clouds and nightside surface where the engineering crossed them, and ordinary dark space where the orbital installation crossed space. The resulting photograph is exclusively the same bare planet, original sun, distant stars and faint galactic dust, with absolutely no orbital ring, no stations, scaffolding or spacecraft and no orbit traces. Preserve the precise center, both radii and original framing of the planet, orientation of its cloud spiral, daylight left and night right, the upper-left sun, all cloud and star positions outside the removed areas, the camera, sharp edges, dimensions and full photographic composition. No new planetary ring or atmospheric stripe, no labels. The clean plate must register tightly back to the original.\nRetain this exact 9:19.5 mobile frame.",
+        "outputId": "exec-3f855a28-d169-4dbd-83f8-22d0cc408289.png"
+      }
+    }
+  ],
+  "planetGeometry": {
+    "orbit": {
+      "measuredInPixels": [
+        1586,
+        992
+      ],
+      "center": [
+        0.5007,
+        0.49817
+      ],
+      "radius": [
+        0.25993,
+        0.3975
+      ],
+      "method": "Axis-aligned ellipse fitted to the complete clean atmospheric limb.",
+      "medianLimbResidualPixels": 1.203,
+      "sampleCount": 320
+    },
+    "phone-orbit": {
+      "measuredInPixels": [
+        852,
+        1846
+      ],
+      "center": [
+        0.49046,
+        0.49391
+      ],
+      "radius": [
+        0.33862,
+        0.16355
+      ],
+      "method": "Axis-aligned ellipse fitted to the complete clean atmospheric limb.",
+      "medianLimbResidualPixels": 0.495,
+      "sampleCount": 320
+    },
+    "approach": {
+      "measuredInPixels": [
+        1586,
+        992
+      ],
+      "center": [
+        0.88717,
+        0.60868
+      ],
+      "radius": [
+        0.43867,
+        0.70135
+      ],
+      "method": "Circular least-squares working estimate fitted to the visible atmospheric arc; the center lies beyond or near the frame edge.",
+      "medianLimbResidualPixels": 0.656,
+      "sampleCount": 192
+    },
+    "window": {
+      "measuredInPixels": [
+        1586,
+        992
+      ],
+      "center": [
+        1.05493,
+        0.31899
+      ],
+      "radius": [
+        0.23367,
+        0.37359
+      ],
+      "method": "Short partially occluded arc; a working circular estimate with weakly constrained radius.",
+      "medianLimbResidualPixels": 0.205,
+      "sampleCount": 39,
+      "continuousPullbackAlternative": {
+        "measuredInPixels": [
+          1586,
+          992
+        ],
+        "center": [
+          1.28219,
+          0.73824
+        ],
+        "radius": [
+          0.58008,
+          0.92742
+        ],
+        "method": "Radius fixed at 920 source pixels to maintain a monotonic pullback through the mid shot. Center fitted to the measured close-up limb; radius is a camera-matching assumption.",
+        "medianLimbResidualPixels": 0.576,
+        "sampleCount": 39
+      },
+      "visibleLimbEndpointsNormalized": [
+        [
+          0.93253,
+          0.00101
+        ],
+        [
+          0.87642,
+          0.07762
+        ]
+      ]
+    },
+    "phone-window": {
+      "measuredInPixels": [
+        852,
+        1846
+      ],
+      "center": [
+        1.432,
+        0.48621
+      ],
+      "radius": [
+        1.04783,
+        0.48361
+      ],
+      "method": "Circular least-squares working estimate fitted to the visible atmospheric arc; the center lies beyond or near the frame edge.",
+      "medianLimbResidualPixels": 2.633,
+      "sampleCount": 104
+    }
+  },
+  "approachAlphaPixelTests": {
+    "daylitPlanetUpperRight": {
+      "maxAlpha": 0,
+      "minAlpha": 0,
+      "samples": 38745,
+      "rect": [
+        0.79,
+        0.035,
+        0.98,
+        0.315
+      ]
+    },
+    "nightPlanetLowerRight": {
+      "maxAlpha": 0,
+      "minAlpha": 0,
+      "samples": 15120,
+      "rect": [
+        0.85,
+        0.8,
+        0.98,
+        0.96
+      ]
+    },
+    "planetBetweenMasts": {
+      "maxAlpha": 0,
+      "minAlpha": 0,
+      "samples": 1056,
+      "rect": [
+        0.678,
+        0.258,
+        0.693,
+        0.355
+      ]
+    },
+    "leftWindowOccupiedInterior": {
+      "maxAlpha": 255,
+      "minAlpha": 255,
+      "samples": 1550,
+      "rect": [
+        0.532,
+        0.567,
+        0.59,
+        0.604
+      ]
+    },
+    "rightWindowOccupiedInterior": {
+      "maxAlpha": 255,
+      "minAlpha": 255,
+      "samples": 1134,
+      "rect": [
+        0.76,
+        0.569,
+        0.81,
+        0.6
+      ]
+    }
+  },
+  "scopeChecks": "All five final mattes were decoded as RGBA, including exact pure-white RGB, zero-alpha sky, 255-alpha foreground, and fractional edge coverage. The four sky WebPs were decoded and re-encoded byte-for-byte from their registered masters. The previously recorded five opening masters and twenty browser stills were separately checked against their original hashes."
+}

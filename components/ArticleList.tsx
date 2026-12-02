@@ -11,13 +11,13 @@ export function ArticleList({ articles }: { articles: ArticleMeta[] }) {
     <ul className="article-list">
       {articles.map((article) => (
         <li key={article.slug}>
-          <Link className="article-list-title" href={`/articles/${article.slug}`}>
-            {article.title}
+          <Link className="article-item" aria-label={article.title} href={`/articles/${article.slug}/`}>
+            <span className="article-list-title">{article.title}</span>
+            {article.date ? (
+              <time dateTime={article.date}>{formatDisplayDate(article.date)}</time>
+            ) : null}
+            {article.summary ? <p className="article-list-summary">{article.summary}</p> : null}
           </Link>
-          {article.date ? (
-            <time dateTime={article.date}>{formatDisplayDate(article.date)}</time>
-          ) : null}
-          {article.summary ? <p className="article-list-summary">{article.summary}</p> : null}
         </li>
       ))}
     </ul>

@@ -73,7 +73,7 @@
   color: var(--title-color);
   text-align: left;
   overflow-wrap: break-word;
-  scroll-margin-top: 88px;
+  scroll-margin-top: calc(var(--mast-height) + 24px);
 }
 
 .article-body h1 {

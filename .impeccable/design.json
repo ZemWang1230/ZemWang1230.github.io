@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T11:24:36.761Z",
+  "generatedAt": "2026-12-02T16:15:34.664Z",
   "title": "Zem Wang 个人博客设计规范",
   "extensions": {
     "colorMeta": {
@@ -134,8 +134,8 @@
       },
       {
         "name": "interior-enter",
-        "value": "opacity 0.42s ease, transform 0.74s cubic-bezier(0.18, 0.67, 0.23, 1)",
-        "purpose": "独立舱内图片载入后显现，并从轻微放大回到原始构图。"
+        "value": "opacity 270ms cubic-bezier(0.22, 0.7, 0.25, 1)",
+        "purpose": "新舱图解码后淡入，上一站持续可见直到交接完成。"
       }
     ],
     "breakpoints": [
@@ -199,8 +199,8 @@
     "northStar": "轨道空间站",
     "overview": "四个项目共用一座环绕蓝色行星的空间站。窗后的人影、码头的起重机和远处的环体交代了尺度。阅读区用单栏文字和细分隔线组织长文。",
     "keyCharacteristics": [
-      "舷窗和全环各有横幅、竖幅原画，站名和操作提示由网页排版。",
-      "外港与舱内各有独立画面。网页按屏宽选用 WebP 并提供 JPEG 回退。"
+      "近景到全环保留同一组舷窗、塔架和前梁。舷窗与全环各有横竖两种构图，站名和操作提示由网页排版。",
+      "四个项目各有一幅专为手机竖屏绘制的舱内图，画幅约为 4∶5。开场按视口和屏幕密度选择 AVIF、WebP 或 JPEG。"
     ],
     "rules": [
       {

@@ -12,6 +12,7 @@
     "check": "node scripts/check.mjs && node --import tsx -e \"import('./lib/orbit-config.ts')\"",
     "check:export": "node --import tsx scripts/check-export.mjs",
     "test:orbit": "node scripts/test-orbit.mjs",
+    "art:opening": "node scripts/encode-opening.mjs && node scripts/pack-camera-mattes.mjs",
     "new:article": "node scripts/new-article.mjs",
     "prepare:static": "node scripts/sync-article-images.mjs && node --import tsx scripts/write-search-index.mjs",
     "sync:article-images": "node scripts/sync-article-images.mjs"
@@ -35,6 +36,7 @@
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "sharp": "0.34.5",
     "shiki": "^4.4.3",
     "unist-util-visit": "^5.1.0"
   },

@@ -1,0 +1,720 @@
+{
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "transparentBackground": false
+  },
+  "detailGeneration": {
+    "sharedPrompt": "Use case: precise-object-edit. Render a high-resolution detail pass of this exact cropped fragment from a final photographed hard-science-fiction station interior. Keep its exact view, camera, scale, illumination and the edge coordinates of every identifiable object. This is intentionally a partial frame: the four crop boundaries and cut-off objects must remain unchanged, no zooming or pulling back to show a full room. Supply genuinely finer, newly resolved physically correct material structures at high native resolution, including micro-machining, scale-appropriate fasteners, structural joints, fine working surfaces and small figures only where those already exist. Preserve faces, object outlines, depth order, quantity and silhouettes. No global grain, halo, fake sharpening, text, haze, watermark or UI overlay; subtle material-specific detail only. Full bleed approximately 3:2 landscape crop, highest native resolution.",
+    "completePrompt": "Concatenate sharedPrompt with each regional promptSuffix verbatim. Each region is a fresh generation conditioned on the exact native composition crop."
+  },
+  "assembly": {
+    "dimensions": "Each original 1122 × 1402 composition was newly painted from its corresponding horizontal station interior. Two partly overlapping native 1122 × 753 input regions were independently painted in greater detail and registered onto the final 1344 × 1679 composition.",
+    "software": {
+      "OpenCV": "5.1.0",
+      "NumPy": "2.0.0",
+      "Pillow": "12.2.0"
+    },
+    "geometry": "All crop arrays use [left, top, right, bottom] coordinates in the original portrait. RANSAC affine alignment of SIFT matches and local OpenCV DIS optical flow register each high-resolution detail painting. Original low-frequency shapes and color are retained. The final image uses locally agreed generated luminance detail, smoothly blended across the 104-row overlap.",
+    "texture": "High-frequency luminance bands at 1.55 output pixels and 1.55–3.8 pixels (intermediate band weight 0.32) are transferred from the registered detail paintings. Locally mismatched outlines and dark areas receive less detail. All final masters retain the full original portrait composition.",
+    "comparison": "The comparison baseline is Lanczos interpolation of the native portrait at master size. Lit pixels are 8-bit luma >28. Percentage counts lit pixels differing by at least 3 luma levels. Fine-band RMS subtracts a Gaussian blur of sigma 0.93 output pixels. Visuals were reviewed at pixel scale and composed in both 390 × 465 and 390 × 550 display frames."
+  },
+  "encoding": {
+    "Pillow": "12.2.0",
+    "libwebp": "1.6.0",
+    "libjpegTurbo": "3.1.4.1",
+    "webp": {
+      "method": 6,
+      "quality": {
+        "720": 83,
+        "full": 89
+      }
+    },
+    "jpeg": {
+      "width": 720,
+      "quality": 82,
+      "progressive": true,
+      "optimize": true,
+      "subsampling": "4:2:0"
+    },
+    "resampling": "Lanczos, proportional height rounded to the closest pixel, source ICC copied if present.",
+    "dimensionMap": "public/opening/room-portraits.json"
+  },
+  "assets": [
+    {
+      "id": "htp",
+      "desktopReference": {
+        "path": "design/orbit/htp-room.png",
+        "width": 2172,
+        "height": 724,
+        "sha256": "7cc8248266302ee769534892af8ee0d36068110d36474a1556b6c28472aa1274"
+      },
+      "compositionGeneration": {
+        "inputOrder": [
+          "4:5 framing guide prepared from desktopReference",
+          "original desktopReference"
+        ],
+        "guide": {
+          "sourceCrop": [
+            350,
+            0,
+            2080,
+            724
+          ],
+          "sourcePlacedInGuideAt": [
+            0,
+            399
+          ],
+          "placedPixels": [
+            1000,
+            418
+          ],
+          "canvas": [
+            1000,
+            1250
+          ],
+          "flatRGB": [
+            55,
+            55,
+            55
+          ],
+          "sha256": "21cc21bef38a0d3d2d5d37943d6915b34ce7b3b7946c4b29fa8439f3a5234b15",
+          "resampling": "Pillow Lanczos"
+        },
+        "prompt": "Use case: stylized-concept. A mobile, single-frame 4:5 PORTRAIT production photograph from inside the specific hard-science-fiction orbital station in the input. Reference image 1 sets the PORTRAIT outer canvas shape: the grey areas in it are just a framing guide. Reference 2 shows the approved horizontal room design. REPHOTOGRAPH this entire set from a newly chosen camera position in a vertical composition; fill the whole canvas with one uninterrupted 4:5 scene, with no gray bars, no inset remnant, no duplicate image and no narrow strip. Compose in depth so all important landmarks survive a modest 10% horizontal crop and read distinctly on a 390px mobile screen. Match existing functional architecture, dark titanium, aged thermal coating, working tungsten practicals and cool planet light. True high-end large-format physical miniature cinematography, clear scale, intelligible spatial layers, full deep focus, material microstructure and precise controlled highlights, with convincing distant humans. Serious, monumental, realistically inhabited. No signs, titles, legible words or numbers, logos, watermark, UI overlay, artificial bloom or global haze. Aim for native 1536 by 1920 or greater and keep the precise 4:5 aspect.\nHTP trading exchange. Stand on a lower corner of the tiered gallery looking diagonally up and across the room. Make the iconic broad CIRCULAR suspended quotation drum, with its trunk and tiny abstract screens, the dominant mid/upper-center landmark. Compose its whole circular silhouette in the portrait width with breathing room. Below it several sweeping concentric stepped arcs of occupied exchange seats spiral into a busy trading floor; close to camera a single silhouetted operator leans over a console near the lower left. A band of roof pressure glass reveals blue planetary light. Warm tiny abstract line trajectories baked into the real quotation drum, absolutely no legible glyphs. Strong small/large contrast, genuinely functional market hall. Use the tall field of view to stack the ribbed ceiling, suspended drum, trading galleries and foreground desks in depth; no unused flat ceiling or giant empty foreground.",
+        "outputId": "exec-7fc30bf5-1750-464a-9c95-ec1930b0fe12.png"
+      },
+      "nativeComposition": {
+        "path": "design/opening/mobile-rooms/originals/htp.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "a9189ef6d6230742f2cb5b3ae3ebfa7a0a7392defea0b762093d59d99f0fd8d5"
+      },
+      "detailPaintings": [
+        {
+          "path": "design/opening/mobile-rooms/detail/htp/top.png",
+          "sha256": "1be243af72325132fae94a362e88ee3033b17cf5034b91e8e042f5322f67a84c",
+          "region": "top",
+          "sourceCrop": [
+            0,
+            0,
+            1122,
+            753
+          ],
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "siftMatches": 773,
+          "ransacInliers": 698,
+          "affineTileToOriginal": [
+            [
+              0.999475,
+              0.000057,
+              0.292683
+            ],
+            [
+              -0.000182,
+              1.000812,
+              -0.494195
+            ]
+          ],
+          "meanLocalFlowPixels": 0.52,
+          "meanTransferWeightInLitRegions": 0.542,
+          "reference": "design/opening/mobile-rooms/originals/htp.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe enormous suspended quotation canopy and steel ribs, abstract golden trajectories set into glass, and upper exchange galleries.",
+          "outputId": "exec-654b66bc-dd97-4d1e-b9d9-d866e04444b1.png"
+        },
+        {
+          "path": "design/opening/mobile-rooms/detail/htp/bottom.png",
+          "sha256": "7afa68f51d2ce786d844618e625934a71a05358e73e16f3f2109316bd377d0ca",
+          "region": "bottom",
+          "sourceCrop": [
+            0,
+            649,
+            1122,
+            1402
+          ],
+          "nativePixels": [
+            1531,
+            1027
+          ],
+          "siftMatches": 1045,
+          "ransacInliers": 972,
+          "affineTileToOriginal": [
+            [
+              0.999875,
+              -0.000479,
+              0.025299
+            ],
+            [
+              -0.00025,
+              1.000895,
+              -0.227216
+            ]
+          ],
+          "meanLocalFlowPixels": 1.435,
+          "meanTransferWeightInLitRegions": 0.576,
+          "reference": "design/opening/mobile-rooms/originals/htp.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe curved desks, benches, distinct tiny traders, brass handrail, terminal housings and viewing gallery across the trading pit.",
+          "outputId": "exec-6caa7369-a0f6-413f-8030-330a5d2de85e.png"
+        }
+      ],
+      "master": {
+        "path": "design/opening/mobile-rooms/htp.png",
+        "width": 1344,
+        "height": 1679,
+        "sha256": "6e51a5d80a824cddf1f94a01e52372725514ef199c3fef735a58267f70ca9aef"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 67.79,
+        "litPixelLumaDifferenceRms": 9.749,
+        "interpolatedLumaFineBandRms": 12.089,
+        "finalLumaFineBandRms": 13.821
+      },
+      "files": [
+        {
+          "path": "public/opening/htp-room-phone-720.webp",
+          "width": 720,
+          "height": 899,
+          "bytes": 226030,
+          "format": "WEBP",
+          "quality": 83,
+          "sha256": "13bbc8fe811c9d94bfd03a78549999e9160aea4acbc74c5ee2acb39e349e5ddb"
+        },
+        {
+          "path": "public/opening/htp-room-phone-full.webp",
+          "width": 1344,
+          "height": 1679,
+          "bytes": 756312,
+          "format": "WEBP",
+          "quality": 89,
+          "sha256": "9808c773757724b9fb13569adb74b1377d92ad53489eebd8f6bea433ef377ccc"
+        },
+        {
+          "path": "public/opening/htp-room-phone-fallback.jpg",
+          "width": 720,
+          "height": 899,
+          "bytes": 222544,
+          "format": "JPEG",
+          "quality": 82,
+          "sha256": "2eb4e7ed89a0566b6b2ca7aaac925a54dfad89eb37ce101d20fb4017f5b63fb6"
+        }
+      ]
+    },
+    {
+      "id": "tradego",
+      "desktopReference": {
+        "path": "design/orbit/tradego-room.png",
+        "width": 2172,
+        "height": 724,
+        "sha256": "65b5b144b5dd77569bb81da0ddcd1dedc58d6fc6e38844be3167ad1ec42136c5"
+      },
+      "compositionGeneration": {
+        "inputOrder": [
+          "4:5 framing guide prepared from desktopReference",
+          "original desktopReference"
+        ],
+        "guide": {
+          "sourceCrop": [
+            130,
+            0,
+            1960,
+            724
+          ],
+          "sourcePlacedInGuideAt": [
+            0,
+            410
+          ],
+          "placedPixels": [
+            1000,
+            396
+          ],
+          "canvas": [
+            1000,
+            1250
+          ],
+          "flatRGB": [
+            55,
+            55,
+            55
+          ],
+          "sha256": "71fdce048dd155024ab1017584e215db905bcabf27306d5bed3a44e44b075bd0",
+          "resampling": "Pillow Lanczos"
+        },
+        "prompt": "Use case: stylized-concept. A mobile, single-frame 4:5 PORTRAIT production photograph from inside the specific hard-science-fiction orbital station in the input. Reference image 1 sets the PORTRAIT outer canvas shape: the grey areas in it are just a framing guide. Reference 2 shows the approved horizontal room design. REPHOTOGRAPH this entire set from a newly chosen camera position in a vertical composition; fill the whole canvas with one uninterrupted 4:5 scene, with no gray bars, no inset remnant, no duplicate image and no narrow strip. Compose in depth so all important landmarks survive a modest 10% horizontal crop and read distinctly on a 390px mobile screen. Match existing functional architecture, dark titanium, aged thermal coating, working tungsten practicals and cool planet light. True high-end large-format physical miniature cinematography, clear scale, intelligible spatial layers, full deep focus, material microstructure and precise controlled highlights, with convincing distant humans. Serious, monumental, realistically inhabited. No signs, titles, legible words or numbers, logos, watermark, UI overlay, artificial bloom or global haze. Aim for native 1536 by 1920 or greater and keep the precise 4:5 aspect.\nTradeGo bill-of-lading verification cabin. A three-quarter over-the-shoulder view from behind a seated operator; the person's hands, real open ring-bound cargo manifest with fine geometric vessel and crate silhouettes, warm reading lamp, small seal scanner and its amber receipt wafer occupy the lower third. In the middle and upper field a large, thick-bolted glazed pressure window opens directly over a gigantic docked cargo ship, its bow oriented toward the lower mid-window and its long hull receding diagonally toward upper right. Ship, crane lifting a rectangular container, tiny personnel and container stacks must be distinguishable in the portrait. A sliver of cool ring and planet in the upper distance. Keep the document and large ship both sufficiently large and sharply readable as physical objects. A compact, believable operations berth contrasting with the scale outside, real paper fiber, restraint, clear silhouette.",
+        "outputId": "exec-f01638e3-f2a8-4830-9122-b79c86a1f8ff.png"
+      },
+      "nativeComposition": {
+        "path": "design/opening/mobile-rooms/originals/tradego.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "578a996e6663c4546d98ab5d90e264bcfa1f8745e0e9a66ab87b8a608a8517e2"
+      },
+      "detailPaintings": [
+        {
+          "path": "design/opening/mobile-rooms/detail/tradego/top.png",
+          "sha256": "f4c97170a27e7331235639174aef992386a10b520bd56c74f8f4bbb9ef103271",
+          "region": "top",
+          "sourceCrop": [
+            0,
+            0,
+            1122,
+            753
+          ],
+          "nativePixels": [
+            1533,
+            1026
+          ],
+          "siftMatches": 878,
+          "ransacInliers": 762,
+          "affineTileToOriginal": [
+            [
+              0.999016,
+              -0.00149,
+              1.000632
+            ],
+            [
+              -0.000408,
+              1.000986,
+              0.035036
+            ]
+          ],
+          "meanLocalFlowPixels": 1.118,
+          "meanTransferWeightInLitRegions": 0.601,
+          "reference": "design/opening/mobile-rooms/originals/tradego.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe large freight hauler's existing exterior paneling, suspended container and crane, pressure window, cool planetary limb and thin distant ring.",
+          "outputId": "exec-c89fdf9b-71c3-4026-8d39-8e792b0d6636.png"
+        },
+        {
+          "path": "design/opening/mobile-rooms/detail/tradego/bottom.png",
+          "sha256": "368ad0a35ac4ea9325a2227e0c2a77d6e60369e6c4a1d15e1143b27190d56353",
+          "region": "bottom",
+          "sourceCrop": [
+            0,
+            649,
+            1122,
+            1402
+          ],
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "siftMatches": 727,
+          "ransacInliers": 530,
+          "affineTileToOriginal": [
+            [
+              0.998879,
+              0.00014,
+              0.156039
+            ],
+            [
+              -0.000307,
+              0.999662,
+              -0.26769
+            ]
+          ],
+          "meanLocalFlowPixels": 1.436,
+          "meanTransferWeightInLitRegions": 0.644,
+          "reference": "design/opening/mobile-rooms/originals/tradego.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe manifest-checking desk, clerk, geometric paper ship drawing and physical scan head. Keep the diagrams free of readable text. Distant few workers on the dock.",
+          "outputId": "exec-23390204-3e1a-4440-84b9-6e545cb77bff.png"
+        }
+      ],
+      "master": {
+        "path": "design/opening/mobile-rooms/tradego.png",
+        "width": 1344,
+        "height": 1679,
+        "sha256": "5d24d3d6dd319a8adb7e9bd8e973373ef6b0b5c614407bbf0d215774a45bf50f"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 62.86,
+        "litPixelLumaDifferenceRms": 8.765,
+        "interpolatedLumaFineBandRms": 9.268,
+        "finalLumaFineBandRms": 11.233
+      },
+      "files": [
+        {
+          "path": "public/opening/tradego-room-phone-720.webp",
+          "width": 720,
+          "height": 899,
+          "bytes": 168720,
+          "format": "WEBP",
+          "quality": 83,
+          "sha256": "a0aa186e199234a3609d976a6cf805c717491520b8818dfb96a658247ec0dd52"
+        },
+        {
+          "path": "public/opening/tradego-room-phone-full.webp",
+          "width": 1344,
+          "height": 1679,
+          "bytes": 598774,
+          "format": "WEBP",
+          "quality": 89,
+          "sha256": "893bae5965d8a77829cb2a25636a6d622638b7e1239aa446be9b3b6266bd0c0e"
+        },
+        {
+          "path": "public/opening/tradego-room-phone-fallback.jpg",
+          "width": 720,
+          "height": 899,
+          "bytes": 177604,
+          "format": "JPEG",
+          "quality": 82,
+          "sha256": "76838c74bb96ccf576ed44cd88de1dc17b46860bed3a44f216c8aacbb60cd4a3"
+        }
+      ]
+    },
+    {
+      "id": "luxrwa",
+      "desktopReference": {
+        "path": "design/orbit/luxrwa-room.png",
+        "width": 2172,
+        "height": 724,
+        "sha256": "27254666799d37d2760800d6ed49e074029afd884113103c1d533896be159dbc"
+      },
+      "compositionGeneration": {
+        "inputOrder": [
+          "4:5 framing guide prepared from desktopReference",
+          "original desktopReference"
+        ],
+        "guide": {
+          "sourceCrop": [
+            320,
+            0,
+            2110,
+            724
+          ],
+          "sourcePlacedInGuideAt": [
+            0,
+            406
+          ],
+          "placedPixels": [
+            1000,
+            404
+          ],
+          "canvas": [
+            1000,
+            1250
+          ],
+          "flatRGB": [
+            55,
+            55,
+            55
+          ],
+          "sha256": "87dc5ec238419074a5179a55cb7ce54ffc7b8b9d401561ba2046a854758ab52b",
+          "resampling": "Pillow Lanczos"
+        },
+        "prompt": "Use case: stylized-concept. A mobile, single-frame 4:5 PORTRAIT production photograph from inside the specific hard-science-fiction orbital station in the input. Reference image 1 sets the PORTRAIT outer canvas shape: the grey areas in it are just a framing guide. Reference 2 shows the approved horizontal room design. REPHOTOGRAPH this entire set from a newly chosen camera position in a vertical composition; fill the whole canvas with one uninterrupted 4:5 scene, with no gray bars, no inset remnant, no duplicate image and no narrow strip. Compose in depth so all important landmarks survive a modest 10% horizontal crop and read distinctly on a 390px mobile screen. Match existing functional architecture, dark titanium, aged thermal coating, working tungsten practicals and cool planet light. True high-end large-format physical miniature cinematography, clear scale, intelligible spatial layers, full deep focus, material microstructure and precise controlled highlights, with convincing distant humans. Serious, monumental, realistically inhabited. No signs, titles, legible words or numbers, logos, watermark, UI overlay, artificial bloom or global haze. Aim for native 1536 by 1920 or greater and keep the precise 4:5 aspect.\nLuxRWA museum-scale physical asset custody vault. Place the new camera at floor level on the longitudinal axis of the same hall, with two tiny technicians seen from behind in the bottom-middle, the long-necked fossil skeleton fully recognizable above them in middle distance, an irregular dark pitted meteorite on a plinth in the low right, and a bronze armillary sphere in the middle left. Use depth and varying scale so these landmarks can be seen together in a phone portrait, avoid cutting off the dinosaur's skull or meteorite. Higher up the tall ceremonial carved stone head is partially visible on the distant wall; an overhead gantry bridge crosses high beneath the ribbed skylight, its suspended sample crate behind the subjects. Sculptural cool shafts of daylight, tiny amber practicals and broad custodial floor leading into the image. Real artifacts, academically plausible mass and supports, crisp clear rock, bone and metals. An imposing working conservation vault.",
+        "outputId": "exec-84c55807-d083-430c-8ec4-95232e720351.png"
+      },
+      "nativeComposition": {
+        "path": "design/opening/mobile-rooms/originals/luxrwa.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "10fb6f2bb664cefdd73e940f2977f355dc81086a314d13a6301fac10dede49fa"
+      },
+      "detailPaintings": [
+        {
+          "path": "design/opening/mobile-rooms/detail/luxrwa/top.png",
+          "sha256": "6bf44b8f3e78752bc31d9123054458bb35ddcc5990cd1cad631ebb00f5e3e3f0",
+          "region": "top",
+          "sourceCrop": [
+            0,
+            0,
+            1122,
+            753
+          ],
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "siftMatches": 751,
+          "ransacInliers": 606,
+          "affineTileToOriginal": [
+            [
+              0.999141,
+              -0.00024,
+              0.254421
+            ],
+            [
+              -0.000258,
+              0.999893,
+              0.140112
+            ]
+          ],
+          "meanLocalFlowPixels": 0.751,
+          "meanTransferWeightInLitRegions": 0.598,
+          "reference": "design/opening/mobile-rooms/originals/luxrwa.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe museum's arched structural ribs, overhead gantry, hoist chain and suspended custody crate. Dinosaur skull and stone carving appear only where present.",
+          "outputId": "exec-2c26232a-f46a-4ba0-a91d-0a7c6563b3bf.png"
+        },
+        {
+          "path": "design/opening/mobile-rooms/detail/luxrwa/bottom.png",
+          "sha256": "cbaef22d33774562918ed79648b5971d0673f9c448b48b118174d8d91b08b406",
+          "region": "bottom",
+          "sourceCrop": [
+            0,
+            649,
+            1122,
+            1402
+          ],
+          "nativePixels": [
+            1531,
+            1027
+          ],
+          "siftMatches": 740,
+          "ransacInliers": 626,
+          "affineTileToOriginal": [
+            [
+              0.999925,
+              -0.001136,
+              0.283096
+            ],
+            [
+              -0.000494,
+              0.998665,
+              0.179149
+            ]
+          ],
+          "meanLocalFlowPixels": 2.912,
+          "meanTransferWeightInLitRegions": 0.571,
+          "reference": "design/opening/mobile-rooms/originals/luxrwa.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nA dark pitted meteorite, bone display, bronze armillary, tiny technicians and the precise conservation-floor details. Mineral pores and striations should be tactile.",
+          "outputId": "exec-4b311eda-69ad-4cdb-9348-7a0958c6ee38.png"
+        }
+      ],
+      "master": {
+        "path": "design/opening/mobile-rooms/luxrwa.png",
+        "width": 1344,
+        "height": 1679,
+        "sha256": "a7b4ccb4b1b1e149bf3e1533a48e6d34cc15610627c5019ea70ddef5922a1408"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 68.75,
+        "litPixelLumaDifferenceRms": 9.708,
+        "interpolatedLumaFineBandRms": 11.936,
+        "finalLumaFineBandRms": 13.703
+      },
+      "files": [
+        {
+          "path": "public/opening/luxrwa-room-phone-720.webp",
+          "width": 720,
+          "height": 899,
+          "bytes": 209560,
+          "format": "WEBP",
+          "quality": 83,
+          "sha256": "1d7a9af6731610635ce36bd5d4ad05c14c4063e68df5a87aab89d7e46b6c33b7"
+        },
+        {
+          "path": "public/opening/luxrwa-room-phone-full.webp",
+          "width": 1344,
+          "height": 1679,
+          "bytes": 750836,
+          "format": "WEBP",
+          "quality": 89,
+          "sha256": "930ec8925da8940e98c30118e849fa73fe16ccfccff933b2da7b9dc11af6ffb3"
+        },
+        {
+          "path": "public/opening/luxrwa-room-phone-fallback.jpg",
+          "width": 720,
+          "height": 899,
+          "bytes": 209772,
+          "format": "JPEG",
+          "quality": 82,
+          "sha256": "80dd9601ac98f87010d1f752bdd1bdd4e0679e22bd1a047e8aa0d252122a1769"
+        }
+      ]
+    },
+    {
+      "id": "timelock",
+      "desktopReference": {
+        "path": "design/orbit/timelock-room.png",
+        "width": 2172,
+        "height": 724,
+        "sha256": "aaca4592a0be07bfcf4e53d0ae1aed0528526aaccde424c2f191e1063adca309"
+      },
+      "compositionGeneration": {
+        "inputOrder": [
+          "4:5 framing guide prepared from desktopReference",
+          "original desktopReference"
+        ],
+        "guide": {
+          "sourceCrop": [
+            90,
+            0,
+            2100,
+            724
+          ],
+          "sourcePlacedInGuideAt": [
+            0,
+            427
+          ],
+          "placedPixels": [
+            1000,
+            360
+          ],
+          "canvas": [
+            1000,
+            1250
+          ],
+          "flatRGB": [
+            55,
+            55,
+            55
+          ],
+          "sha256": "b0cbe569937c2196aaa68366dfd428bd12bad7ab628e33ab7da2832248604d13",
+          "resampling": "Pillow Lanczos"
+        },
+        "prompt": "Use case: stylized-concept. A mobile, single-frame 4:5 PORTRAIT production photograph from inside the specific hard-science-fiction orbital station in the input. Reference image 1 sets the PORTRAIT outer canvas shape: the grey areas in it are just a framing guide. Reference 2 shows the approved horizontal room design. REPHOTOGRAPH this entire set from a newly chosen camera position in a vertical composition; fill the whole canvas with one uninterrupted 4:5 scene, with no gray bars, no inset remnant, no duplicate image and no narrow strip. Compose in depth so all important landmarks survive a modest 10% horizontal crop and read distinctly on a 390px mobile screen. Match existing functional architecture, dark titanium, aged thermal coating, working tungsten practicals and cool planet light. True high-end large-format physical miniature cinematography, clear scale, intelligible spatial layers, full deep focus, material microstructure and precise controlled highlights, with convincing distant humans. Serious, monumental, realistically inhabited. No signs, titles, legible words or numbers, logos, watermark, UI overlay, artificial bloom or global haze. Aim for native 1536 by 1920 or greater and keep the precise 4:5 aspect.\nTimelock delayed-command execution gallery. Look from just behind a pair of watch officers and the actual console through pressure glass along the EXACT central axis of successive immense rectangular interlocking steel execution gates. Three to four receding gate structures and their segmented locking teeth are the dominant forms, with one large foreground portal open, a second partly closed and the final one closed. The gate heads arc high in the vertical full frame; glossy tracks and side rails at the bottom of the chamber show their separation in depth. In the immediate bottom edge the operator shoulders and hands frame a robust dual-key or paired-lever console with a single horizontal strip of sequential amber status blocks, no letters or numerals. Keep the two operators secondary to the mechanism. Precise industrial door joints, cool structural daylight and a few amber working lamps retain the design of the reference. Strong quiet controlled perspective and functional atmosphere.",
+        "outputId": "exec-d25caa3a-dac3-4a8f-b2f7-6952e92f7074.png"
+      },
+      "nativeComposition": {
+        "path": "design/opening/mobile-rooms/originals/timelock.png",
+        "width": 1122,
+        "height": 1402,
+        "sha256": "17ae13290b83444714bc1d0bf18780e4b9dd8eeeaaf811a50b8912bf2352759c"
+      },
+      "detailPaintings": [
+        {
+          "path": "design/opening/mobile-rooms/detail/timelock/top.png",
+          "sha256": "7efba128d9461b303e88c7179b2ce5c0093d9dda227fe6e4bada3c9173775ff7",
+          "region": "top",
+          "sourceCrop": [
+            0,
+            0,
+            1122,
+            753
+          ],
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "siftMatches": 829,
+          "ransacInliers": 701,
+          "affineTileToOriginal": [
+            [
+              0.999815,
+              0.00027,
+              -0.039041
+            ],
+            [
+              -0.000397,
+              1.000114,
+              -0.110757
+            ]
+          ],
+          "meanLocalFlowPixels": 0.93,
+          "meanTransferWeightInLitRegions": 0.546,
+          "reference": "design/opening/mobile-rooms/originals/timelock.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nSequential steel bulkhead portal rims and their stiffeners, lock joints, pistons and lamps retaining the exact geometry of each receding door.",
+          "outputId": "exec-082eb8f8-4ec3-4c95-a858-225e027ef6dd.png"
+        },
+        {
+          "path": "design/opening/mobile-rooms/detail/timelock/bottom.png",
+          "sha256": "7c28c4986258d1035c1fb807faf14a878dce8e9a3f9be85d0ef2083e4515ab02",
+          "region": "bottom",
+          "sourceCrop": [
+            0,
+            649,
+            1122,
+            1402
+          ],
+          "nativePixels": [
+            1531,
+            1027
+          ],
+          "siftMatches": 777,
+          "ransacInliers": 593,
+          "affineTileToOriginal": [
+            [
+              0.999379,
+              -0.000947,
+              0.419988
+            ],
+            [
+              0.000147,
+              1.004642,
+              -1.068413
+            ]
+          ],
+          "meanLocalFlowPixels": 2.64,
+          "meanTransferWeightInLitRegions": 0.646,
+          "reference": "design/opening/mobile-rooms/originals/timelock.png",
+          "sourceCropPixels": [
+            1122,
+            753
+          ],
+          "promptSuffix": "\nThe foreground twin-key authorization console, two watch operators' shoulders and hands, grated floor rails and amber sequential status strip. Preserve the existing number of controls.",
+          "outputId": "exec-a8c14dd8-c6f9-4be8-baf1-ec4a3de58c78.png"
+        }
+      ],
+      "master": {
+        "path": "design/opening/mobile-rooms/timelock.png",
+        "width": 1344,
+        "height": 1679,
+        "sha256": "d4d6499d3c2ca2a9cc2a731ce1860369240294ef79aeb4ddee44b6dea1edded6"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 64.84,
+        "litPixelLumaDifferenceRms": 9.025,
+        "interpolatedLumaFineBandRms": 9.704,
+        "finalLumaFineBandRms": 12.156
+      },
+      "files": [
+        {
+          "path": "public/opening/timelock-room-phone-720.webp",
+          "width": 720,
+          "height": 899,
+          "bytes": 159346,
+          "format": "WEBP",
+          "quality": 83,
+          "sha256": "b6b4efbb0235f79c26e75b4b67bb2e85bc5a099c9c99c17b462445405e7dfc0d"
+        },
+        {
+          "path": "public/opening/timelock-room-phone-full.webp",
+          "width": 1344,
+          "height": 1679,
+          "bytes": 581134,
+          "format": "WEBP",
+          "quality": 89,
+          "sha256": "f16c8015a459087fdbec5769ec5f32e452e3d21d2e3186597ea1265939944ae7"
+        },
+        {
+          "path": "public/opening/timelock-room-phone-fallback.jpg",
+          "width": 720,
+          "height": 899,
+          "bytes": 177216,
+          "format": "JPEG",
+          "quality": 82,
+          "sha256": "09d793312f82d28647d75da266c539c6fa2fd764749376dd61fc66216aa07430"
+        }
+      ]
+    }
+  ]
+}

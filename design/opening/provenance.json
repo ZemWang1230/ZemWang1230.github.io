@@ -1,0 +1,1302 @@
+{
+  "coordinateSystem": "All paths are relative to the repository root. Coordinates use the complete, uncropped photograph with origin at upper left. Crop arrays are [left, top, right, bottom], with the upper bounds excluded.",
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "transparentBackground": false
+  },
+  "referencePaintings": [
+    {
+      "path": "design/orbital-ring-panorama.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "95c558353cf00a83546241088c12e59f91cb0c8ae1537d6baf7430cda9f4ca75"
+    },
+    {
+      "path": "design/orbit/hull.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "efed45e4b8c019a86bb17b7e2ceb339981c7c5b23b0d893007f19523d30dfef6"
+    }
+  ],
+  "tracking": "The black diagonal brace in the second of four glowing observation windows is recognizable in all five frames. The front station has two unequal masts and an ochre access panel. Window band widths are approximate. The phone close-up band extends beyond both sides.",
+  "detailGeneration": {
+    "sharedPrompt": "Use case: precise-object-edit. Full-bleed EXACTLY registered high-resolution texture restoration of the input photograph as a digital fine-detail plate. This is intentionally a small CROP cut from a large hard-science-fiction photograph. Reproduce this EXACT fractional frame, identical composition and identical crop boundaries on all four sides. Resolve genuinely new fine local structures at native high resolution. Hold every existing outline, contrast boundary, seam and lighting boundary at the same pixel-fraction coordinates. Do not pan out, recenter the subject, widen the view or rotate the camera; partially cut-off objects are correctly partial. Macro geometry is FINAL. In an illuminated metal area, distinguish the visible secondary structures into individual fine fasteners, bead-blast texture, machined seams and successive miniature frame members. In a visible planetary area resolve the existing clouds into sharper fine filaments and turbulent wisps at their existing locations. Respect quiet darkness: a smooth unilluminated starfield should remain black with sparse pinprick stars, no added nebula. Natural fine-scale surface relief, edge-to-edge focus and dry, grainless optical resolving power, no artificial halos, bloom, global noise, grain, scratches over everything, oversized features, artwork, lettering, badges, watermark, letterboxing, or overlay. Existing shapes are preserved exactly. Add new **material microdetail** without altering the major composition.",
+    "fullPrompt": "For each regional generation, concatenate sharedPrompt and that region's promptSuffix verbatim. Each region is a fresh, native ImageGen output conditioned on the exact lossless pixel crop from its original composition."
+  },
+  "assembly": {
+    "software": {
+      "OpenCV": "5.1.0",
+      "Pillow": "12.2.0",
+      "NumPy": "2.0.0"
+    },
+    "geometry": "Three 1586 × 992 landscape compositions each use four overlapping regional paintings. Two 852 × 1846 portrait compositions each use three overlapping horizontal paintings. Original geometry, large-scale light and color are retained in a Lanczos-resized base. The final frames are registered composites.",
+    "registration": "SIFT feature correspondences and a RANSAC affine map align each regional painting to its composition crop. Subpixel dense inverse sampling uses OpenCV DIS flow with local contrast equalization and a 32-native-pixel displacement clamp. Each final high-resolution pixel samples the original full-resolution region once by bicubic interpolation.",
+    "textureTransfer": "Regional luminance replaces fine-scale texture only where local structure agrees. High-pass radius 1.55 output pixels and a 1.55–3.8-pixel intermediate band at 0.32 weight carry actual new detail. Smooth cosine windows blend overlaps. The original photograph supplies low-frequency shapes and color. Transfer is attenuated at mismatched outlines, borders and dark, unlit space.",
+    "comparison": "Metrics compare each composite against its identical-size Lanczos interpolation. Lit pixels have 8-bit luma above 28. The percentage counts lit pixels differing by at least 3 luma levels. Fine-band RMS subtracts a Gaussian blur of sigma 0.93 output pixels. Visual comparisons were inspected at 1:1 across the window, trusses, rails, cloud limb and region overlaps."
+  },
+  "webEncoding": {
+    "software": {
+      "Pillow": "12.2.0",
+      "WebP": "1.6.0",
+      "libjpeg-turbo": "3.1.4.1"
+    },
+    "webp": {
+      "method": 6,
+      "quality": {
+        "720": 83,
+        "1280": 88,
+        "full": 91
+      }
+    },
+    "jpeg": {
+      "quality": 83,
+      "progressive": true,
+      "optimize": true,
+      "subsampling": "4:2:0",
+      "fallbackWidths": {
+        "landscape": 960,
+        "portrait": 720
+      }
+    },
+    "resampling": "Lanczos, no enlargement for browser variants; round proportional heights to the nearest pixel. Copy the source ICC profile when present.",
+    "dimensionsManifest": "public/opening/plates.json"
+  },
+  "assets": [
+    {
+      "key": "window",
+      "anchor": {
+        "pixelInNativeComposition": [
+          768,
+          506
+        ],
+        "normalized": [
+          0.48424,
+          0.51008
+        ],
+        "windowBandWidthFractionApproximate": 0.77
+      },
+      "compositionPaintings": [
+        {
+          "references": [
+            "design/opening/originals/approach.png"
+          ],
+          "prompt": "Use case: stylized-concept. A single physically photographed IMAX hard-science-fiction production still for a continuous camera pullback. New matte miniature construction, image-wide focus, crisp material transitions and exceptional high spatial-frequency detail where illuminated. Dull layered graphite, blue-gray titanium and ivory thermal ceramics with fine parallel machining grooves and individually seated dark fasteners. Locally warm amber habitable windows and matte burnt-ochre accents. Rich near-black space, ice-blue Earthlike storm planet with cloud relief and a dark terminator. Hard grazing sunlight from above and screen LEFT, restrained reflected planet light from the right. Clear unfiltered glass and convincing contrast. No atmospheric bloom, flare, fake star bokeh, focus falloff, global softness, photo border, graphics, lettering, identifying emblems, credits, collage or watermarks. The camera remains outside in vacuum, facing the ring.\nThe supplied image is the middle frame of the exact shot. Photograph the VERY SAME STATION from MUCH CLOSER, a straight push in towards the protruding four-pane gold observation window at the front of the supplied station. The finished near frame is the first keyframe of a camera pullback. Keep the same view axis, same front and slightly left side of the front facade and same camera roll. The four-window observation deck separated by one distinct black diagonal brace in the second pane now fills most of the width of the right two thirds. Track that specific brace in the second glowing window near 60–64 percent across, 57–62 percent down the frame. The leftmost pane should extend toward the left, while the ochre service access square is visible to the right of the window row when the framing allows. Larger and more dramatic than a station exterior view: riveted and machined overlapping pressure jackets cut across the foreground, an intimate view of bolts, milled ceramic plate joints, gasket seals, an exterior hand grip, two human silhouettes visible through clear glass. The angular shoulder and the start of the right mast base appear at top right; no need to fit either whole antenna. A tiny real service skiff near the exterior underside illustrates scale. The surface of the blue planet falls far behind in the upper right with a sliver of cool cloud and a clean, crisp limb. Let upper and middle left darken naturally into the shadow beyond the body for page typography. A single sublimely sharp super-detailed hard-SF shot composed for a desktop 16:10 screen, full native 3840 × 2400 where available. Do not pan to look along the side of the rail; this camera looks squarely at the SAME front window balcony of the station in the input. All in focus, no visual overlays.",
+          "outputId": "exec-a3776095-86b8-4da5-b2bc-e8840fd9e7ec.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/window.png",
+            "nativeWidth": 1586,
+            "nativeHeight": 992,
+            "sha256": "a3c6445229374fe07aafee65c15835ad6080cbe0b55096c9a25c65238faf4f10"
+          }
+        }
+      ],
+      "detailPaintings": [
+        {
+          "region": "top-left",
+          "reference": "design/opening/originals/window.png",
+          "sourceCrop": [
+            0,
+            0,
+            852,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: A close view of silver hard-surface panels, a few exposed conduits and the top edge of the existing observation glass.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-841269e6-5cd1-484e-94d8-41d830ee4f12.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/window/top-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "2ffcdbdbdef23d4dac0feb92d8d2d8652454522980a68118a5973a1573f4e5e3"
+          },
+          "registration": {
+            "siftMatches": 659,
+            "ransacInliers": 526,
+            "affineTileToOriginal": [
+              [
+                1.000002,
+                0.000058,
+                -0.036109
+              ],
+              [
+                -0.00016,
+                1.000491,
+                -0.246731
+              ]
+            ],
+            "meanLocalFlowPixels": 0.725,
+            "meanTransferWeightInLitRegions": 0.597
+          }
+        },
+        {
+          "region": "top-right",
+          "reference": "design/opening/originals/window.png",
+          "sourceCrop": [
+            734,
+            0,
+            1586,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Machined radiator vent, geometric mast bases, amber window rims and a small sector of blue limb.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-ef896ff2-56b9-49f5-ae54-d8d34cd9e6e5.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/window/top-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "f39f265e9c5c730279d1fb26b162069e6d0ab17543712f5ee3178d55192f361a"
+          },
+          "registration": {
+            "siftMatches": 626,
+            "ransacInliers": 518,
+            "affineTileToOriginal": [
+              [
+                1.000322,
+                0.000356,
+                -0.319536
+              ],
+              [
+                -0.000287,
+                1.001395,
+                -0.420495
+              ]
+            ],
+            "meanLocalFlowPixels": 0.616,
+            "meanTransferWeightInLitRegions": 0.572
+          }
+        },
+        {
+          "region": "bottom-left",
+          "reference": "design/opening/originals/window.png",
+          "sourceCrop": [
+            0,
+            459,
+            852,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Warm practicals and small human figures visible through a precise pressure window, ribbed underslung armor fittings and a tiny maintenance launch.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-f1321619-1c57-46aa-8ce5-d183dce6277c.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/window/bottom-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "540ba5806f0dea29cd7b16e80b1168617a3d22f1516ede4dbc2c2211a9123f3a"
+          },
+          "registration": {
+            "siftMatches": 800,
+            "ransacInliers": 659,
+            "affineTileToOriginal": [
+              [
+                0.999305,
+                -0.000236,
+                0.238059
+              ],
+              [
+                -0.000183,
+                1.000142,
+                -0.126968
+              ]
+            ],
+            "meanLocalFlowPixels": 0.516,
+            "meanTransferWeightInLitRegions": 0.584
+          }
+        },
+        {
+          "region": "bottom-right",
+          "reference": "design/opening/originals/window.png",
+          "sourceCrop": [
+            734,
+            459,
+            1586,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: The edges of glass panes, dark diagonal brace, ochre plate as cropped, geometric front window frames, and engineering equipment on the underside.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-66c902e2-c861-495e-8284-9e987a173fbd.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/window/bottom-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "d4889e84238a64ac7bab7524e337ca517fc36c562c8c151bab5b8cb8a27e323c"
+          },
+          "registration": {
+            "siftMatches": 753,
+            "ransacInliers": 635,
+            "affineTileToOriginal": [
+              [
+                1.000243,
+                -0.000628,
+                -0.029078
+              ],
+              [
+                -0.000188,
+                0.999552,
+                -0.057999
+              ]
+            ],
+            "meanLocalFlowPixels": 0.579,
+            "meanTransferWeightInLitRegions": 0.609
+          }
+        }
+      ],
+      "assembledMaster": {
+        "path": "design/opening/window.png",
+        "width": 2880,
+        "height": 1801,
+        "sha256": "40a1d2ebc3be1734bf57e8f58527aa94350fd614740a35428a03a885e7c1f3d6"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 77.13,
+        "litPixelLumaDifferenceRms": 12.072,
+        "interpolatedLumaFineBandRms": 8.076,
+        "finalLumaFineBandRms": 11.825
+      },
+      "browserFiles": [
+        {
+          "path": "public/opening/window-720.webp",
+          "width": 720,
+          "height": 450,
+          "format": "WebP",
+          "quality": 83,
+          "bytes": 89794,
+          "sha256": "9a3b4e2c9d529ea5822e23ee9bbc7d8e469936dcd6903297996adc9bf80e05b8"
+        },
+        {
+          "path": "public/opening/window-1280.webp",
+          "width": 1280,
+          "height": 800,
+          "format": "WebP",
+          "quality": 88,
+          "bytes": 316450,
+          "sha256": "b382d1d01df2a0e9d38107ed6a8e1711820796484de1148ab4b1f65ba1ff10be"
+        },
+        {
+          "path": "public/opening/window-full.webp",
+          "width": 2880,
+          "height": 1801,
+          "format": "WebP",
+          "quality": 91,
+          "bytes": 1479492,
+          "sha256": "f8ae9490e65c9626a1d24e78f6b5ad9fbdd077e678893feee926de40c40b7faf"
+        },
+        {
+          "path": "public/opening/window-fallback.jpg",
+          "width": 960,
+          "height": 600,
+          "format": "JPEG",
+          "quality": 83,
+          "bytes": 173238,
+          "sha256": "311c86ad139705e8cd6299a4eafc680744a6488c7799ef456e3a29f3e17b5cb1"
+        }
+      ]
+    },
+    {
+      "key": "approach",
+      "anchor": {
+        "pixelInNativeComposition": [
+          991,
+          582
+        ],
+        "normalized": [
+          0.62484,
+          0.58669
+        ],
+        "windowBandWidthFractionApproximate": 0.307
+      },
+      "compositionPaintings": [
+        {
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbit/hull.png"
+          ],
+          "prompt": "Use case: stylized-concept. A single physically photographed IMAX hard-science-fiction production still for a continuous camera pullback. New matte miniature construction, image-wide focus, crisp material transitions and exceptional high spatial-frequency detail where illuminated. Dull layered graphite, blue-gray titanium and ivory thermal ceramics with fine parallel machining grooves and individually seated dark fasteners. Locally warm amber habitable windows and matte burnt-ochre accents. Rich near-black space, ice-blue Earthlike storm planet with cloud relief and a dark terminator. Hard grazing sunlight from above and screen LEFT, restrained reflected planet light from the right. Clear unfiltered glass and convincing contrast. No atmospheric bloom, flare, fake star bokeh, focus falloff, global softness, photo border, graphics, lettering, identifying emblems, credits, collage or watermarks. The camera remains outside in vacuum, facing the ring.\nThe supplied panorama establishes the planet-encircling location and thin engineered orbital transit rail; the old window view gives comparative scale. Make a NEW, dramatically sharper and more intricately engineered middle-distance shot of one exceptionally distinctive port station, as viewed from the middle point of a straight backward flight from its window towards a future view of the entire ring. Compose for 16:10 full screen, 3840 by 2400 native if possible. NOT an ultrawide letterbox. The substantial, centered-right hero station takes up around 42 percent of the picture width. It straddles the curving rail, with a bunker-like low horizontal body, a wide projecting faceted observation balcony at eye level, a warm gold RECTANGULAR four-pane strip of windows plus a single narrow black diagonal brace in front of the second pane. Two slender unequal vertical antenna masts rise directly over that strip. A tiny, stable ochre rectangular armor panel sits just to the RIGHT of the window band. This window/brace under the twin masts is the tracking anchor for all shots, place it ideally around 64 percent from left, 57 percent down. Camera sees the front face and a little of its roof and its left flank, level horizon with subtle perspective receding to the right, no roll. The narrow ring rail crosses from lower left through the station toward upper right with several peripheral spans and human-scale triangular trusses, a tiny repair skiff below the window. An enormous cool-gray blue planet with sharp cloud structure rises behind at upper right, its curved limb beyond the upper right, while the top and middle of the left third have usable natural ebony shadow and space for page typography. A clean single silhouette with gorgeous, extremely intricate miniature engineering, controlled darks. No text. Enforce the generous taller 16:10 canvas.",
+          "outputId": "exec-ea919652-d049-4b20-9775-288c08bce220.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/approach.png",
+            "nativeWidth": 1586,
+            "nativeHeight": 992,
+            "sha256": "4d56ae49074768e95720799bb0573807550f64fba887c9aca98d25a4dabf0455"
+          }
+        }
+      ],
+      "detailPaintings": [
+        {
+          "region": "top-left",
+          "reference": "design/opening/originals/approach.png",
+          "sourceCrop": [
+            0,
+            0,
+            852,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Mostly very dark quiet starfield. Only along the lower and right edges are the existing station shoulder, tiny craft and sharp blue planetary limb. Preserve the large dark area exactly.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-58ba5d49-a141-486c-80ca-fc1efaf9a7fb.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/approach/top-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "84587a8fa93f358e799432ce0f32029d4a7c747772eff0e56c7ea8797ba0a287"
+          },
+          "registration": {
+            "siftMatches": 266,
+            "ransacInliers": 239,
+            "affineTileToOriginal": [
+              [
+                1.000154,
+                -0.000382,
+                0.31132
+              ],
+              [
+                -0.000341,
+                0.999695,
+                0.413356
+              ]
+            ],
+            "meanLocalFlowPixels": 0.604,
+            "meanTransferWeightInLitRegions": 0.634
+          }
+        },
+        {
+          "region": "top-right",
+          "reference": "design/opening/originals/approach.png",
+          "sourceCrop": [
+            734,
+            0,
+            1586,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Two geometric antenna masts in front of a curved blue-gray planet with storm clouds. Retain the exact taper, placement and shape of both masts.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-28306d0f-5f8a-4337-8ffb-3bace2ccaee5.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/approach/top-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "17385446c83d82825db6b1d222a40e55d18ed45414a026c5542786b16dbb4f42"
+          },
+          "registration": {
+            "siftMatches": 868,
+            "ransacInliers": 703,
+            "affineTileToOriginal": [
+              [
+                1.000389,
+                0.000288,
+                -0.406111
+              ],
+              [
+                -0.000658,
+                1.001014,
+                -0.238838
+              ]
+            ],
+            "meanLocalFlowPixels": 0.594,
+            "meanTransferWeightInLitRegions": 0.643
+          }
+        },
+        {
+          "region": "bottom-left",
+          "reference": "design/opening/originals/approach.png",
+          "sourceCrop": [
+            0,
+            459,
+            852,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: The front transit rail and triangular trusses viewed in perspective, visible beaded welds, small secondary rails and horizontal supports.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-b77a3a55-7aad-4330-b3b0-12042212f581.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/approach/bottom-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "4a5fae89ca24aa903c187cf43489d0752b818f1b43df8eb1f6aa09716b682ce8"
+          },
+          "registration": {
+            "siftMatches": 956,
+            "ransacInliers": 838,
+            "affineTileToOriginal": [
+              [
+                0.999958,
+                0.000473,
+                -0.03142
+              ],
+              [
+                -0.000201,
+                0.999222,
+                -0.006173
+              ]
+            ],
+            "meanLocalFlowPixels": 0.723,
+            "meanTransferWeightInLitRegions": 0.537
+          }
+        },
+        {
+          "region": "bottom-right",
+          "reference": "design/opening/originals/approach.png",
+          "sourceCrop": [
+            734,
+            459,
+            1586,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Four-pane gold observation balcony with one dark diagonal in its second pane, distinctive tiny ochre plate, tiny service craft and underside struts.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-640ae859-0380-4dfb-b7a9-68dfd48e5ffa.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/approach/bottom-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "a8e15616dec418272b94c14dd51ea490e367a4b3fb808dc857f629537c35d99f"
+          },
+          "registration": {
+            "siftMatches": 761,
+            "ransacInliers": 676,
+            "affineTileToOriginal": [
+              [
+                0.999646,
+                -0.000104,
+                0.076751
+              ],
+              [
+                0.000097,
+                0.998786,
+                0.112545
+              ]
+            ],
+            "meanLocalFlowPixels": 2.235,
+            "meanTransferWeightInLitRegions": 0.545
+          }
+        }
+      ],
+      "assembledMaster": {
+        "path": "design/opening/approach.png",
+        "width": 2880,
+        "height": 1801,
+        "sha256": "79f0192ed3195af28619e8afd35d69e0325da082125c9785ee6885bc9ba4d3dc"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 65.87,
+        "litPixelLumaDifferenceRms": 10.665,
+        "interpolatedLumaFineBandRms": 7.216,
+        "finalLumaFineBandRms": 10.386
+      },
+      "browserFiles": [
+        {
+          "path": "public/opening/approach-720.webp",
+          "width": 720,
+          "height": 450,
+          "format": "WebP",
+          "quality": 83,
+          "bytes": 69686,
+          "sha256": "9bd9de45f0e633ec7b54a1a14f16429f0eb9509f69d5ea4b24ac26ba36887696"
+        },
+        {
+          "path": "public/opening/approach-1280.webp",
+          "width": 1280,
+          "height": 800,
+          "format": "WebP",
+          "quality": 88,
+          "bytes": 214178,
+          "sha256": "1ec0f1323b612315dd66e7eb3203fb977a265f420aecb808105a5172ce1cf877"
+        },
+        {
+          "path": "public/opening/approach-full.webp",
+          "width": 2880,
+          "height": 1801,
+          "format": "WebP",
+          "quality": 91,
+          "bytes": 766016,
+          "sha256": "76e4166ef1508f0f4b75c2ebfe81ad892ebe9a5f9afe80fc4cb470c36a9f9c8e"
+        },
+        {
+          "path": "public/opening/approach-fallback.jpg",
+          "width": 960,
+          "height": 600,
+          "format": "JPEG",
+          "quality": 83,
+          "bytes": 129725,
+          "sha256": "ad90f9a7394bfad1adc2874e9abf2c4ff7cf00ef568aed29de8322d871397aeb"
+        }
+      ],
+      "deliveryForeground": "design/opening/registered/approach.png",
+      "deliveryBackdrop": "design/opening/compositing/sky-wide.png"
+    },
+    {
+      "key": "orbit",
+      "anchor": {
+        "pixelInNativeComposition": [
+          1048,
+          605
+        ],
+        "normalized": [
+          0.66078,
+          0.60988
+        ],
+        "windowBandWidthFractionApproximate": 0.116
+      },
+      "compositionPaintings": [
+        {
+          "references": [
+            "design/opening/originals/approach.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. A single physically photographed IMAX hard-science-fiction production still for a continuous camera pullback. New matte miniature construction, image-wide focus, crisp material transitions and exceptional high spatial-frequency detail where illuminated. Dull layered graphite, blue-gray titanium and ivory thermal ceramics with fine parallel machining grooves and individually seated dark fasteners. Locally warm amber habitable windows and matte burnt-ochre accents. Rich near-black space, ice-blue Earthlike storm planet with cloud relief and a dark terminator. Hard grazing sunlight from above and screen LEFT, restrained reflected planet light from the right. Clear unfiltered glass and convincing contrast. No atmospheric bloom, flare, fake star bokeh, focus falloff, global softness, photo border, graphics, lettering, identifying emblems, credits, collage or watermarks. The camera remains outside in vacuum, facing the ring.\nImage 1 is the middle frame of a continuous pullback. The goal is the new VERY WIDE concluding keyframe obtained by dollying straight back from the station without turning the camera around. Image 2 is the general geometry only. Compose a TALLER 16:10 desktop view in native highest detail 3840 × 2400 where possible, not a shallow banner. Show the complete edge of the blue-gray storm planet AND both tips of the immense single thin orbital ring inside the frame with comfortable dark margins. The visible front arc crosses the bottom half of the planet, rising slightly to the right. The back curve is genuinely occulted by the planet. Keep image 1's front-side station at approximately 64% x and 61% y as the largest near node, visibly the same low angular structure with paired unequal antennae, projecting four-pane amber balcony, and right-side bit of ochre armor. Three other slightly smaller identifiable stations along the skinny structural rim form a total of FOUR working ports. Orbital rail about 88% screen width; planet 51–56 percent of frame width. Create a distinct sculptural round world with exceptional new atmospheric detail, narrow icy rim, detailed night-side city threads and immense well-lit layered slate-white storm clouds, distant-star field natural and quiet. Lighting as before with hard illumination from upper left and shadows toward lower right. Camera sees the same face and top of the front station as in Image 1. Emphasize real engineering and authentic understated metallic highlights. DO NOT crop the complete ring or planet or use flares. Tilt overall rail only slightly upward on the right, no steep roll. A freshly repainted wide shot that builds the image 1 station into a grand world.",
+          "outputId": "exec-d02460c9-2af9-4f0e-acda-10324be22f78.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/orbit.png",
+            "nativeWidth": 1586,
+            "nativeHeight": 992,
+            "sha256": "c8a397f74cb94c31ee95caf2d6a6fbe30766fe8ba672674823b7b9c63f802ed8"
+          }
+        }
+      ],
+      "detailPaintings": [
+        {
+          "region": "top-left",
+          "reference": "design/opening/originals/orbit.png",
+          "sourceCrop": [
+            0,
+            0,
+            852,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Globe facing the daylight, existing dark space and sun high left and just portions of the rail at the very bottom. Retain the sun and precise curved horizon.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-d74d4d8f-b66e-42f7-ab5e-232f9cb2ebb2.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/orbit/top-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "3ecccffa775a92d178a99a96a0a4f8549790c439a234051e9c31595c10755b4f"
+          },
+          "registration": {
+            "siftMatches": 660,
+            "ransacInliers": 590,
+            "affineTileToOriginal": [
+              [
+                1.00029,
+                0.000563,
+                -0.493065
+              ],
+              [
+                -0.000457,
+                1.000518,
+                -0.11542
+              ]
+            ],
+            "meanLocalFlowPixels": 0.483,
+            "meanTransferWeightInLitRegions": 0.695
+          }
+        },
+        {
+          "region": "top-right",
+          "reference": "design/opening/originals/orbit.png",
+          "sourceCrop": [
+            734,
+            0,
+            1586,
+            533
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Existing high blue-gray day-night planetary cloud relief with a quiet blue limb against empty space. Keep the storm outlines and the exact existing rail edges.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-33a0afa9-7d7d-4c00-b3cc-fa8f21f6e0e6.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/orbit/top-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "f65c9308316dde12ea23bc84b5ff8beef57bc777048a46dc229e61ce8340d67e"
+          },
+          "registration": {
+            "siftMatches": 219,
+            "ransacInliers": 187,
+            "affineTileToOriginal": [
+              [
+                1.000005,
+                -0.000145,
+                -0.223758
+              ],
+              [
+                0.00064,
+                0.999367,
+                0.002174
+              ]
+            ],
+            "meanLocalFlowPixels": 1.019,
+            "meanTransferWeightInLitRegions": 0.536
+          }
+        },
+        {
+          "region": "bottom-left",
+          "reference": "design/opening/originals/orbit.png",
+          "sourceCrop": [
+            0,
+            459,
+            852,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Part of the orbital rail and the lower-left curving planet limb, detailed silver truss and night-side tiny city lights, largely dark vacuum.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-894412e7-732b-429b-b862-a9bde64547fd.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/orbit/bottom-left.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "016965f5e67943a266d4a8aa92c923d09d5992867607fc00670b1b6a79b6d800"
+          },
+          "registration": {
+            "siftMatches": 334,
+            "ransacInliers": 243,
+            "affineTileToOriginal": [
+              [
+                0.999817,
+                0.000736,
+                0.062448
+              ],
+              [
+                0.000078,
+                1.002002,
+                -0.86187
+              ]
+            ],
+            "meanLocalFlowPixels": 0.57,
+            "meanTransferWeightInLitRegions": 0.544
+          }
+        },
+        {
+          "region": "bottom-right",
+          "reference": "design/opening/originals/orbit.png",
+          "sourceCrop": [
+            734,
+            459,
+            1586,
+            992
+          ],
+          "referenceCropPixels": [
+            852,
+            533
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Main four-pane station on the thin rail, the curving night side of planet and precise tiny ship against space. Retain the four windows, two unequal masts and small orange service panel.\nPreserve the supplied approximately 16:10 rectangle. Deliver an original 2560 by 1600 if possible, with highly resolved microgeometry.",
+          "outputId": "exec-59c92ed6-b28d-4b2e-96eb-40a3e9c2f123.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/orbit/bottom-right.png",
+            "nativePixels": [
+              1586,
+              992
+            ],
+            "sha256": "4d0827c48f49e4b077e276fa2040ad8492f2d22545a268b92b7420e422c1735b"
+          },
+          "registration": {
+            "siftMatches": 426,
+            "ransacInliers": 376,
+            "affineTileToOriginal": [
+              [
+                1.000118,
+                -0.000189,
+                0.214348
+              ],
+              [
+                0.000288,
+                0.999595,
+                0.140022
+              ]
+            ],
+            "meanLocalFlowPixels": 0.99,
+            "meanTransferWeightInLitRegions": 0.583
+          }
+        }
+      ],
+      "assembledMaster": {
+        "path": "design/opening/orbit.png",
+        "width": 2880,
+        "height": 1801,
+        "sha256": "469e944c8bb10adb56299379cf71de98b23e4504004e36d4cb03ad818f03f745"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 66.94,
+        "litPixelLumaDifferenceRms": 10.478,
+        "interpolatedLumaFineBandRms": 7.682,
+        "finalLumaFineBandRms": 10.358
+      },
+      "browserFiles": [
+        {
+          "path": "public/opening/orbit-720.webp",
+          "width": 720,
+          "height": 450,
+          "format": "WebP",
+          "quality": 83,
+          "bytes": 47894,
+          "sha256": "ed771ee15f621de13613061338f1908f4ae19402aed6b80a92cadcab522efa7f"
+        },
+        {
+          "path": "public/opening/orbit-1280.webp",
+          "width": 1280,
+          "height": 800,
+          "format": "WebP",
+          "quality": 88,
+          "bytes": 184334,
+          "sha256": "5f799676e94cdbb65e8c256dbce994ff3328db2bc2adcef7ca17496b4057d11e"
+        },
+        {
+          "path": "public/opening/orbit-full.webp",
+          "width": 2880,
+          "height": 1801,
+          "format": "WebP",
+          "quality": 91,
+          "bytes": 761066,
+          "sha256": "9c7466c67a7a7ae53abd14a7fe8e57f92d745ec1bdbcd830b6252813996f1877"
+        },
+        {
+          "path": "public/opening/orbit-fallback.jpg",
+          "width": 960,
+          "height": 600,
+          "format": "JPEG",
+          "quality": 83,
+          "bytes": 102303,
+          "sha256": "5829b9dbbe5414139532651902f26d60548043f77a9ef538d0bac6ae6448f29e"
+        }
+      ],
+      "deliveryForeground": "design/opening/registered/orbit.png",
+      "deliveryBackdrop": "design/opening/compositing/sky-wide.png"
+    },
+    {
+      "key": "phone-window",
+      "anchor": {
+        "pixelInNativeComposition": [
+          270,
+          898
+        ],
+        "normalized": [
+          0.3169,
+          0.48646
+        ],
+        "windowBandWidthFractionApproximate": 1.12
+      },
+      "compositionPaintings": [
+        {
+          "references": [
+            "design/opening/originals/approach.png"
+          ],
+          "prompt": "Use case: stylized-concept. A single physically photographed IMAX hard-science-fiction production still for a continuous camera pullback. New matte miniature construction, image-wide focus, crisp material transitions and exceptional high spatial-frequency detail where illuminated. Dull layered graphite, blue-gray titanium and ivory thermal ceramics with fine parallel machining grooves and individually seated dark fasteners. Locally warm amber habitable windows and matte burnt-ochre accents. Rich near-black space, ice-blue Earthlike storm planet with cloud relief and a dark terminator. Hard grazing sunlight from above and screen LEFT, restrained reflected planet light from the right. Clear unfiltered glass and convincing contrast. No atmospheric bloom, flare, fake star bokeh, focus falloff, global softness, photo border, graphics, lettering, identifying emblems, credits, collage or watermarks. The camera remains outside in vacuum, facing the ring.\nRephotograph the FRONT observation balcony of the precise station in the supplied middle-distance still from very close, as the opening mobile keyframe. Real portrait 9:19.5 composition for a phone, ideally native 1800x3900 or higher, single frame, same world up, same sun, no camera roll. Strong stern face-on image with large, tactile, sharp graphite jambs and richly detailed layered silver armor. The SAME projecting glowing rectangular window balcony is up close on middle right: four neighboring rectangular panes, one black diagonal brace bisecting the SECOND pane, with a tiny ochre access plate to the right; actual silhouettes and workbenches inside. At this distance the ends of the balcony may extend outside the narrower frame. Track the brace crossing the warm observation glazing around 62% across and 53–58% down the phone picture. Blue planet limb high right, black to the left, masts rise upward, clear maintenance skiff against the far black behind. Lower left and lower quarter contain natural deep shadow from the underside for mobile titles. Amazing intricate brushed fasteners and physical gasket seams. No giant circular portholes, no along-the-hull side view, no collage. This camera is looking directly at the exact balcony in the supplied middle frame.",
+          "outputId": "exec-32bb2e0b-0852-4405-ab09-7f4f554288d7.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/phone-window-study.png",
+            "nativeWidth": 1205,
+            "nativeHeight": 1305,
+            "sha256": "262b0912a6871e9cab732e82a083a8eafee832ed64e3502b192a49b3924f7759"
+          }
+        },
+        {
+          "referencePreparation": {
+            "study": "design/opening/originals/phone-window-study.png",
+            "crop": [
+              205,
+              0,
+              1048,
+              1305
+            ],
+            "canvas": [
+              843,
+              1826
+            ],
+            "pasteAt": [
+              0,
+              167
+            ],
+            "unpaintedRGB": [
+              66,
+              66,
+              66
+            ],
+            "pngSha256": "867574e2bc0c5cf0ff458eb7cc21c84f17d341dd57fabd2b2cd1cffa858c1996"
+          },
+          "prompt": "Use case: precise-object-edit. Outpaint this supplied TALL 9:19.5 mobile frame in place. The flat gray at TOP and BOTTOM is unpainted canvas: reconstruct the continuation of the existing photograph there, seamlessly, to the actual edge of the TALL portrait. At the top continue deep black starfield on left and the icy planetary limb and high clouds on the right. At the bottom taper the underside's support struts into controlled deep natural shadow and quiet empty space. The existing middle photographic area is the final composition. Keep its exact geometry and location: distinctive front four-pane gold balcony with one black diagonal brace in the second pane, paired unequal antennas, planet at upper right. No added windows, towers, copies, separator lines or border. The output must be a SINGLE full-bleed very tall, narrow 9:19.5 image with fine, real hard-SF material texture and black levels matching the middle. Highest native resolution, no print or decorative frame.",
+          "outputId": "exec-c17ccb3d-c365-42f8-86b5-938eddad3c7b.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/phone-window.png",
+            "nativeWidth": 852,
+            "nativeHeight": 1846,
+            "sha256": "762a2935ff40d40745ab3d96a048dfe11e337d9a67134d55e3e197027b97b4e3"
+          }
+        }
+      ],
+      "detailPaintings": [
+        {
+          "region": "top",
+          "reference": "design/opening/originals/phone-window.png",
+          "sourceCrop": [
+            0,
+            0,
+            852,
+            685
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Black space, a planetary limb in the upper right and thin twin antennas; only fine microstructure follows the existing mast and cloud shapes.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-f51c4e59-884b-43a6-8990-3a766e21fc48.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-window/top.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "b89eb353dc4af46fd19495e2a6a9726f203ce8ec6c91b474de85dffec4d7eb9a"
+          },
+          "registration": {
+            "siftMatches": 615,
+            "ransacInliers": 552,
+            "affineTileToOriginal": [
+              [
+                1.000965,
+                0.000084,
+                -0.248798
+              ],
+              [
+                -0.000029,
+                1.000538,
+                0.808013
+              ]
+            ],
+            "meanLocalFlowPixels": 1.498,
+            "meanTransferWeightInLitRegions": 0.659
+          }
+        },
+        {
+          "region": "middle",
+          "reference": "design/opening/originals/phone-window.png",
+          "sourceCrop": [
+            0,
+            580,
+            852,
+            1265
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Four architectural gold window panes stretching across the image beneath two angular machine housings, with a single rigid black slant brace. Preserve exact window, railing and person outlines, add genuinely new mechanical material detail on the front frame.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-4e207628-c9f1-4a0a-acca-ed97082ea51c.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-window/middle.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "949adaf1924fbe03fcc94ab565d08d0eeb2728b2aaca74abe13c88fb3692ce87"
+          },
+          "registration": {
+            "siftMatches": 1064,
+            "ransacInliers": 940,
+            "affineTileToOriginal": [
+              [
+                1.000207,
+                0.000026,
+                -0.019206
+              ],
+              [
+                -0.00022,
+                0.999876,
+                -0.348197
+              ]
+            ],
+            "meanLocalFlowPixels": 0.451,
+            "meanTransferWeightInLitRegions": 0.659
+          }
+        },
+        {
+          "region": "bottom",
+          "reference": "design/opening/originals/phone-window.png",
+          "sourceCrop": [
+            0,
+            1161,
+            852,
+            1846
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Lower pressure hull, struts and maintenance fittings retreating into darkness. Build the precise joining surfaces on the visible metal only.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-31fae2e5-9a0e-4cdb-9ab6-d6b099341cc4.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-window/bottom.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "3d32d8eb124854aab64c8fc2495e2e1432d36f655bcc71e9fd33e68db0efb954"
+          },
+          "registration": {
+            "siftMatches": 492,
+            "ransacInliers": 407,
+            "affineTileToOriginal": [
+              [
+                1.001428,
+                -0.000831,
+                -0.396555
+              ],
+              [
+                -0.000232,
+                1.000505,
+                0.238321
+              ]
+            ],
+            "meanLocalFlowPixels": 6.6,
+            "meanTransferWeightInLitRegions": 0.63
+          }
+        }
+      ],
+      "assembledMaster": {
+        "path": "design/opening/phone-window.png",
+        "width": 1344,
+        "height": 2912,
+        "sha256": "7407c446d9f75a7a5b5763b59f62e3a77d55f1b7e6cebccb59620428942b8495"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 68.8,
+        "litPixelLumaDifferenceRms": 11.253,
+        "interpolatedLumaFineBandRms": 8.315,
+        "finalLumaFineBandRms": 12.177
+      },
+      "browserFiles": [
+        {
+          "path": "public/opening/phone-window-720.webp",
+          "width": 720,
+          "height": 1560,
+          "format": "WebP",
+          "quality": 83,
+          "bytes": 156238,
+          "sha256": "8c3192b0cf477404f1a8a115722b173db08e12907906c6169c6e6b4a7d83296a"
+        },
+        {
+          "path": "public/opening/phone-window-1280.webp",
+          "width": 1280,
+          "height": 2773,
+          "format": "WebP",
+          "quality": 88,
+          "bytes": 478296,
+          "sha256": "027d4ff89b6c48a3d143fb01cb678165f0ab83f462e97e68af694ebd2804bb01"
+        },
+        {
+          "path": "public/opening/phone-window-full.webp",
+          "width": 1344,
+          "height": 2912,
+          "format": "WebP",
+          "quality": 91,
+          "bytes": 626642,
+          "sha256": "979711e7db912fd6626763216a2f83d554bdb71baa7fd2b2e1e890b32eca258d"
+        },
+        {
+          "path": "public/opening/phone-window-fallback.jpg",
+          "width": 720,
+          "height": 1560,
+          "format": "JPEG",
+          "quality": 83,
+          "bytes": 203586,
+          "sha256": "e46c46fe1cd9a6892cd66f7c29bcda61b01a894f11fee7bd8231ad65c06fb357"
+        }
+      ]
+    },
+    {
+      "key": "phone-orbit",
+      "anchor": {
+        "pixelInNativeComposition": [
+          548,
+          1014
+        ],
+        "normalized": [
+          0.64319,
+          0.5493
+        ],
+        "windowBandWidthFractionApproximate": 0.124
+      },
+      "compositionPaintings": [
+        {
+          "references": [
+            "design/opening/originals/approach.png",
+            "design/opening/originals/orbit.png"
+          ],
+          "prompt": "Use case: stylized-concept. A single physically photographed IMAX hard-science-fiction production still for a continuous camera pullback. New matte miniature construction, image-wide focus, crisp material transitions and exceptional high spatial-frequency detail where illuminated. Dull layered graphite, blue-gray titanium and ivory thermal ceramics with fine parallel machining grooves and individually seated dark fasteners. Locally warm amber habitable windows and matte burnt-ochre accents. Rich near-black space, ice-blue Earthlike storm planet with cloud relief and a dark terminator. Hard grazing sunlight from above and screen LEFT, restrained reflected planet light from the right. Clear unfiltered glass and convincing contrast. No atmospheric bloom, flare, fake star bokeh, focus falloff, global softness, photo border, graphics, lettering, identifying emblems, credits, collage or watermarks. The camera remains outside in vacuum, facing the ring.\nRecompose the second supplied complete orbital photograph as the final frame of the same straight mobile camera pullback. Art-direct the SAME physical ring, planet, front station and viewing direction into a genuinely vertical portrait 9:19.5 smartphone frame, preferably native 1800 × 3900 if supported. Image 1 establishes the clearly identifiable protruding four-pane observation window, black second-pane brace, ochre plate and unequal twin antennas on the front station; image 2 establishes positions and shape of this single built rail around the globe. Fit the full edges of the planet and the full extremities of the ring inside the framing. Let the thin metallic ellipse rise moderately diagonally to the right while keeping the station antennae generally vertical; avoid the visually impossible edge-on upright hoop. Preserve four distinct stations and the existing planet's storm and day-night axis. Make the planet fill most of the width of the phone while leaving a narrow breathing margin at each widest ring tip. For a strong vertical silhouette the infra-structure can turn away in depth but keep the sun from upper left and the near station below and right of planet center around 65% x and 59% y. Big world, distant stations with real angular construction, gentle dark starfield at top and bottom; color- and exposure-match the actual supplied images. No label, type, letterboxing, haze or visible crop on the circle. An entirely new vertical camera frame in the exact same realistic environment.",
+          "outputId": "exec-dc18baac-7edd-436a-b436-0818b3d3dd1a.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/phone-orbit-study.png",
+            "nativeWidth": 852,
+            "nativeHeight": 1846,
+            "sha256": "e95e32144593923df0161bdc3c29c4862f154e246d55a4281a3402ab9d5c1778"
+          }
+        },
+        {
+          "referencePreparation": {
+            "study": "design/opening/originals/phone-orbit-study.png",
+            "crop": [
+              0,
+              0,
+              852,
+              1846
+            ],
+            "canvas": [
+              997,
+              2160
+            ],
+            "pasteAt": [
+              72,
+              157
+            ],
+            "unpaintedRGB": [
+              55,
+              55,
+              55
+            ],
+            "pngSha256": "0e86cb32b10bfd953da400379ebfadd2754258b2d6960603c14a5ec44c8e1314"
+          },
+          "prompt": "Use case: precise-object-edit. Outpaint the flat grey border of the supplied phone photograph to make a continuous edge-to-edge deep black space field of pin-sharp sparse faint stars and existing subtle galactic dust. The entire middle photograph is precisely the desired composition. Preserve its camera, scale and four station positions; complete the small outermost tips of the metallic track on the left and right where they touch the old photograph edge, leaving BOTH tips of the thin ring clear of the NEW picture edges with obvious breathing space. Entire blue planet and single rail remain clearly visible. Keep full, narrow 9:19.5 vertical shape as supplied, no solid grey, no added mounts, planets, ports, border, divider or text. Match black, blue-gray, and measured glancing light. Highest native resolution achievable.",
+          "outputId": "exec-106f1b5b-ca4e-4598-81d0-35f064f25766.png",
+          "archivedOutput": {
+            "path": "design/opening/originals/phone-orbit.png",
+            "nativeWidth": 852,
+            "nativeHeight": 1846,
+            "sha256": "56b3f86347534ed5c0d4ab807ec9e43882fd9f5872e2fce7858489675554c372"
+          }
+        }
+      ],
+      "detailPaintings": [
+        {
+          "region": "top",
+          "reference": "design/opening/originals/phone-orbit.png",
+          "sourceCrop": [
+            0,
+            0,
+            852,
+            685
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Quiet extremely dark natural starfield with one small practical sun on the left and a small sector of planet at the bottom. Keep the existing light level.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-a1507876-f4f8-43be-a8f6-f197188e7bf8.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-orbit/top.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "809c5a54709cc8f2e048f7efc7471a489c89f44445e23e92e391ac6a8a2046e3"
+          },
+          "registration": {
+            "siftMatches": 100,
+            "ransacInliers": 83,
+            "affineTileToOriginal": [
+              [
+                0.999849,
+                0.000335,
+                -0.280977
+              ],
+              [
+                0.000072,
+                0.999296,
+                0.969608
+              ]
+            ],
+            "meanLocalFlowPixels": 1.159,
+            "meanTransferWeightInLitRegions": 0.78
+          }
+        },
+        {
+          "region": "middle",
+          "reference": "design/opening/originals/phone-orbit.png",
+          "sourceCrop": [
+            0,
+            580,
+            852,
+            1265
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: The full planet and narrow ring with the identical rectangular-front station and two masts at the front. Enhance the engineering materials and storm detail respecting the exact shapes and stable camera.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-4c207491-b5aa-4168-9ab8-2d7e7ac10279.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-orbit/middle.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "a71d9ad7f398fa05cad8ab3613abd9f7639294196e235a0f3b06e2033191c4aa"
+          },
+          "registration": {
+            "siftMatches": 839,
+            "ransacInliers": 778,
+            "affineTileToOriginal": [
+              [
+                0.999673,
+                -0.000461,
+                0.689889
+              ],
+              [
+                -0.000443,
+                1.001259,
+                0.580867
+              ]
+            ],
+            "meanLocalFlowPixels": 0.555,
+            "meanTransferWeightInLitRegions": 0.677
+          }
+        },
+        {
+          "region": "bottom",
+          "reference": "design/opening/originals/phone-orbit.png",
+          "sourceCrop": [
+            0,
+            1161,
+            852,
+            1846
+          ],
+          "referenceCropPixels": [
+            852,
+            685
+          ],
+          "promptSuffix": "\nThe supplied crop contains: Almost entirely restrained, faint sparse starfield and a shallow blue planet limb at the very top. Preserve the existing quiet black space and natural celestial textures.\nPreserve the exact approximately 1.24:1 crop. Deliver 2048 × 1648 or the highest native detail possible. Do not expand the fragment vertically into a full photograph.",
+          "outputId": "exec-125dc189-5fe1-418a-8d71-6eeb6d25e6b5.png",
+          "archivedOutput": {
+            "path": "design/opening/detail/phone-orbit/bottom.png",
+            "nativePixels": [
+              1399,
+              1124
+            ],
+            "sha256": "8236aaa768f8dec3f35155d9a468b02b5977de0c01ee26b604d70d74ec6bc010"
+          },
+          "registration": {
+            "siftMatches": 39,
+            "ransacInliers": 35,
+            "affineTileToOriginal": [
+              [
+                0.998759,
+                0.000618,
+                0.892232
+              ],
+              [
+                0.00159,
+                1.000965,
+                -0.511717
+              ]
+            ],
+            "meanLocalFlowPixels": 0.885,
+            "meanTransferWeightInLitRegions": 0.364
+          }
+        }
+      ],
+      "assembledMaster": {
+        "path": "design/opening/phone-orbit.png",
+        "width": 1344,
+        "height": 2912,
+        "sha256": "0bc004441b9a3a77e9d0f7b26903432dd7ab56ad5f1cba0667b755a7914a71da"
+      },
+      "comparisonToBaseInterpolation": {
+        "litPixelsWithDifferenceAtLeast3Percent": 67.28,
+        "litPixelLumaDifferenceRms": 11.552,
+        "interpolatedLumaFineBandRms": 8.705,
+        "finalLumaFineBandRms": 12.574
+      },
+      "browserFiles": [
+        {
+          "path": "public/opening/phone-orbit-720.webp",
+          "width": 720,
+          "height": 1560,
+          "format": "WebP",
+          "quality": 83,
+          "bytes": 89160,
+          "sha256": "e804ecb171dd87fa68759301b123a373e12847785d6c34e7a81621fa10ec7d8f"
+        },
+        {
+          "path": "public/opening/phone-orbit-1280.webp",
+          "width": 1280,
+          "height": 2773,
+          "format": "WebP",
+          "quality": 88,
+          "bytes": 271014,
+          "sha256": "a39af83ad196eb2cdda3fff4ee7d375a55e9cb1bfad03264ee06da027deeb7b3"
+        },
+        {
+          "path": "public/opening/phone-orbit-full.webp",
+          "width": 1344,
+          "height": 2912,
+          "format": "WebP",
+          "quality": 91,
+          "bytes": 359902,
+          "sha256": "661372e93125a576d6f926de09df870e23602107afca09ff419742106dc647ad"
+        },
+        {
+          "path": "public/opening/phone-orbit-fallback.jpg",
+          "width": 720,
+          "height": 1560,
+          "format": "JPEG",
+          "quality": 83,
+          "bytes": 128014,
+          "sha256": "61e9046798ab84e0853bc526e449ddfb5a6cd32265bb980256bc5c1b08b3ff21"
+        }
+      ],
+      "deliveryForeground": "design/opening/registered/phone-orbit.png",
+      "deliveryBackdrop": "design/opening/compositing/sky-phone.png"
+    }
+  ]
+}

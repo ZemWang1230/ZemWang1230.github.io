@@ -17,8 +17,10 @@ export default function SeriesIndexPage() {
         <ul className="taxonomy-list">
           {series.map((item) => (
             <li key={item.name}>
-              <Link href={`/series/${encodeTaxonomyParam(item.name)}`}>{item.name}</Link>
-              <span>{item.count}</span>
+              <Link href={`/series/${encodeTaxonomyParam(item.name)}/`}>
+                {item.name}
+                <span>{item.count}</span>
+              </Link>
             </li>
           ))}
         </ul>

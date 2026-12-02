@@ -4,11 +4,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { SiteIcon } from "@/components/SiteIcon";
 import { icons } from "@/lib/site-icons";
 
-export function ScrollToTop({
-  targetRef,
-}: {
-  targetRef: RefObject<HTMLElement | null>;
-}) {
+export function ScrollToTop({ targetRef }: { targetRef: RefObject<HTMLElement | null> }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -32,7 +28,10 @@ export function ScrollToTop({
       tabIndex={visible ? 0 : -1}
       onClick={() => {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        targetRef.current?.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        targetRef.current?.querySelector<HTMLElement>(".reading-title")?.focus({ preventScroll: true });
+        const scroller = targetRef.current;
+        if (scroller) scroller.scrollTo({ top: 0, behavior: reduced || scroller.scrollTop > scroller.clientHeight * 2 ? "instant" : "smooth" });
       }}
     >
       <SiteIcon icon={icons.scrollTop} size={22} />

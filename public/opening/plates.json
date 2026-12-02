@@ -1,0 +1,22 @@
+{
+  "window": {
+    "width": 2880,
+    "height": 1801
+  },
+  "approach": {
+    "width": 2880,
+    "height": 1801
+  },
+  "orbit": {
+    "width": 2880,
+    "height": 1801
+  },
+  "phone-window": {
+    "width": 1344,
+    "height": 2912
+  },
+  "phone-orbit": {
+    "width": 1344,
+    "height": 2912
+  }
+}

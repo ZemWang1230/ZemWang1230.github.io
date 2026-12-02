@@ -4,6 +4,14 @@ import { once } from "node:events";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
+import {
+  inspectOpeningFrames,
+  inspectFirstPaint,
+  inspectControls,
+  inspectReadingAndSearch,
+  inspectSearchRetry,
+  inspectStationHandoffs,
+} from "./check-interactions.mjs";
 
 const checks = [];
 const engine = process.env.ORBIT_BROWSER === "webkit" ? webkit : chromium;
@@ -83,11 +91,13 @@ try {
         true,
       );
       assert.equal(
-        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("portrait")),
+        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("/phone-window-")),
         phone,
       );
       assert.ok(
-        !requests.some((url) => /-room-(720|1280|full)\.webp/.test(url)),
+        !requests.some((url) =>
+          /-room-(?:phone-)?(720|1280|full|fallback)\.(?:webp|jpg|avif)/.test(url),
+        ),
         "Homepage requested an interior",
       );
 
@@ -101,7 +111,7 @@ try {
       await page.waitForFunction(() => {
         const frame = document.querySelector(".opening-frame");
         return (
-          Number(frame.style.getPropertyValue("--near-alpha")) < 0.35 &&
+          Number(getComputedStyle(frame.querySelector(".opening-near")).opacity) < 0.35 &&
           document.querySelector(".opening-wide img")?.naturalWidth > 0
         );
       });
@@ -114,14 +124,14 @@ try {
         );
       }
       await page.waitForFunction(
-        () => document.querySelector(".opening-frame").style.getPropertyValue("--near-alpha") === "1",
+        () => Number(getComputedStyle(document.querySelector(".opening-near")).opacity) > 0.999,
       );
 
       const entry = page.getByRole("link", { name: "Enter LuxRWA station", exact: true });
       await entry.scrollIntoViewIfNeeded();
       const originalY = await page.evaluate(() => scrollY);
       await entry.click();
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       assert.ok(page.url().endsWith("/experience/#luxrwa"));
       await page.getByRole("heading", { name: "LuxRWA", exact: true }).waitFor();
       assert.ok(
@@ -133,9 +143,11 @@ try {
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
       await page.getByRole("heading", { name: "TradeGo", exact: true }).waitFor();
       await page.reload({ waitUntil: "networkidle" });
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       assert.ok(
-        await page.locator(".interior-ready img").evaluate((i) => i.currentSrc.includes("tradego-room")),
+        await page
+          .locator(".interior-ready .room-front img")
+          .evaluate((i) => i.currentSrc.includes("tradego-room")),
       );
       await page.goBack();
       await page.waitForURL(/\/#project-luxrwa$/);
@@ -186,17 +198,17 @@ try {
         }
       }
       const lux = map.getByRole("link", { name: "Enter LuxRWA", exact: true });
-      await page.route("**/orbit/luxrwa-room-*.webp", (r) => r.abort());
+      await page.route("**/luxrwa-room-*.webp", (r) => r.abort());
       await lux.focus();
       await lux.press("Enter");
       await page.getByText("Station image unavailable.").waitFor();
-      await page.unroute("**/orbit/luxrwa-room-*.webp");
+      await page.unroute("**/luxrwa-room-*.webp");
       await page.getByRole("button", { name: "Retry image" }).click();
-      await page.locator(".interior-ready img").waitFor();
+      await page.locator(".interior-ready .room-front img").waitFor();
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
       await switches.getByRole("link", { name: /TIMELOCK/i }).click();
       await page.waitForFunction(() =>
-        document.querySelector(".interior-ready img")?.currentSrc.includes("timelock-room"),
+        document.querySelector(".interior-ready .room-front img")?.currentSrc.includes("timelock-room"),
       );
       await page.getByRole("link", { name: "Star map", exact: true }).click();
       assert.equal(await page.evaluate(() => document.activeElement?.dataset.station), "timelock");
@@ -208,7 +220,9 @@ try {
         "relative",
       );
       assert.ok(
-        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("/orbit/ring")),
+        await page
+          .locator(".opening-near img")
+          .evaluate((i) => /\/opening\/(phone-)?orbit-/.test(new URL(i.currentSrc).pathname)),
       );
       requests.length = 0;
       await page.goto("/articles/erc-4626/#" + encodeURIComponent("滑点问题"), {
@@ -217,7 +231,10 @@ try {
       const anchor = page.locator('[id="滑点问题"]');
       const box = await anchor.boundingBox();
       assert.ok(box && box.y >= 0 && box.y < 240, "Article deep link missed heading");
-      assert.ok(!requests.some((url) => url.includes("/orbit/")), "Reading route requested scene art");
+      assert.ok(
+        !requests.some((url) => /\/(orbit|opening)\//.test(url)),
+        "Reading route requested scene art",
+      );
       const colors = () =>
         page
           .locator(".article-body")
@@ -227,10 +244,16 @@ try {
           ]);
       const light = await colors();
       await page.emulateMedia({ colorScheme: "dark" });
-      const dark = await colors();
-      assert.notDeepEqual(light, dark);
+      const paletteMatches = ([initial, restored]) => {
+        const style = getComputedStyle(document.querySelector(".article-body"));
+        return (
+          (style.color === initial[0]) === restored &&
+          (style.getPropertyValue("--shiki-token-keyword") === initial[1]) === restored
+        );
+      };
+      await page.waitForFunction(paletteMatches, [light, false]);
       await page.emulateMedia({ colorScheme: "light" });
-      assert.deepEqual(await colors(), light);
+      await page.waitForFunction(paletteMatches, [light, true]);
       await page.getByRole("button", { name: "Search", exact: true }).click();
       await page.getByRole("combobox").fill("Solidity");
       await page.locator(".search-group a").first().waitFor();
@@ -289,6 +312,24 @@ try {
     } finally {
       await context.close();
     }
+  }
+  await inspectOpeningFrames(browser, baseURL);
+  await inspectFirstPaint(browser, baseURL);
+  await inspectControls(browser, baseURL, engine === chromium);
+  const detailed = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  try {
+    const page = await detailed.newPage();
+    await inspectStationHandoffs(page);
+    await inspectReadingAndSearch(page);
+    await inspectSearchRetry(detailed, baseURL);
+  } finally {
+    await detailed.close();
   }
   console.log(
     engine.name() +

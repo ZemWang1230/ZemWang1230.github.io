@@ -17,8 +17,10 @@ export default function TagsIndexPage() {
         <ul className="taxonomy-list">
           {tags.map((item) => (
             <li key={item.name}>
-              <Link href={`/tags/${encodeTaxonomyParam(item.name)}`}>{item.name}</Link>
-              <span>{item.count}</span>
+              <Link href={`/tags/${encodeTaxonomyParam(item.name)}/`}>
+                {item.name}
+                <span>{item.count}</span>
+              </Link>
             </li>
           ))}
         </ul>
