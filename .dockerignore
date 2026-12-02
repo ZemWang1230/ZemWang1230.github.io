@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+out
+output
+design
+.impeccable
+.env
+.env.*
+public/articles
+public/search-index.json
+*.tsbuildinfo
+.DS_Store

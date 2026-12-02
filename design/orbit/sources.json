@@ -1,0 +1,622 @@
+{
+  "references": [
+    {
+      "source": "design/orbital-ring-camera-study.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "af7977d2e72d1dbbc0310dfb4e00df5304d6f4c72be4e3531ec6f32914dcf73c"
+    },
+    {
+      "source": "design/orbital-ring-panorama.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "95c558353cf00a83546241088c12e59f91cb0c8ae1537d6baf7430cda9f4ca75"
+    }
+  ],
+  "encoding": {
+    "format": "WebP",
+    "library": "Pillow 12.2.0",
+    "libwebp": "1.6.0",
+    "method": 6,
+    "resampling": "Lanczos",
+    "colorProfile": "Copy the source ICC profile when present.",
+    "dimensions": "For a target width use (min(targetWidth, nativeWidth), round(nativeHeight * min(targetWidth, nativeWidth) / nativeWidth)). Full uses both native dimensions. All variants retain the complete source composition."
+  },
+  "fallbackEncoding": {
+    "format": "JPEG",
+    "library": "Pillow 12.2.0",
+    "libjpegTurbo": "3.1.4.1",
+    "quality": 82,
+    "subsampling": "4:2:0",
+    "progressive": true,
+    "optimize": true,
+    "resampling": "Lanczos",
+    "colorMode": "RGB",
+    "colorProfile": "Copy the source ICC profile when present.",
+    "targetWidth": {
+      "landscape": 960,
+      "portrait": 720
+    }
+  },
+  "assets": [
+    {
+      "key": "hull",
+      "source": "design/orbit/hull.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "efed45e4b8c019a86bb17b7e2ceb339981c7c5b23b0d893007f19523d30dfef6",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbital-ring-camera-study.png"
+          ],
+          "prompt": "Use case: stylized-concept. Website opening hero. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 defines the world and ring construction. Image 2 defines the approach distance and close-up materials in its lower-left view. Rephotograph it from much closer to the outside of its inhabited rim, physically inches from one extraordinary sweep of the kilometer-scale superstructure. Camera skims the hull tangent looking down a narrowing line of wide rectangular observation windows, a few revealing occupied silhouettes as three-deck-scale clues. The station enters close in lower right, occupying the bottom and right half of frame, curves dramatically up and toward the RIGHT distance, with muscular triangular trusses below the silver cladding. On the right a pale blue-gray planetary curve arcs behind the station. A single tiny service launch silhouettes across the gap. A low sun off camera rakes the panel seams and rounded rivets, with gold tungsten interiors. Reserve the upper LEFT and left central region as genuinely dark open space for a title in the page; don't paint the title. Keep midtones and direct-light detail on the right, no muddy smoky veil. Exquisite technically plausible macro texture, steep near/far parallax and sharp gold-lit window row. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-4b188976-c09c-4f31-8c2b-47c427b142eb.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/hull-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 27684,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/hull-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 91024,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/hull-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 246086,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/hull-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 53559,
+        "sha256": "34f1076edde62dcfd5acbc9deb1a400ffa7c8b96bf433d5097d94b33af6d3530"
+      }
+    },
+    {
+      "key": "hull-portrait",
+      "source": "design/orbit/hull-portrait.png",
+      "nativeWidth": 929,
+      "nativeHeight": 1694,
+      "sha256": "f7e0b9fe24cc40bf20c8b2038221b94c523fb3f453e0f696d1685e1a7e0dc510",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbital-ring-camera-study.png"
+          ],
+          "prompt": "Use case: stylized-concept. Mobile hero art direction. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 defines this circular inhabitable ring; Image 2 lower-left defines its docking architecture at close range. Move a camera very close to the OUTSIDE of the inhabited ring, looking ALONG its curved hull into the distance. A continuous row of recognizably rectangular honey-colored observation windows recedes along diagonal hull plating and triangular trusses, with the largest window very close on the mid-right and a tiny maintenance boat a little above it. Right and center through the middle half should hold the strong silhouette of the tapering ring. Blue-gray planet's illuminated limb curves across the upper part in the distance; the lower left and lower quarter naturally fall into shaded armor and space so that the mobile site can set type there. Native tall composition, dramatic bird's-eye angle, sparse tiny stars, warm light and cool shadow. Deliver the highest available native-detail 9:19.5 vertical movie poster frame, ideally 2160 × 4680 if supported; keep the framing as a true portrait shot from the beginning. No typography.",
+          "outputFile": "exec-9e3ed4f4-48c0-4d28-b751-9277c627de2a.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/hull-portrait-720.webp",
+          "width": 720,
+          "height": 1313,
+          "bytes": 144178,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/hull-portrait-full.webp",
+          "width": 929,
+          "height": 1694,
+          "bytes": 307274,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/hull-portrait-fallback.jpg",
+        "width": 720,
+        "height": 1313,
+        "bytes": 176533,
+        "sha256": "df56601af538d1c1a75c95d68d658eb72ba5a208fcc4defe936d9c0dff7d9dda"
+      }
+    },
+    {
+      "key": "ring",
+      "source": "design/orbital-ring-panorama.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "95c558353cf00a83546241088c12e59f91cb0c8ae1537d6baf7430cda9f4ca75",
+      "origin": "Approved repository panorama reused directly for the landscape orbital map.",
+      "variants": [
+        {
+          "path": "public/orbit/ring-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 27320,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/ring-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 94640,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/ring-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 263328,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/ring-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 54675,
+        "sha256": "2f431e275d5c96818dde6178282ec2482e73d703bc5c0f7b8160078ca8ce3f86"
+      }
+    },
+    {
+      "key": "ring-portrait",
+      "source": "design/orbit/ring-portrait.png",
+      "nativeWidth": 934,
+      "nativeHeight": 1685,
+      "sha256": "e7d181ff7fd69a46b1c8717936bf87374036183c548dc7d476b691b89d9125a8",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Mobile portrait chapter art. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 is the exact wide view of the location. Recompose the SAME ONE vast thin circular engineered transit ring encircling the SAME ONE inhabitable storm planet into a portrait photograph, rolling the orbital plane steeply (65–73 degrees on screen) for a natural tall diagonal. Pull WELL BACK so both extreme tips of the elliptical ring, every station and every pixel around the outer planetary limb all fit INSIDE the mobile portrait frame with a clear black margin. The four and only four clear square transit ports anchored to the rail are bigger hubs with antennae and gold beacon lights, spaced distinctly around the visible ring. Its nearer titanium arc passes in front of the sphere, far side properly hidden behind the solid planet for dimensional depth. It is an enormous built railway ringing the atmosphere, no Saturn dust, no orbit traces. Strong portrait diagonal from lower left to upper right, detailed grey-blue clouds, a day/night terminator, identifiable whole round globe, amber city threads and few small freight craft. The ring and globe centered vertically, composition clean yet enormous. Deliver the highest available native-detail 9:19.5 vertical movie poster frame, ideally 2160 × 4680 if supported; keep the framing as a true portrait shot from the beginning. No typography.",
+          "outputFile": "exec-b0bef957-995e-4b02-ae1b-b073ff1bf5e4.png",
+          "outputSha256": "21eb277048c88f5b253ca8cd42e09451f9eb0b3a88c692ea1de387cd2c50e23f"
+        },
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "exec-b0bef957-995e-4b02-ae1b-b073ff1bf5e4.png"
+          ],
+          "prompt": "Use case: precise-object-edit. Make only one tiny cleanup to this final approved tall hard-SF shot. There are five station buildings. ERASE ONLY the unwanted SMALL intermediate building that sits ON THE NARROW curved metallic rail at the far LEFT edge around 8 percent of picture width from the left and 60 percent of picture height from the top (just left of the planet's lower-left flank, between a half-hidden station and the large bottom station). Replace that small junction with the slim simple uninterrupted metal rail, smoothly connected to the adjacent curved track above and below, no building, no tower or lights peaking up there. Keep the four other larger hubs including their positions: upper right, near the upper-left edge of the planet where one hub emerges from behind the planet, near-side middle right across the planet, and the large bottom left. All four of these are wanted. Keep the same portrait canvas, exact same composition, planet, lighting, black margin, textures, scale, camera angle, native detail and all unaffected pixels. A single still with four distinct stations.",
+          "outputFile": "exec-8551ec53-5fbc-4f6e-83fe-1388dcc4cfec.png"
+        }
+      ],
+      "stationCenters": {
+        "coordinateSpace": "Fraction of the complete image measured from the top left",
+        "htp": {
+          "x": 0.197,
+          "y": 0.328
+        },
+        "tradego": {
+          "x": 0.799,
+          "y": 0.151
+        },
+        "luxrwa": {
+          "x": 0.724,
+          "y": 0.418
+        },
+        "timelock": {
+          "x": 0.128,
+          "y": 0.736
+        }
+      },
+      "variants": [
+        {
+          "path": "public/orbit/ring-portrait-720.webp",
+          "width": 720,
+          "height": 1299,
+          "bytes": 89278,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/ring-portrait-full.webp",
+          "width": 934,
+          "height": 1685,
+          "bytes": 193458,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/ring-portrait-fallback.jpg",
+        "width": 720,
+        "height": 1299,
+        "bytes": 120715,
+        "sha256": "8231040bca7ceef43ca20a73c6162aefef3251941fb7074da8abf16fdec19764"
+      }
+    },
+    {
+      "key": "htp-port",
+      "source": "design/orbit/htp-port.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "d011af6afef7bdedb63332f652c155907a38036d1efd6450de7a74e2385e0b97",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbital-ring-camera-study.png"
+          ],
+          "prompt": "Use case: stylized-concept. Exterior chapter still, HTP exchange port. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 is this exact location and Image 2 calibrates the hull materials. Move the camera to a commanding three-quarter view of the HTP station, a single identifiable MARKET/EXCHANGE tower astride the narrow orbital ring. The tower has a horizontally layered horseshoe / circular trading-floor collar of amber windows around its waist and two disciplined vertical spires above it; glimpses of trading decks within the band of glass. Outside: a few tiny passenger ferries on final approach. The continuous orbital rail runs past the tower and bends toward the grey-blue planet's horizon in the distance. Frame the round tower and connecting grown-up utility architecture with an open silhouette center-right; asymmetrical scale, real titanium microroughness, clear beautiful blue daylight on one flank, amber on the other. Mood a sober global exchange at closing hour, no words. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-4dd97f1c-1753-41d7-832b-052c50172ae3.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/htp-port-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 34304,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/htp-port-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 114976,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/htp-port-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 311890,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/htp-port-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 65488,
+        "sha256": "46d28b2d7d8a8267f8f1d60346c5ec0e7837cd15ff276ad09c14ec0bb58530d4"
+      }
+    },
+    {
+      "key": "htp-room",
+      "source": "design/orbit/htp-room.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "7cc8248266302ee769534892af8ee0d36068110d36474a1556b6c28472aa1274",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-camera-study.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Interior chapter still, HTP trading chamber. Transform the supplied ring station into a single new interior production still from this same inhabited physical world. Respect the reference's fine-scale functional hard-science-fiction design, powder-coated structural ribs, matte gray titanium, warm gold working lights, and cool reflected daylight. Cinematographic physical miniature realism, monumental geometry, grounded scale, readable layers from foreground to distant background, shadow and light falloff, superb material detail. Use tiny human figures for scale, predominantly visible from behind. Single full-bleed photographic frame without a montage, dividing line, caption, readable text, numbers, logo, or watermark. No UI graphics overlaid on the photograph, no toy-like materials or saturated neon.\nImage 1's lower-right warehouse provides a sober design language and scale; transform it into a visually DISTINCT vast circular securities exchange hall inside the station shown in Image 2, viewed from a high angled gallery looking across multiple terraced arcs of occupied exchange desks. Thousands of soft tiny glowing actuators at consoles, individual clerks visible, pale cool market instrument walls display deliberately non-alphanumeric abstract lines and tiny warm/cool points like data in motion; no legible glyphs. Dramatically layered circular mezzanines lead to an illuminated central quotation canopy; a band of pressure windows admits blue reflected planet light. Highlights are amber with dark slate wearable material, no neon; serious, busy and monumental, exceptionally intricate without pictorial clutter. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-fc083b81-eaac-4858-bc4a-7de8ef8f32e4.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/htp-room-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 66728,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/htp-room-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 221472,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/htp-room-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 596040,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/htp-room-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 108027,
+        "sha256": "79f2483a596683420770acfdde251516d2a2ccc6aa33dad62776e3c0cc54f5ac"
+      }
+    },
+    {
+      "key": "tradego-port",
+      "source": "design/orbit/tradego-port.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "291af653e56e3b089e93207dce524e54ee7d2dcecbfd8337a9c2c79af7b3cd48",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbital-ring-camera-study.png"
+          ],
+          "prompt": "Use case: stylized-concept. Exterior chapter still, TradeGo freight spaceport. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 is the master orbital ring, Image 2 supplies dock-surface design. Close exterior 3/4 overhead view into a long ORBITAL CONTAINER TERMINAL built into the ring. A huge unwinged modular freight vessel moored parallel to the rim with stacks of discrete cargo pods, recognizable rectangular intermodal containers in desaturated oxide, slate and off-white, articulated lattice cargo cranes on rails, one small lifting spreader transferring a sealed container above the wharf. The ship feels massive against many much smaller station windows and work lights. Cut shadows run across the matte worn deck. The ring sweeps out in the distance with a planet cloud field below. Balanced asymmetric silhouette, purposeful negative space, point lights for scale. Capture the delightful precision and quiet activity of a working interstellar port. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-caa3b00c-3c0c-4c67-93ee-c32707a8e104.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/tradego-port-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 50094,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/tradego-port-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 165434,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/tradego-port-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 440228,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/tradego-port-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 86976,
+        "sha256": "3fef3899d71d7cf87ed033d39016d4badacdc4fbe69cb93212de1eb357277adf"
+      }
+    },
+    {
+      "key": "tradego-room",
+      "source": "design/orbit/tradego-room.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "65b5b144b5dd77569bb81da0ddcd1dedc58d6fc6e38844be3167ad1ec42136c5",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-camera-study.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Interior chapter still, TradeGo bill-of-lading verification cabin. Transform the supplied ring station into a single new interior production still from this same inhabited physical world. Respect the reference's fine-scale functional hard-science-fiction design, powder-coated structural ribs, matte gray titanium, warm gold working lights, and cool reflected daylight. Cinematographic physical miniature realism, monumental geometry, grounded scale, readable layers from foreground to distant background, shadow and light falloff, superb material detail. Use tiny human figures for scale, predominantly visible from behind. Single full-bleed photographic frame without a montage, dividing line, caption, readable text, numbers, logo, or watermark. No UI graphics overlaid on the photograph, no toy-like materials or saturated neon.\nImage 1 gives the operational dock language, Image 2 places the cabin on this orbital freight station. Stand inside a compact believable high observation cabin with thick angled glazing, looking diagonally DOWN THROUGH the picture windows across a colossal container ship berthed fully outside. Close in lower foreground a clerk's real working document-check desk with one substantial metal bill-of-lading folio, matte electronic signing slate showing an abstract seal and geometric cargo silhouettes (absolutely no visible words), and a practical scanner receiving a manifest wafer. A pair of small logistics operators handling clearance stand by the second workstation. Outside through the glass long cranes and container stacks unmistakably signal a port. Use a dark foreground-left, cooler ship detail under natural light mid-frame, a few warm low lamps connecting these layers. Enclosed human-scale administrative cabin in a massive world; clear depth of field showing ship and material detail. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-c68c00c8-53fe-44af-a14b-a4df1e635ace.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/tradego-room-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 44936,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/tradego-room-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 141884,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/tradego-room-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 362152,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/tradego-room-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 79703,
+        "sha256": "2d4c427dd9b80031ec87bdd3d3232458dfbd1fec697612b1694c82faba69ea1a"
+      }
+    },
+    {
+      "key": "luxrwa-port",
+      "source": "design/orbit/luxrwa-port.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "9eaf200c9b621a5d06bba7c4b6498dba9d7541e8e903ea71deb4c308d6aee67d",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-camera-study.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Exterior chapter still, LuxRWA art and artifact custody port. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nTransform the LOWER LEFT scene of Image 1 into its own fully resolved uninterrupted widescreen photograph, following the same eye-level approach along a covered dock. Image 2 shows the station is on the narrow built rail of the orbital ring. An imposing stepped vault facade of sand-blasted titanium armor, deeply recessed warm bay, careful lift machinery and a small white pressurized courier docking boat with amber cabin windows. A sealed museum object on a transfer pallet, tiny suited dock crew on a controlled walkway and stacked custody cradles give purpose and scale. Lead the eye from shadowed foreground catwalk lower left into the bright physical vault loading opening around center; to the right a breathtaking shadowed blue-gray planet with bright thin atmosphere and the tapering ring. Warm raking sun, physically plausible low light in recesses, measured museum security. Subject of this shot is the EXTERIOR dock, with space visible. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-940421cc-3b93-4a0a-9ca8-7e4d2679779e.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/luxrwa-port-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 47268,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/luxrwa-port-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 151446,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/luxrwa-port-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 401562,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/luxrwa-port-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 85633,
+        "sha256": "f430cb956aeb0a90ef6eb5d237dd4f4803b595b882b1c69c2d9c77e43e0eb236"
+      }
+    },
+    {
+      "key": "luxrwa-room",
+      "source": "design/orbit/luxrwa-room.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "27254666799d37d2760800d6ed49e074029afd884113103c1d533896be159dbc",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-camera-study.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Interior chapter still, LuxRWA physical-asset custody and authentication vault. Transform the supplied ring station into a single new interior production still from this same inhabited physical world. Respect the reference's fine-scale functional hard-science-fiction design, powder-coated structural ribs, matte gray titanium, warm gold working lights, and cool reflected daylight. Cinematographic physical miniature realism, monumental geometry, grounded scale, readable layers from foreground to distant background, shadow and light falloff, superb material detail. Use tiny human figures for scale, predominantly visible from behind. Single full-bleed photographic frame without a montage, dividing line, caption, readable text, numbers, logo, or watermark. No UI graphics overlaid on the photograph, no toy-like materials or saturated neon.\nRephotograph the LOWER RIGHT reference view in Image 1 as one full standalone widescreen photograph. Tall enclosed orbital collections hall with a vaulted deep-steel skylight, daylight shafts, long overhead gantry bridge crossing the upper third, a suspended specimen crate. Behind the broad floor a genuinely immense articulated fossil skeleton, a historically weathered monumental carved stone head on the right, a bronze armillary sphere on left and a raw dark meteorite on a plinth. Each object sits on distinct engineering-grade authentication and conservation stations with subtle directional practical lamps, naturally weighted, with actual clearance around it. Small distant groups of technicians give true museum-scale proportion. Frame low from one side with a dark foreground railing leading toward the central floor. Match the sober silver, tungsten and dust-mote light of the original; distinguish this as a working archive in a space station. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-75416c5d-671e-4cbc-b457-f99a7bbd3c46.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/luxrwa-room-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 54692,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/luxrwa-room-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 182504,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/luxrwa-room-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 478032,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/luxrwa-room-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 95248,
+        "sha256": "a834f0d7d700501de1bbd0bb814d8d2ca587a94b0ae4b41ffc5482f9a3d74561"
+      }
+    },
+    {
+      "key": "timelock-port",
+      "source": "design/orbit/timelock-port.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "b62f8851603cd6014ef766c19acb1b276ab54fa884fdc862a7e2ea77d63db457",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-panorama.png",
+            "design/orbital-ring-camera-study.png"
+          ],
+          "prompt": "Use case: stylized-concept. Exterior chapter still, Timelock controlled entry port. Transform the supplied orbital ring into a new single production still from another camera. Exact same physical world: inhabited blue-gray storm planet in black space, muted icy sky reflection, dark worn titanium / pale ceramic armor, heavy ribbed structural framing, hundreds of small amber rectangles at human scale, practical tungsten dock lights, restrained gold navigation beacons. Photorealistic high-end hard-SF large-format cinematography, precise physical miniatures, visibly matte materials, crisp edges retaining fine texture and rich shadow detail, credible engineering, astonishing scale and depth. Restrained color, a clear dramatic silhouette and one strong visual idea. Single continuous photographic frame, edge-to-edge; no montage, borders, captions, readable letters or numbers, logos or watermark. No graphic overlay. No lasers, neon, fantasy architecture or giant neon rings.\nImage 1 is the orbital ring, Image 2 establishes scale and materials. Show an EXTERIOR oblique view down a remarkable dock canal built into the ring, three to four large nested physical segmented bulkhead gate frames in succession with real locking teeth, interlock pistons, heavy buffer sections and a small courier approaching the first berth. One outer frame is open, next is only partly open, innermost is closed. Ascending groups of warm-gold practical berth indicators illuminate successively along one side while the rear stages are visibly dim, quietly communicating timed clearance using architecture. Include planet limb and sparse stars to one side to unambiguously locate it outside on the ring, and let the camera see down the depth between gates. Dramatic tapering perspective and a few watch points as scale cues, believable grey plates under a raking key light. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-a84f6207-abe6-472d-9046-aa6e8d768c40.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/timelock-port-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 49092,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/timelock-port-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 162888,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/timelock-port-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 427272,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/timelock-port-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 86656,
+        "sha256": "9b703628a1c9d57d4d4735ef8670b4d98ea989c85f6d603cbcc126126758df97"
+      }
+    },
+    {
+      "key": "timelock-room",
+      "source": "design/orbit/timelock-room.png",
+      "nativeWidth": 2172,
+      "nativeHeight": 724,
+      "sha256": "aaca4592a0be07bfcf4e53d0ae1aed0528526aaccde424c2f191e1063adca309",
+      "generations": [
+        {
+          "tool": "image_gen.imagegen",
+          "references": [
+            "design/orbital-ring-camera-study.png",
+            "design/orbital-ring-panorama.png"
+          ],
+          "prompt": "Use case: stylized-concept. Interior chapter still, Timelock delayed-command execution control room. Transform the supplied ring station into a single new interior production still from this same inhabited physical world. Respect the reference's fine-scale functional hard-science-fiction design, powder-coated structural ribs, matte gray titanium, warm gold working lights, and cool reflected daylight. Cinematographic physical miniature realism, monumental geometry, grounded scale, readable layers from foreground to distant background, shadow and light falloff, superb material detail. Use tiny human figures for scale, predominantly visible from behind. Single full-bleed photographic frame without a montage, dividing line, caption, readable text, numbers, logo, or watermark. No UI graphics overlaid on the photograph, no toy-like materials or saturated neon.\nImage 1 defines ring station architecture and Image 2 its setting. A sober enclosed flight-operations gallery with four sequentially interlocked steel EXECUTION BULKHEADS visible in deep axial perspective through the pressure glass. Their physical collars are huge rectangular frames, first open, second partially closed, final dark, giving an evident staged clearance sequence. In foreground, operator hands and two distant standing watch engineers beside robust twin-key authorization consoles, a few small warmly glowing status instruments and a fine segmented time-delay indicator with no digits, letters or clock motifs. Center the receding gates more than the consoles so it feels grand, engineered and spatially tangible. Small honest amber lamps and cool overhead working luminaires on matte metal, no abstract data vortex or graphic waterfall. Deliver a highest-native-resolution panoramic 3:1 landscape still, ideally 3840 × 1280 or greater than 2048 pixels wide. This is a cinematic background with its own coherent single composition. The central 60% of the width must also read well as a 16:9 screen crop.",
+          "outputFile": "exec-32abb720-5a4a-4f40-8e7d-128df1025e36.png"
+        }
+      ],
+      "variants": [
+        {
+          "path": "public/orbit/timelock-room-720.webp",
+          "width": 720,
+          "height": 240,
+          "bytes": 45424,
+          "quality": 83
+        },
+        {
+          "path": "public/orbit/timelock-room-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 142416,
+          "quality": 87
+        },
+        {
+          "path": "public/orbit/timelock-room-full.webp",
+          "width": 2172,
+          "height": 724,
+          "bytes": 359182,
+          "quality": 90
+        }
+      ],
+      "fallback": {
+        "path": "public/orbit/timelock-room-fallback.jpg",
+        "width": 960,
+        "height": 320,
+        "bytes": 81845,
+        "sha256": "8c5671f0b1e77fbadc91c24edd5ae3a4f8f3ac288c5708d31ba8dbf300add88f"
+      }
+    }
+  ]
+}

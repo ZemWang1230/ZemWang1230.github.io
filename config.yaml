@@ -1,0 +1,19 @@
+# Scroll travel beyond the pinned first viewport, in viewport heights.
+opening:
+  desktopTravel: 1.35
+  mobileTravel: 0.9
+
+# Physical docking points in the wide and portrait paintings, in percent.
+stations:
+  htp:
+    wide: [33.8, 25.8]
+    portrait: [19.7, 32.8]
+  tradego:
+    wide: [87.9, 33.0]
+    portrait: [79.9, 15.1]
+  luxrwa:
+    wide: [63.8, 61.7]
+    portrait: [72.4, 41.8]
+  timelock:
+    wide: [10.3, 43.8]
+    portrait: [12.8, 73.6]

@@ -31,7 +31,8 @@ export function ScrollToTop({
       aria-label="Scroll to top"
       tabIndex={visible ? 0 : -1}
       onClick={() => {
-        targetRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        targetRef.current?.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
       }}
     >
       <SiteIcon icon={icons.scrollTop} size={22} />

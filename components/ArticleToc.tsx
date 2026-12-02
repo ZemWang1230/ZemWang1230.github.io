@@ -37,27 +37,37 @@ export function ArticleToc({ headings }: { headings: ArticleHeading[] }) {
 
   if (headings.length === 0) return null;
 
-  function jumpTo(id: string) {
-    if (!headings.some((heading) => heading.id === id)) return;
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setActiveId(id);
-  }
-
-  return (
-    <nav className="article-toc" aria-label="On this page">
-      <p className="article-toc-label">On this page</p>
-      <ol>
-        {headings.map((heading) => (
-          <li
-            key={heading.id}
-            className={`is-h${heading.level}${activeId === heading.id ? " is-active" : ""}`}
+  const list = (
+    <ol>
+      {headings.map((heading) => (
+        <li
+          key={heading.id}
+          className={`is-h${heading.level}${activeId === heading.id ? " is-active" : ""}`}
+        >
+          <a
+            href={`#${encodeURIComponent(heading.id)}`}
+            onClick={(event) => {
+              event.currentTarget.closest("details")?.removeAttribute("open");
+              setActiveId(heading.id);
+            }}
+            aria-current={activeId === heading.id ? "location" : undefined}
           >
-            <button type="button" onClick={() => jumpTo(heading.id)}>
-              {heading.text}
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+  return (
+    <>
+      <nav className="article-toc" aria-label="On this page">
+        <p className="article-toc-label">On this page</p>
+        {list}
+      </nav>
+      <details className="mobile-toc">
+        <summary>On this page</summary>
+        <nav aria-label="Article sections">{list}</nav>
+      </details>
+    </>
   );
 }

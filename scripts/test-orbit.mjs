@@ -1,0 +1,239 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { join } from "node:path";
+import { createInterface } from "node:readline";
+import { chromium, webkit } from "playwright";
+
+const checks = [];
+const engine = process.env.ORBIT_BROWSER === "webkit" ? webkit : chromium;
+
+async function startPreview() {
+  const proc = spawn(
+    process.execPath,
+    [
+      join(process.cwd(), "node_modules/serve/build/main.js"),
+      "out",
+      "--listen",
+      "tcp://127.0.0.1:0",
+      "--no-request-logging",
+      "--no-clipboard",
+    ],
+    { env: { ...process.env, NO_UPDATE_CHECK: "1" }, stdio: ["ignore", "pipe", "inherit"] },
+  );
+  const reader = createInterface({ input: proc.stdout });
+  try {
+    const url = await new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () => reject(new Error("Static preview failed to start within 15s")),
+        15000,
+      );
+      proc.once("error", (err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+      proc.once("exit", (code) => {
+        clearTimeout(timer);
+        reject(new Error("Static preview exited: " + code));
+      });
+      reader.on("line", (line) => {
+        const match = /Accepting connections.*?:(\d+)\b/.exec(line);
+        if (match) {
+          clearTimeout(timer);
+          resolve("http://127.0.0.1:" + match[1]);
+        }
+      });
+    });
+    return { url, proc };
+  } catch (error) {
+    proc.kill();
+    throw error;
+  } finally {
+    reader.close();
+  }
+}
+
+const server = process.env.ORBIT_TEST_URL ? null : await startPreview();
+const baseURL = process.env.ORBIT_TEST_URL || server.url;
+let browser;
+try {
+  browser = await engine.launch(engine === chromium ? { channel: "chromium" } : {});
+  for (const width of [1440, 390, 320]) {
+    const phone = width < 701;
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width, height: phone ? 844 : 900 },
+      isMobile: phone,
+      hasTouch: phone,
+      colorScheme: "light",
+      reducedMotion: "no-preference",
+    });
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      const requests = [],
+        errors = [];
+      page.on("request", (r) => requests.push(r.url()));
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto("/", { waitUntil: "networkidle" });
+      await page.getByRole("heading", { name: "Zem Wang", exact: true }).waitFor();
+      assert.equal(await page.locator(".station-stop").count(), 4);
+      assert.equal(
+        await page.locator(".opening-near img").evaluate((i) => i.complete && i.naturalWidth > 0),
+        true,
+      );
+      assert.equal(
+        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("portrait")),
+        phone,
+      );
+      assert.ok(
+        !requests.some((url) => /-room-(720|1280|full)\.webp/.test(url)),
+        "Homepage requested an interior",
+      );
+
+      await page.evaluate(() => {
+        const opening = document.querySelector(".orbit-opening");
+        scrollTo(
+          0,
+          0.8 * (opening.offsetHeight - document.querySelector(".opening-frame").clientHeight),
+        );
+      });
+      await page.waitForFunction(() => {
+        const frame = document.querySelector(".opening-frame");
+        return (
+          Number(frame.style.getPropertyValue("--near-alpha")) < 0.35 &&
+          document.querySelector(".opening-wide img")?.naturalWidth > 0
+        );
+      });
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.waitForFunction(
+        () => document.querySelector(".opening-frame").style.getPropertyValue("--near-alpha") === "1",
+      );
+
+      const entry = page.getByRole("link", { name: "Enter LuxRWA station", exact: true });
+      await entry.scrollIntoViewIfNeeded();
+      const originalY = await page.evaluate(() => scrollY);
+      await entry.click();
+      await page.locator(".interior-ready img").waitFor();
+      assert.ok(page.url().endsWith("/experience/#luxrwa"));
+      await page.getByRole("heading", { name: "LuxRWA", exact: true }).waitFor();
+      assert.ok(
+        !requests.some((url) => /(?:htp|tradego|timelock)-room-/.test(url)),
+        "Unselected station loaded",
+      );
+
+      const switches = page.getByRole("navigation", { name: "Switch station" });
+      await switches.getByRole("link", { name: /TRADEGO/i }).click();
+      await page.getByRole("heading", { name: "TradeGo", exact: true }).waitFor();
+      await page.reload({ waitUntil: "networkidle" });
+      await page.locator(".interior-ready img").waitFor();
+      assert.ok(
+        await page.locator(".interior-ready img").evaluate((i) => i.currentSrc.includes("tradego-room")),
+      );
+      await page.goBack();
+      await page.waitForURL(/\/#project-luxrwa$/);
+      await page.waitForFunction((y) => Math.abs(scrollY - y) < 12, originalY);
+      assert.equal(
+        await page
+          .locator("#project-luxrwa .station-entry")
+          .evaluate((a) => document.activeElement === a),
+        true,
+      );
+
+      await page.goto("/experience/#unrecognised");
+      await page.waitForURL(/\/experience\/$/);
+      const map = page.getByRole("navigation", { name: "Choose a station" });
+      const markers = await map.locator("a").evaluateAll((anchors) =>
+        anchors.map((a) => {
+          const r = a.getBoundingClientRect();
+          return [r.left, r.top, r.right, r.bottom];
+        }),
+      );
+      assert.equal(markers.length, 4);
+      for (let i = 0; i < markers.length; i++) {
+        const a = markers[i];
+        assert.ok(
+          a[0] >= 0 && a[2] <= width + 1 && a[3] - a[1] >= 44,
+          "Clipped or small station target",
+        );
+        for (const b of markers.slice(i + 1)) {
+          assert.ok(
+            a[0] >= b[2] || b[0] >= a[2] || a[1] >= b[3] || b[1] >= a[3],
+            "Overlapping station targets",
+          );
+        }
+      }
+      const lux = map.getByRole("link", { name: "Enter LuxRWA", exact: true });
+      await page.route("**/orbit/luxrwa-room-*.webp", (r) => r.abort());
+      await lux.focus();
+      await lux.press("Enter");
+      await page.getByText("Station image unavailable.").waitFor();
+      await page.unroute("**/orbit/luxrwa-room-*.webp");
+      await page.getByRole("button", { name: "Retry image" }).click();
+      await page.locator(".interior-ready img").waitFor();
+      await switches.getByRole("link", { name: /TRADEGO/i }).click();
+      await switches.getByRole("link", { name: /TIMELOCK/i }).click();
+      await page.waitForFunction(() =>
+        document.querySelector(".interior-ready img")?.currentSrc.includes("timelock-room"),
+      );
+      await page.getByRole("link", { name: "Star map", exact: true }).click();
+      assert.equal(await page.evaluate(() => document.activeElement?.dataset.station), "timelock");
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/", { waitUntil: "networkidle" });
+      assert.equal(
+        await page.locator(".opening-frame").evaluate((el) => getComputedStyle(el).position),
+        "relative",
+      );
+      assert.ok(
+        await page.locator(".opening-near img").evaluate((i) => i.currentSrc.includes("/orbit/ring")),
+      );
+      requests.length = 0;
+      await page.goto("/articles/erc-4626/#" + encodeURIComponent("滑点问题"), {
+        waitUntil: "networkidle",
+      });
+      const anchor = page.locator('[id="滑点问题"]');
+      const box = await anchor.boundingBox();
+      assert.ok(box && box.y >= 0 && box.y < 240, "Article deep link missed heading");
+      assert.ok(!requests.some((url) => url.includes("/orbit/")), "Reading route requested scene art");
+      const colors = () =>
+        page
+          .locator(".article-body")
+          .evaluate((el) => [
+            getComputedStyle(el).color,
+            getComputedStyle(el).getPropertyValue("--shiki-token-keyword"),
+          ]);
+      const light = await colors();
+      await page.emulateMedia({ colorScheme: "dark" });
+      const dark = await colors();
+      assert.notDeepEqual(light, dark);
+      await page.emulateMedia({ colorScheme: "light" });
+      assert.deepEqual(await colors(), light);
+      await page.getByRole("button", { name: "Search", exact: true }).click();
+      await page.getByRole("combobox").fill("Solidity");
+      await page.locator(".search-group a").first().waitFor();
+      await page.getByRole("combobox").press("Escape");
+      assert.deepEqual(errors, [], "Browser runtime error");
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        "Horizontal overflow",
+      );
+      checks.push(width + "px");
+    } finally {
+      await context.close();
+    }
+  }
+  console.log(
+    engine.name() +
+      " passed at " +
+      checks.join(", ") +
+      ": opening, station history, changes, errors, focus, reduced motion, search and reading.",
+  );
+} finally {
+  await browser?.close();
+  if (server && server.proc.exitCode === null) {
+    const stopped = once(server.proc, "exit");
+    server.proc.kill();
+    await stopped;
+  }
+}

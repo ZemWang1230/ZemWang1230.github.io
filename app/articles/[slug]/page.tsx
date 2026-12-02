@@ -38,9 +38,8 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   return (
     <ContentShell
       title={article.title}
-      parent={{ label: "Article", href: "/articles" }}
+      parent={{ label: "Articles", href: "/articles/" }}
     >
-      <ArticleToc headings={article.headings} />
       <article className="article-detail">
         <div className="article-meta">
           {article.date ? (
@@ -69,6 +68,8 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             </span>
           ) : null}
         </div>
+        {article.summary && <p className="article-deck">{article.summary}</p>}
+        <ArticleToc headings={article.headings} />
         <ArticleBody html={article.contentHtml} />
       </article>
     </ContentShell>

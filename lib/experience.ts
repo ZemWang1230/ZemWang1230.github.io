@@ -1,5 +1,3 @@
-export const EXPERIENCE_VIEW = { width: 1200, height: 800 } as const;
-
 export type ExperienceChapter = {
   id: string;
   label: string;
@@ -8,8 +6,6 @@ export type ExperienceChapter = {
   period: string;
   summary: string;
   current: boolean;
-  x: number;
-  y: number;
 };
 
 export type ExperienceProject = {
@@ -19,17 +15,7 @@ export type ExperienceProject = {
   kind: string;
   summary: string;
   href?: string;
-  x: number;
-  y: number;
-};
-
-export type ExperienceHub = {
-  id: string;
-  label: string;
-  title: string;
-  summary: string;
-  x: number;
-  y: number;
+  room: string;
 };
 
 export const chapters: ExperienceChapter[] = [
@@ -42,19 +28,10 @@ export const chapters: ExperienceChapter[] = [
     summary:
       "Focused on the trading and RWA modules — the contracts, and the backend that sits behind them.",
     current: true,
-    x: 400,
-    y: 390,
   },
 ];
 
-export const orbitHub: ExperienceHub = {
-  id: "projects",
-  label: "GALAXY",
-  title: "Galaxy",
-  summary: "The lights that learned to circle.",
-  x: 400,
-  y: 390,
-};
+export const currentRole = chapters.find((chapter) => chapter.current) ?? chapters[0];
 
 export const projects: ExperienceProject[] = [
   {
@@ -64,8 +41,7 @@ export const projects: ExperienceProject[] = [
     kind: "Trading",
     summary:
       "Secondary-market trading for tokenised stocks, funds, bonds, and other real-world assets.",
-    x: 220,
-    y: 230,
+    room: "Trading hall",
   },
   {
     id: "tradego",
@@ -74,8 +50,7 @@ export const projects: ExperienceProject[] = [
     kind: "RWA",
     summary:
       "On-chain lending for trade finance: each borrower has a dedicated pool, with credit NFTs, bill-of-lading collateral, and loan-note NFTs governing limits and repayment, and stablecoins for disbursement and settlement.",
-    x: 600,
-    y: 250,
+    room: "Cargo registry",
   },
   {
     id: "luxrwa",
@@ -85,8 +60,7 @@ export const projects: ExperienceProject[] = [
     summary:
       "On-chain securitization for luxury physical assets: each piece is certified as an ERC-721, then issued as ERC-3643-style share tokens for compliant primary and secondary trading, snapshot dividends, and redemption of the object when one holder owns every share.",
     href: "https://github.com/ZemWang1230/LuxRWA",
-    x: 380,
-    y: 620,
+    room: "Asset vault",
   },
   {
     id: "timelock",
@@ -95,7 +69,6 @@ export const projects: ExperienceProject[] = [
     kind: "Infrastructure",
     summary:
       "A dapp for Compound Timelock and OpenZeppelin TimelockController: queue a call behind a delay, wait until it is ready, then execute or cancel.",
-    x: 200,
-    y: 540,
+    room: "Execution control",
   },
 ];

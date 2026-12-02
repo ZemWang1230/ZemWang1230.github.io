@@ -27,7 +27,7 @@ let indexPromise: Promise<SearchIndex> | null = null;
 
 function loadSearchIndex(): Promise<SearchIndex> {
   if (!indexPromise) {
-    indexPromise = fetch("/search-index.json")
+    indexPromise = fetch("/search-index.json", { signal: AbortSignal.timeout(10000) })
       .then(async (response) => {
         if (!response.ok) throw new Error("unavailable");
         return asSearchIndex(await response.json());
@@ -93,6 +93,7 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeSearch = useCallback(() => {
     setOpen(false);
     buttonRef.current?.focus();
@@ -114,17 +115,24 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
         return;
       }
       event.preventDefault();
-      setOpen((value) => !value);
+      if (open) closeSearch();
+      else setOpen(true);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open, closeSearch]);
 
   useEffect(() => {
     if (!open) return;
     onOpen?.();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeSearch();
+      if (event.key === "Tab" && dialogRef.current) {
+        const targets = dialogRef.current.querySelectorAll<HTMLElement>("input, button, a[href]");
+        const first = targets[0], last = targets[targets.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -212,12 +220,14 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
                 onClick={closeSearch}
               />
               <div
+                ref={dialogRef}
                 id="site-search-dialog"
                 className={`search-panel${visible ? " is-open" : ""}`}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Search the site"
               >
+                <div className="search-bar">
                 <label className="search-field">
                   <SiteIcon icon={icons.search} size={22} />
                   <input
@@ -254,6 +264,10 @@ export function SiteSearch({ onOpen }: { onOpen?: () => void }) {
                     }}
                   />
                 </label>
+                <button className="menu-button" type="button" onClick={closeSearch} aria-label="Close search">
+                  <SiteIcon icon={icons.close} size={18} />
+                </button>
+                </div>
 
                 <div id="site-search-results" className="search-results" role="listbox">
                   {status === "loading" ? (

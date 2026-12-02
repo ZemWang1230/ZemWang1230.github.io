@@ -1,8 +1,13 @@
 import {
   Archive01Icon,
+  ArrowDown02Icon,
+  ArrowLeft02Icon,
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
   ArrowUp02Icon,
   Books01Icon,
   Briefcase01Icon,
+  Cancel01Icon,
   GithubIcon,
   Mail01Icon,
   Menu01Icon,
@@ -28,4 +33,9 @@ export const icons = {
   twitter: NewTwitterIcon,
   telegram: TelegramIcon,
   scrollTop: ArrowUp02Icon,
+  down: ArrowDown02Icon,
+  back: ArrowLeft02Icon,
+  next: ArrowRight02Icon,
+  enter: ArrowUpRight01Icon,
+  close: Cancel01Icon,
 } as const;
