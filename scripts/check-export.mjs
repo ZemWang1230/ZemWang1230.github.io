@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { accessSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import sharp from "sharp";
+import { checkOrbitGeometry } from "./check-orbit-geometry.mjs";
 import { projects } from "../lib/experience.ts";
 import { formatDisplayDate } from "../lib/articles.ts";
 import { articleImagePath, renderMarkdown } from "../lib/markdown.ts";
@@ -81,13 +81,18 @@ for (const key of ["window", "approach", "orbit", "phone-window", "phone-orbit"]
 }
 for (const variant of ["wide", "phone"])
   for (const size of ["720", "full"])
-    accessSync(join(root, "opening", "sky-" + variant + "-" + size + ".webp"));
+    for (const layer of ["sky", "rear"])
+      accessSync(join(root, "opening", layer + "-" + variant + "-" + size + ".webp"));
 for (const name of [
   "window-edge",
   "registered-approach",
   "registered-approach-edge",
   "registered-orbit",
   "registered-phone-orbit",
+  "front-orbit",
+  "front-phone-orbit",
+  "front-approach",
+  "front-approach-edge",
   "phone-window-edge",
 ]) {
   accessSync(join(root, "opening/masks", name + ".png"));
@@ -97,26 +102,9 @@ for (const { id } of projects) {
   for (const suffix of ["720.webp", "full.webp", "fallback.jpg"])
     accessSync(join(root, "opening", id + "-room-phone-" + suffix));
 }
-// In the portrait plate the far-side rail disappears behind the blue limb.
-// These cloud patches on either side used to contain two blunt ends of a truss.
-const portraitMatte = join(root, "opening/masks/registered-phone-orbit.png");
-const { width, height } = await sharp(portraitMatte).metadata();
-for (const [x, y, w, h] of [
-  [0.73, 0.47, 0.07, 0.012],
-  [0.2, 0.469, 0.06, 0.017],
-]) {
-  const alpha = await sharp(portraitMatte)
-    .extract({
-      left: Math.floor(x * width),
-      top: Math.floor(y * height),
-      width: Math.floor(w * width),
-      height: Math.floor(h * height),
-    })
-    .extractChannel("alpha")
-    .raw()
-    .toBuffer();
-  assert.ok(!alpha.some((v) => v > 12), "Rear portrait truss extends onto the near side of the planet");
-}
+await checkOrbitGeometry(root);
+assert.match(home, /\/opening\/phone-window-\d+\.avif\?v=[0-9a-f]{12}/, "Unversioned opening art");
+assert.match(atlas, /\/orbit\/ring-720\.webp\?v=[0-9a-f]{12}/, "Unversioned star map");
 assert.ok(home.includes("/opening/window-"), "Opening artwork missing from initial HTML");
 console.log(
   `Static export verified: ${slugs.length} articles, taxonomy routes, search index and ${projects.length} stations.`,

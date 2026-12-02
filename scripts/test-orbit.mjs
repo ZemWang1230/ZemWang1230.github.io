@@ -6,6 +6,7 @@ import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
 import {
   inspectOpeningFrames,
+  inspectCameraRotation,
   inspectFirstPaint,
   inspectLateComposition,
   inspectControls,
@@ -178,6 +179,18 @@ try {
         .click();
       await map.waitFor();
       await page.getByRole("heading", { name: "Experience", exact: true }).waitFor();
+      const shape = await page.locator(".map-art img").evaluate((img) => {
+        const box = img.getBoundingClientRect(),
+          dot = getComputedStyle(document.querySelector(".beacon"), "::before");
+        return {
+          stretch: box.width / box.height / (img.naturalWidth / img.naturalHeight),
+          roundDot: dot.width === dot.height,
+        };
+      });
+      assert.ok(
+        Math.abs(shape.stretch - 1) < 0.01 && shape.roundDot,
+        "Map art or station dots stretched at " + width,
+      );
       const markers = await map.locator("a").evaluateAll((anchors) =>
         anchors.map((a) => {
           const r = a.getBoundingClientRect();
@@ -199,11 +212,11 @@ try {
         }
       }
       const lux = map.getByRole("link", { name: "Enter LuxRWA", exact: true });
-      await page.route("**/luxrwa-room-*.webp", (r) => r.abort());
+      await page.route("**/luxrwa-room-*.webp*", (r) => r.abort());
       await lux.focus();
       await lux.press("Enter");
       await page.getByText("Station image unavailable.").waitFor();
-      await page.unroute("**/luxrwa-room-*.webp");
+      await page.unroute("**/luxrwa-room-*.webp*");
       await page.getByRole("button", { name: "Retry image" }).click();
       await page.locator(".interior-ready .room-front img").waitFor();
       await switches.getByRole("link", { name: /TRADEGO/i }).click();
@@ -315,6 +328,7 @@ try {
     }
   }
   await inspectOpeningFrames(browser, baseURL);
+  await inspectCameraRotation(browser, baseURL);
   await inspectFirstPaint(browser, baseURL);
   await inspectLateComposition(browser, baseURL);
   await inspectControls(browser, baseURL, engine === chromium);

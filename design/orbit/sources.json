@@ -130,40 +130,120 @@
     },
     {
       "key": "ring",
-      "source": "design/orbital-ring-panorama.png",
+      "source": "design/orbit/ring.png",
       "nativeWidth": 2172,
       "nativeHeight": 724,
-      "sha256": "95c558353cf00a83546241088c12e59f91cb0c8ae1537d6baf7430cda9f4ca75",
-      "origin": "Approved repository panorama reused directly for the landscape orbital map.",
+      "sha256": "48626fbabc2eb3136510762ca8f6d6f2691092192f0cab1bd7bcfba62051eefb",
+      "origin": "Atlas master calibrated from the approved historical panorama; the panorama is retained unchanged as an art reference.",
       "variants": [
         {
           "path": "public/orbit/ring-720.webp",
           "width": 720,
           "height": 240,
-          "bytes": 27320,
-          "quality": 83
+          "bytes": 27288,
+          "quality": 83,
+          "sha256": "7736c0d049b10ab6d21d4e39c93fb93d142d3d513dde21f50037f44200371837"
         },
         {
           "path": "public/orbit/ring-1280.webp",
           "width": 1280,
           "height": 427,
-          "bytes": 94640,
-          "quality": 87
+          "bytes": 94800,
+          "quality": 87,
+          "sha256": "dac1b61b04f589a0ec3cd1cbf23e8708483b82089653a691f4f3adf4a84578e7"
         },
         {
           "path": "public/orbit/ring-full.webp",
           "width": 2172,
           "height": 724,
-          "bytes": 263328,
-          "quality": 90
+          "bytes": 262536,
+          "quality": 90,
+          "sha256": "7fe91b7d8d7fb4c780d796dbe7de3ae0bd6359d089bf4cea6e5324c2e41e2ca8"
         }
       ],
       "fallback": {
         "path": "public/orbit/ring-fallback.jpg",
         "width": 960,
         "height": 320,
-        "bytes": 54675,
-        "sha256": "2f431e275d5c96818dde6178282ec2482e73d703bc5c0f7b8160078ca8ce3f86"
+        "bytes": 54592,
+        "sha256": "8b6244b48754aab69af4c4d8c95624ea81e18e0f17e3ede28962f711103e4c7e"
+      },
+      "stationCenters": {
+        "coordinateSpace": "Fraction of the complete image measured from the top left",
+        "htp": {
+          "x": 0.338,
+          "y": 0.258
+        },
+        "tradego": {
+          "x": 0.878,
+          "y": 0.338
+        },
+        "luxrwa": {
+          "x": 0.637,
+          "y": 0.618
+        },
+        "timelock": {
+          "x": 0.103,
+          "y": 0.436
+        }
+      },
+      "geometryCorrection": {
+        "input": {
+          "revision": "441978a0dd9dcabbf853f63dc2516a97347aca4e",
+          "path": "design/orbital-ring-panorama.png",
+          "sha256": "95c558353cf00a83546241088c12e59f91cb0c8ae1537d6baf7430cda9f4ca75"
+        },
+        "measurement": {
+          "projection": {
+            "center": [
+              1086.951,
+              318.288
+            ],
+            "diameters": [
+              285.958,
+              1880.756
+            ],
+            "minorAxisAngleDegrees": 90.2056
+          },
+          "planet": {
+            "sampleCountBefore": 251,
+            "sampleCountAfter": 253,
+            "axisRatioBefore": 1.01098,
+            "axisRatioAfter": 1.00048,
+            "referenceRadius": 316.831,
+            "center": [
+              1085.574,
+              352.271
+            ],
+            "fullWebpAxisRatio": 1.00073
+          },
+          "visibleRearIntersections": [
+            [
+              819.49,
+              180.28
+            ],
+            [
+              1352.81,
+              182.07
+            ]
+          ],
+          "registrationLandmarks": {
+            "count": 47,
+            "rmsBefore": 3.61,
+            "rmsAfter": 0.17,
+            "maxBefore": 10.38,
+            "maxAfter": 1.02
+          },
+          "independentTrackTextureCheck": {
+            "nativeTexturePoints": 29,
+            "originallySampled": 29,
+            "rmsBefore": 3.64,
+            "rmsAfter": 0.97,
+            "maxBefore": 9.56,
+            "maxAfter": 2.32,
+            "maxRoundTripTrackingErrorPixels": 1.2
+          }
+        }
       }
     },
     {
@@ -171,7 +251,7 @@
       "source": "design/orbit/ring-portrait.png",
       "nativeWidth": 934,
       "nativeHeight": 1685,
-      "sha256": "e7d181ff7fd69a46b1c8717936bf87374036183c548dc7d476b691b89d9125a8",
+      "sha256": "d51169e2d50bc8aae481d06d9cbddc90e546411e329081b114a723f084c4d99f",
       "generations": [
         {
           "tool": "image_gen.imagegen",
@@ -194,16 +274,16 @@
       "stationCenters": {
         "coordinateSpace": "Fraction of the complete image measured from the top left",
         "htp": {
-          "x": 0.197,
-          "y": 0.328
+          "x": 0.081,
+          "y": 0.598
         },
         "tradego": {
           "x": 0.799,
           "y": 0.151
         },
         "luxrwa": {
-          "x": 0.724,
-          "y": 0.418
+          "x": 0.725,
+          "y": 0.419
         },
         "timelock": {
           "x": 0.128,
@@ -215,23 +295,164 @@
           "path": "public/orbit/ring-portrait-720.webp",
           "width": 720,
           "height": 1299,
-          "bytes": 89278,
-          "quality": 83
+          "bytes": 89784,
+          "quality": 83,
+          "sha256": "8d8f6b17aff5a3209542f794c1289cd32db15383af51d1f92859e64198678611"
         },
         {
           "path": "public/orbit/ring-portrait-full.webp",
           "width": 934,
           "height": 1685,
-          "bytes": 193458,
-          "quality": 90
+          "bytes": 194094,
+          "quality": 90,
+          "sha256": "a505e578f5608f486f839a3feae4e6e4f47de41fc19af27097ec00de9a966b43"
         }
       ],
       "fallback": {
         "path": "public/orbit/ring-portrait-fallback.jpg",
         "width": 720,
         "height": 1299,
-        "bytes": 120715,
-        "sha256": "8231040bca7ceef43ca20a73c6162aefef3251941fb7074da8abf16fdec19764"
+        "bytes": 120373,
+        "sha256": "cd4e7d6cd1624c187a8b4fc0477db6fda0d054a79db22b9c4b5c7c138f9eb8e0"
+      },
+      "geometryCorrection": {
+        "input": {
+          "revision": "441978a0dd9dcabbf853f63dc2516a97347aca4e",
+          "path": "design/orbit/ring-portrait.png",
+          "sha256": "e7d181ff7fd69a46b1c8717936bf87374036183c548dc7d476b691b89d9125a8"
+        },
+        "measurement": {
+          "planet": {
+            "sampleCountBefore": 255,
+            "sampleCountAfter": 256,
+            "axisRatioBefore": 1.02443,
+            "axisRatioAfter": 1.00033,
+            "fullWebpAxisRatio": 1.0004,
+            "referenceRadius": 348.2,
+            "center": [
+              476.425,
+              782.205
+            ]
+          },
+          "wholeImageGeometry": {
+            "insideDiskTransform": [
+              [
+                0.990875,
+                -0.0078971
+              ],
+              [
+                -0.0078971,
+                1.009125
+              ]
+            ],
+            "taper": "Inverse affine at full strength through the atmospheric rim plus 8 pixels. Over the next 95 native pixels a quintic smoothstep with zero first and second derivatives at both ends reduces displacement to zero. Every other pixel is retained from the source plate.",
+            "tangentDirectionsTested": 90,
+            "maxTangentChangeDegrees": 5.2081,
+            "maxDifferenceOfTangentChangeBetweenAdjacentPixelsDegrees": 0.176,
+            "directImageCheckAtOriginalTurns": {
+              "timelockIncoming": {
+                "boundsIn720Webp": [
+                  20,
+                  865,
+                  67,
+                  937
+                ],
+                "nativePixelCount": 5673,
+                "exactlyOriginalFraction": 1.0,
+                "maxChannelDifference": 0
+              },
+              "timelockOutgoing": {
+                "boundsIn720Webp": [
+                  114,
+                  901,
+                  175,
+                  944
+                ],
+                "nativePixelCount": 4424,
+                "exactlyOriginalFraction": 1.0,
+                "maxChannelDifference": 0
+              },
+              "tradegoIncoming": {
+                "boundsIn720Webp": [
+                  516,
+                  193,
+                  545,
+                  222
+                ],
+                "nativePixelCount": 1444,
+                "exactlyOriginalFraction": 1.0,
+                "maxChannelDifference": 0
+              },
+              "tradegoOutgoing": {
+                "boundsIn720Webp": [
+                  597,
+                  194,
+                  658,
+                  268
+                ],
+                "nativePixelCount": 7680,
+                "exactlyOriginalFraction": 1.0,
+                "maxChannelDifference": 0
+              }
+            },
+            "comparison": "design/orbit/geometry/portrait-turns.jpg",
+            "decoded720EdgeCheck": {
+              "baseline": "Same source art with corrected HTP occupancy, before the bounded globe adjustment, encoded at the original 720 WebP settings.",
+              "method": "In both decoded 720 WebPs, sample all coherent high-contrast painted boundaries in a continuous corridor along the exposed track, excluding opaque station bodies and the rear arc behind the globe. Use the local structure tensor to measure edge orientations. Compare corresponding source and final pixels through the known inverse image mapping.",
+              "edgePixelCount": 24080,
+              "medianAbsoluteTangentDifferenceDegrees": 0.482,
+              "p95AbsoluteTangentDifferenceDegrees": 2.558,
+              "p99AbsoluteTangentDifferenceDegrees": 3.305
+            }
+          },
+          "localPatch": {
+            "skyAffine": [
+              [
+                1.00033,
+                -0.000502,
+                0.011237
+              ],
+              [
+                0.000502,
+                1.00033,
+                -0.495325
+              ]
+            ],
+            "matchingFeatures": 268,
+            "cleanSky": {
+              "sourceCrop": [
+                38,
+                383,
+                352,
+                352
+              ],
+              "registeredInput": "design/orbit/geometry/portrait-limb-plate.png",
+              "sha256": "bee27c4b76a0ba88d494746e632e8dd4b5796806d0a3eb6569f4d13acf7db421",
+              "tool": "image_gen.imagegen",
+              "outputFile": "exec-c5e6e860-d58c-4efd-9c78-b419a162ff11.png",
+              "outputSha256": "d8f8090171a855ef2a23035dd704c585cd65881ef3a02839387911b15f1be6f0",
+              "outputPixels": [
+                1254,
+                1254
+              ],
+              "sampling": "Area downsampling to 352 by 352 before landmark registration. Only the original floating station silhouette and a feathered margin were taken from this plate.",
+              "prompt": "Use case: precise-object-edit. Image 1 is the edit target, a square native-resolution crop of a photorealistic orbital atlas. Remove the entire lone man-made station with its antennae, orange beacon, lights, platforms and hardware floating against the upper-left edge of the planet, near the middle of this crop. Restore the natural dark blue-black star field and subtle atmospheric airglow behind it. The bright white-blue planetary limb should read as one clean circular arc continuous between the two unaffected endpoints, smoothly shading outward into black; retain exact placement, section of sphere, cloud detail, white lighting, native film grain and scale. Preserve edge-to-edge original composition, the tiny distant craft at upper right, the existing sparse stars, grading and unaffected pixels. No other construction, station, orbital track, cloud in space, artificial lines, text, graphics or watermark. Please retain the square frame."
+            },
+            "connectedStation": {
+              "path": "design/orbit/geometry/portrait-htp-rail.png",
+              "sha256": "1e3d8bbe082356bdaaf27692d841cba4082ab3defa5eef76ba17839c2b152c0d",
+              "fromOutput": "exec-b0bef957-995e-4b02-ae1b-b073ff1bf5e4.png",
+              "sourceSha256": "21eb277048c88f5b253ca8cd42e09451f9eb0b3a88c692ea1de387cd2c50e23f",
+              "sourceCrop": [
+                10,
+                916,
+                145,
+                192
+              ],
+              "integration": "Restore the original far-side truss, antenna and dock from the first edit source. Blend its border across 18 native pixels into the same photographed rail before mapping the ring geometry."
+            }
+          }
+        }
       }
     },
     {
@@ -239,7 +460,7 @@
       "source": "design/orbit/htp-port.png",
       "nativeWidth": 2172,
       "nativeHeight": 724,
-      "sha256": "d011af6afef7bdedb63332f652c155907a38036d1efd6450de7a74e2385e0b97",
+      "sha256": "07d19d4638a20b7bfaaaae93a623c523a01c1d74167ae5aea39bf6ac8472084b",
       "generations": [
         {
           "tool": "image_gen.imagegen",
@@ -256,30 +477,54 @@
           "path": "public/orbit/htp-port-720.webp",
           "width": 720,
           "height": 240,
-          "bytes": 34304,
-          "quality": 83
+          "bytes": 34292,
+          "quality": 83,
+          "sha256": "691b02f277f0fdff207f10e52313b869a20347076164accf886e0d26722d84d1"
         },
         {
           "path": "public/orbit/htp-port-1280.webp",
           "width": 1280,
           "height": 427,
-          "bytes": 114976,
-          "quality": 87
+          "bytes": 114980,
+          "quality": 87,
+          "sha256": "2b0a414e4f48388ddda09e6a49dcce54516c244f12fdb3162428d2052b8da337"
         },
         {
           "path": "public/orbit/htp-port-full.webp",
           "width": 2172,
           "height": 724,
-          "bytes": 311890,
-          "quality": 90
+          "bytes": 311836,
+          "quality": 90,
+          "sha256": "d417625a153e5b3775550bdbf9710ac359b3a6233d4743d71d361d1553b0c863"
         }
       ],
       "fallback": {
         "path": "public/orbit/htp-port-fallback.jpg",
         "width": 960,
         "height": 320,
-        "bytes": 65488,
-        "sha256": "46d28b2d7d8a8267f8f1d60346c5ec0e7837cd15ff276ad09c14ec0bb58530d4"
+        "bytes": 65370,
+        "sha256": "2b5044c16be6e682617423043470c5064dd98994610e3b131dee21b2fee01f0a"
+      },
+      "geometryCorrection": {
+        "input": {
+          "revision": "441978a0dd9dcabbf853f63dc2516a97347aca4e",
+          "path": "design/orbit/htp-port.png",
+          "sha256": "d011af6afef7bdedb63332f652c155907a38036d1efd6450de7a74e2385e0b97"
+        },
+        "measurement": {
+          "landmarks": 27,
+          "observedVerticalRmsBefore": 2.85,
+          "observedVerticalRmsAfter": 0.02,
+          "observedVerticalMaxBefore": 6.02,
+          "observedVerticalMaxAfter": 0.06,
+          "reference": {
+            "left": 645,
+            "right": 2055.5,
+            "rightY": 307.48027,
+            "axisRisePerPixel": -0.060148,
+            "sqrtCoefficient": 0.077355
+          }
+        }
       }
     },
     {
@@ -618,5 +863,24 @@
         "sha256": "8c5671f0b1e77fbadc91c24edd5ae3a4f8f3ac288c5708d31ba8dbf300add88f"
       }
     }
-  ]
+  ],
+  "geometryReview": {
+    "comparison": "design/orbit/geometry/atlas-review.jpg",
+    "units": "Native image pixels, origin at the top left. The minor-axis angle is measured clockwise from the positive x-axis.",
+    "mapMethod": "The landscape uses an orthogonal-distance ellipse for the complete track roof and the two hidden rear contacts at the circular limb. The portrait preserves the native photographed returns and track tangents, applying only a bounded affine correction to the planet disk, atmosphere and overlapping pixels. In both frames, the far rail disappears behind the globe and the near rail passes in front.",
+    "registrationResiduals": "For the wide map the roof registration residuals use visible control marks. The independent track check uses different roof textures and follows them with forward/backward optical flow between the historical source and the delivered full WebP, with a round-trip threshold of 1.2 native pixels. The portrait is checked pixel for pixel at both ends and with a dense orientation comparison along the complete visible rail.",
+    "planetMethod": "Fit an ellipse to the strongest atmospheric transition along unobstructed rays, excluding foreground stations and contact bands. Ratio is the longer apparent diameter divided by the shorter.",
+    "portMethod": "For HTP the remote roof follows y = rightY + axisRisePerPixel * (x - right) ± sqrtCoefficient * sqrt((right - x) * (x - left)). The near observation lounge masks the return track. The local adjustment is confined to the distant rail and surrounding texture.",
+    "unchangedInspections": {
+      "tradego-port": "Foreshortened through rail crosses the frame behind the cargo crane. The separate freighter has an engineered bow and stern.",
+      "luxrwa-port": "The receding segmented rail continues beyond the right frame boundary. The near vault doorway is a chamfered aperture.",
+      "timelock-port": "The receding gate openings and locking teeth are intentionally polygonal. The visible exterior ring continues off the right edge.",
+      "desktopAndPortraitRooms": {
+        "htp": "Suspended circular exchange and concentric floor aisles are seen in perspective, with a central column and floors at distinct heights.",
+        "tradego": "The inclined window frames and cargo crane occlude the dock and long cargo vessel in depth.",
+        "luxrwa": "The armillary and freestanding tilted ring sculpture keep their projected elliptical rims; the skeletal tail passes in front of the sculpture.",
+        "timelock": "Successive chamfered bulkheads share the floor perspective and retain their designed corners."
+      }
+    }
+  }
 }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { checkMovingOcclusion } from "./check-orbit-geometry.mjs";
 
 const idleFrame = (page) =>
   page.evaluate(
@@ -123,7 +124,7 @@ export async function inspectStationHandoffs(page) {
 
   let release;
   const gate = new Promise((resolve) => (release = resolve));
-  await page.route("**/tradego-room-*.webp", async (route) => {
+  await page.route("**/tradego-room-*.webp*", async (route) => {
     await gate;
     await route.continue().catch(() => {});
   });
@@ -144,7 +145,7 @@ export async function inspectStationHandoffs(page) {
     );
   } finally {
     release();
-    await page.unroute("**/tradego-room-*.webp");
+    await page.unroute("**/tradego-room-*.webp*");
   }
   await idleFrame(page);
   assert.ok(page.url().endsWith("#htp"));
@@ -343,6 +344,7 @@ export async function inspectOpeningFrames(browser, baseURL) {
         registered.distance < 2 && registered.separated && registered.sky,
         "Unregistered hull or duplicated planetary background: " + JSON.stringify(registered),
       );
+      await checkMovingOcclusion(page, seek);
       await seek(0.9);
       const limbError = await page.locator(".opening-frame").evaluate((frame) => {
         const sky = frame.querySelector(".opening-environment").getBoundingClientRect();
@@ -391,20 +393,20 @@ export async function inspectFirstPaint(browser, baseURL) {
       await hydration;
       await r.continue();
     });
-    await page.route("**/opening/phone-window-*.avif", (r) => r.fulfill({ status: 404, body: "" }));
+    await page.route("**/opening/phone-window-*.avif*", (r) => r.fulfill({ status: 404, body: "" }));
     await page.goto("/", { waitUntil: "commit" });
     await page.waitForFunction(() => {
       const i = document.querySelector(".opening-near img");
-      return i?.complete && !i.naturalWidth && i.currentSrc.endsWith(".avif");
+      return i?.complete && !i.naturalWidth && i.currentSrc.split("?", 1)[0].endsWith(".avif");
     });
     release();
     await page.waitForFunction(() => {
       const i = document.querySelector(".opening-near img");
-      return i.naturalWidth > 0 && i.currentSrc.endsWith(".webp");
+      return i.naturalWidth > 0 && i.currentSrc.split("?", 1)[0].endsWith(".webp");
     });
     await page.waitForLoadState("networkidle");
     assert.ok(
-      !finished.some((p) => /(?:sky-|orbit-|approach-)/.test(p)),
+      !finished.some((p) => /(?:sky-|rear-|orbit-|approach-)/.test(p)),
       "Idle mobile loaded later scenes on an unknown connection",
     );
     await page.locator(".scroll-cue").click();
@@ -416,7 +418,7 @@ export async function inspectFirstPaint(browser, baseURL) {
     );
     await page.waitForLoadState("networkidle");
     assert.ok(
-      !finished.some((p) => /sky-wide|\/orbit-fallback/.test(p)),
+      !finished.some((p) => /(?:sky|rear)-wide|\/orbit-fallback/.test(p)),
       "Portrait fetched the desktop fallback",
     );
     const tab = await context.newPage();
@@ -618,5 +620,83 @@ export async function inspectControls(browser, baseURL, chromiumEngine) {
     await page.locator(".article-body").waitFor();
   } finally {
     await plain.close();
+  }
+}
+
+export async function inspectCameraRotation(browser, baseURL) {
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  const page = await ctx.newPage();
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  try {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      const s = document.querySelector(".orbit-opening"),
+        f = document.querySelector(".opening-frame");
+      scrollTo(0, (s.offsetHeight - f.offsetHeight) * 0.74);
+    });
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".opening-wide")?.classList.contains("camera-cutout") &&
+        new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a > 0.735,
+    );
+    await page.route(/\/opening\/(window|orbit)-/, async (route) => {
+      await gate;
+      await route.continue().catch(() => {});
+    });
+    await page.setViewportSize({ width: 844, height: 390 });
+    const frame = page.locator(".opening-frame");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".opening-frame").classList.contains("holding-layout") &&
+        document.querySelector(".opening-rear img")?.currentSrc.includes("rear-wide") &&
+        document.querySelector(".opening-rear img").naturalWidth > 0,
+    );
+    const poster = await frame.evaluate((s) => {
+      const cover = getComputedStyle(s.querySelector(".opening-layout-poster"));
+      return {
+        opacity: cover.opacity,
+        size: cover.backgroundSize,
+        url: cover.backgroundImage,
+        wide: getComputedStyle(s.querySelector(".opening-wide")).opacity,
+      };
+    });
+    assert.ok(
+      poster.opacity === "1" &&
+        poster.size === "contain" &&
+        poster.url.includes("/phone-") &&
+        poster.wide === "0",
+      "Rotation mixed pictures belonging to different cameras",
+    );
+    release();
+    await page.waitForFunction(() => {
+      const s = document.querySelector(".opening-frame"),
+        i = s.querySelector(".opening-wide img");
+      return (
+        !s.classList.contains("holding-layout") &&
+        i.complete &&
+        i.naturalWidth &&
+        i.currentSrc.includes("/opening/orbit-") &&
+        s.querySelector(".opening-wide").dataset.matte === "front-orbit"
+      );
+    });
+    assert.ok(
+      await frame.evaluate(
+        (s) =>
+          Math.abs(
+            new DOMMatrix(getComputedStyle(s.querySelector(".opening-progress")).transform).a - 0.74,
+          ) < 0.015,
+      ),
+      "Rotation lost the reader's place",
+    );
+  } finally {
+    release();
+    await ctx.close();
   }
 }

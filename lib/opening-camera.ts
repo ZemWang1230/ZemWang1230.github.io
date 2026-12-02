@@ -1,21 +1,25 @@
 import plates from "@/public/opening/plates.json";
 import avif from "@/public/opening/avif-sources.json";
+import { artSet } from "./orbit-art";
 
 export type OpeningArt = keyof typeof plates;
 export const subjectMattes: Record<OpeningArt, string> = {
   window: "window-edge",
-  approach: "registered-approach-edge",
-  orbit: "registered-orbit",
+  approach: "front-approach-edge",
+  orbit: "front-orbit",
   "phone-window": "phone-window-edge",
-  "phone-orbit": "registered-phone-orbit",
+  "phone-orbit": "front-phone-orbit",
 };
 export const openingDesktopSizes = "(max-aspect-ratio: 8/5) 160vh, 100vw";
 export function avifCandidates(art: OpeningArt) {
-  return avif[art].map((width) => `/opening/${art}-${width}.avif ${width}w`).join(", ");
+  return artSet(
+    "/opening/" + art + "-",
+    avif[art].map((w) => [w + ".avif", w]),
+  );
 }
 export type CameraLayer = "near" | "mid" | "wide";
 export type Landmarks = Record<OpeningArt, { x: number; y: number; band: number }>;
-export type PlanetFraming = Record<OpeningArt, { x: number; y: number; rx: number; ry: number }>;
+export type PlanetFraming = Record<OpeningArt, { x: number; y: number; radius: number }>;
 export type CameraPlane = {
   art: OpeningArt;
   layer: CameraLayer;
@@ -74,8 +78,7 @@ export function planetPose(
     return {
       x: pose.x + p.width * mark.x * pose.scale,
       y: pose.y + p.height * mark.y * pose.scale,
-      rx: p.width * mark.rx * pose.scale,
-      ry: p.height * mark.ry * pose.scale,
+      radius: p.width * mark.radius * pose.scale,
     };
   }
   const source = planes.wide,
@@ -99,13 +102,13 @@ export function planetPose(
   const lock = outer.layer !== "wide" ? 1 : inner.layer === "mid" ? 0.52 : 0.62;
   const s = clamp(shot.t / lock),
     residual = (1 - s) * (1 - s * s);
-  const sx = (current.rx * Math.pow(start.rx / projectedStart.rx, residual)) / (source.width * base.rx);
-  const sy = (current.ry * Math.pow(start.ry / projectedStart.ry, residual)) / (source.height * base.ry);
+  const scale =
+    (current.radius * Math.pow(start.radius / projectedStart.radius, residual)) /
+    (source.width * base.radius);
   return {
-    x: current.x + (start.x - projectedStart.x) * residual - source.width * base.x * sx,
-    y: current.y + (start.y - projectedStart.y) * residual - source.height * base.y * sy,
-    sx,
-    sy,
+    x: current.x + (start.x - projectedStart.x) * residual - source.width * base.x * scale,
+    y: current.y + (start.y - projectedStart.y) * residual - source.height * base.y * scale,
+    scale,
   };
 }
 
@@ -135,6 +138,7 @@ export function cameraShot(planes: Record<CameraLayer, CameraPlane>, progress: n
   return {
     split,
     t,
+    ring: pose(wide, 1),
     detail: pose(from, from.layer === "mid" ? 1 - ease(t, 0.08, 0.49) : 1 - ease(t, 0.49, 0.96)),
     exterior: pose(to, ease(t, 0, 0.12)),
   };
