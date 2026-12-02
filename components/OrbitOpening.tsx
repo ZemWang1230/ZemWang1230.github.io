@@ -172,6 +172,15 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
   useEffect(() => {
     const root = section.current!,
       frame = stage.current!;
+    const mast = document.querySelector<HTMLElement>(".site-mast");
+    const measuredPlanes = () =>
+      cameraPlanes(
+        frame.clientWidth,
+        frame.clientHeight,
+        innerWidth <= 700,
+        settings.landmarks,
+        mast?.offsetHeight ?? 0,
+      );
     const reduce = matchMedia("(prefers-reduced-motion: reduce)"),
       compact = matchMedia(compactCamera);
     const connection = (
@@ -194,12 +203,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight;
     let landscape = frame.clientWidth > frame.clientHeight;
     let lastPinned: number | null = null;
-    let planes = cameraPlanes(
-      frame.clientWidth,
-      frame.clientHeight,
-      innerWidth <= 700,
-      settings.landmarks,
-    );
+    let planes = measuredPlanes();
     let idle: ReturnType<typeof setTimeout>, compositionTimer: ReturnType<typeof setTimeout> | undefined;
     let maskMode = "",
       maskVersion = 0,
@@ -483,12 +487,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       top = root.getBoundingClientRect().top + scrollY;
       travel = Math.max(1, root.offsetHeight - frame.clientHeight);
       if (preserve) window.scrollTo(0, top + travel * lastPinned!);
-      const nextPlanes = cameraPlanes(
-        frame.clientWidth,
-        frame.clientHeight,
-        innerWidth <= 700,
-        settings.landmarks,
-      );
+      const nextPlanes = measuredPlanes();
       if (
         planes.wide.art !== nextPlanes.wide.art &&
         previousStill &&
@@ -533,6 +532,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     const size = new ResizeObserver(measure);
     size.observe(root);
     size.observe(frame);
+    if (mast) size.observe(mast);
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) {

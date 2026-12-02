@@ -19,7 +19,6 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 360px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -540,6 +539,9 @@
   object-fit: cover;
   object-position: 50% 49%;
 }
+.station-interior [data-room="luxrwa"] img {
+  object-position: 15% 49%;
+}
 .scene-status {
   z-index: 3;
   pointer-events: auto;
@@ -812,6 +814,15 @@
   }
   .opening-frame {
     position: relative;
+    --reveal-inset: max(0px, calc(max(var(--mast-height), 51px + env(safe-area-inset-top)) - 5svh));
+  }
+  .opening-frame .opening-near {
+    inset: var(--reveal-inset) 0 0;
+    clip-path: none !important;
+    width: 100% !important;
+    height: calc(100% - var(--reveal-inset)) !important;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .opening-frame picture,
   .opening-identity,
@@ -835,17 +846,6 @@
   }
   .opening-scrim {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .opening-frame .opening-near {
-    inset: 0;
-    clip-path: none !important;
-    width: 100% !important;
-    height: 100% !important;
-    mask-image: none;
-    -webkit-mask-image: none;
   }
 }
 

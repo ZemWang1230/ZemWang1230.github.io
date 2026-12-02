@@ -119,7 +119,8 @@ for (const [w, h, two] of [
   [390, 844, true],
   [844, 390, true],
 ]) {
-  const planes = cameraPlanes(w, h, w <= 700, openingSettings.landmarks);
+  const mast = w <= 700 ? 59 : 66;
+  const planes = cameraPlanes(w, h, w <= 700, openingSettings.landmarks, mast);
   const state = (p) => {
     const shot = cameraShot(planes, p, two),
       bg = planetPose(planes, openingSettings.planet, shot),
@@ -133,6 +134,8 @@ for (const [w, h, two] of [
     ];
   };
   let previous = Infinity;
+  const [, cy, radius] = state(1);
+  assert.ok(cy - radius > mast + 6 && cy + radius < h - 6, "Fixed chrome clipped the circular silhouette at the reveal");
   for (let i = 0; i <= 200; i++) {
     const radius = state(i / 200)[2];
     assert.ok(radius <= previous + 0.001, "Globe reversed its pullback");

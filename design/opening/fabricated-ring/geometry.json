@@ -345,7 +345,7 @@
   },
   "plates": {
     "near-window.png": {
-      "sha256": "85e854960dff99eee036a130ba2504a0e90de84fb664984eec749b59a61ee10e",
+      "sha256": "764809422e70be8b193701b145c765550494f549c38ccc543e2e460c131d1fe5",
       "size": [
         2880,
         1801
@@ -400,16 +400,16 @@
         "sections": 79,
         "medianDeviationPx": [
           0.248,
-          0.242
+          0.272
         ],
         "p95DeviationPx": [
           0.565,
-          0.579
+          0.693
         ]
       }
     },
     "near-approach.png": {
-      "sha256": "8edaf31a8f5cf4f393cc056c82703c257703cf2d6aaf91ecba08b381962607a4",
+      "sha256": "e85b55adc2b033a1932b851483d765e1281234d77130971c2d0629768140caab",
       "size": [
         2880,
         1801
@@ -464,16 +464,16 @@
         "sections": 198,
         "medianDeviationPx": [
           0.241,
-          0.266
+          0.25
         ],
         "p95DeviationPx": [
           0.699,
-          0.57
+          0.605
         ]
       }
     },
     "near-orbit.png": {
-      "sha256": "88eae04e707a64333811aaf37a033bdd3fb4f9d2717546faaf3ec5c83945c530",
+      "sha256": "e98e055f2b0c9cb2546391365ad858f1a20501606a739fa163f4cc360e75b6a1",
       "size": [
         2880,
         1801
@@ -532,12 +532,12 @@
         ],
         "p95DeviationPx": [
           0.626,
-          0.607
+          0.616
         ]
       }
     },
     "rear-orbit.png": {
-      "sha256": "8a38f56d874a1918eb1e8c8784d053d9720799206aad346cc99cf4c9ee513055",
+      "sha256": "e3a7e8f84707207b64fdad1cb961dcb8497a99a512856bb808f91951d016f932",
       "size": [
         2880,
         1801
@@ -557,7 +557,7 @@
         ],
         "roofPanelOuterEdge": [
           719,
-          0.83449
+          0.83588
         ],
         "outerGlazingSill": [
           719,
@@ -601,7 +601,7 @@
       }
     },
     "near-phone-window.png": {
-      "sha256": "b5151949aeee52e8892c1695740c32a6f32958bd079c2a93f732b2542a59cf4d",
+      "sha256": "b42f049a431621cb0da0202315e5fa4510516111ed6efb55a7db5ed987e8873c",
       "size": [
         1344,
         2912
@@ -656,16 +656,16 @@
         "sections": 62,
         "medianDeviationPx": [
           0.18,
-          0.295
+          0.305
         ],
         "p95DeviationPx": [
           0.592,
-          0.627
+          0.608
         ]
       }
     },
     "near-phone-orbit.png": {
-      "sha256": "fad57ff5ab55e35634553b9dbda2da96967d96d0e252bfe0565f195f37925f4c",
+      "sha256": "5ad0e28a0cd16504444850097e62b5d4d1b7a2a7103c92c6b77747c8d52d20f6",
       "size": [
         1344,
         2912
@@ -713,7 +713,7 @@
         ],
         "guardRail": [
           719,
-          0.77747
+          0.83032
         ]
       },
       "visibleSilhouette": {
@@ -724,12 +724,12 @@
         ],
         "p95DeviationPx": [
           0.57,
-          0.643
+          0.637
         ]
       }
     },
     "rear-phone-orbit.png": {
-      "sha256": "da7e985eb752c40116f6b9974023c6e08e5c9539cc8dc695a979496133ca5783",
+      "sha256": "5ce17588e7be734180836178139324610b21f3b98a726df00a5529006b153242",
       "size": [
         1344,
         2912
@@ -793,7 +793,7 @@
       }
     },
     "near-atlas-wide.png": {
-      "sha256": "7972acc5a2e23e06f850d98a18ca8091f577fa740886ce40f47dd0617e893106",
+      "sha256": "ac5fe2e44eac4e653ee9972ff38d48cbbd46e7efb9a242be5b5bae34bfcf9fa7",
       "size": [
         2172,
         724
@@ -848,16 +848,16 @@
         "sections": 693,
         "medianDeviationPx": [
           0.255,
-          0.247
+          0.246
         ],
         "p95DeviationPx": [
           0.618,
-          0.634
+          0.636
         ]
       }
     },
     "rear-atlas-wide.png": {
-      "sha256": "400fea6906d6d4d0820470314a5d125af8c221ff39d90e0176229f0608deab5d",
+      "sha256": "1cc4d6f3f95116509962582b58af8ab1a86426dd7b1e01cdd1a0546a640c2d96",
       "size": [
         2172,
         724
@@ -915,13 +915,13 @@
           0.249
         ],
         "p95DeviationPx": [
-          0.643,
+          0.64,
           0.623
         ]
       }
     },
     "near-atlas-phone.png": {
-      "sha256": "fc748d28b9fb292a516b8281cf2a5cba1a914cb707ccd1ef26505854faee7bee",
+      "sha256": "c19d2b5b1895baf7aad64808cddfce3a1fd1b930daa5a44a48bee1beaaec50df",
       "size": [
         934,
         1685
@@ -969,23 +969,23 @@
         ],
         "guardRail": [
           719,
-          0.88039
+          0.89847
         ]
       },
       "visibleSilhouette": {
         "sections": 693,
         "medianDeviationPx": [
           0.158,
-          0.236
+          0.23
         ],
         "p95DeviationPx": [
           0.599,
-          0.67
+          0.641
         ]
       }
     },
     "rear-atlas-phone.png": {
-      "sha256": "c79ed36d5283ecc5a276a09a7dc382fc21a3298cfbdf2e74760c13e7ad46c6d2",
+      "sha256": "45430af6dba6ad5cebbc2368ec91a1bacc25d3e25edd4b5bfd6db6e69405cc4f",
       "size": [
         934,
         1685
@@ -1043,19 +1043,19 @@
           0.266
         ],
         "p95DeviationPx": [
-          0.634,
-          0.63
+          0.638,
+          0.627
         ]
       }
     }
   },
   "producerSha256": {
-    "render.py": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
-    "survey.py": "971b1bce868e8f146af6d1d49d609e6f8667fc60688fb6af8a6fea857b231520",
+    "render.py": "68cbd876d09eb00a3a97dcfa52167e5a02d50f3f3f3601b94f36925e87109c7d",
+    "survey.py": "4fd884d60dfe7b8954dda44c418d0b713a7f4d5dc0d1728063cac317b137be9d",
     "alloy-finish.png": "10c3fce5c60202c5b511f396af9ba9e6227053432ff941ba77d248e11df3c694"
   },
   "componentMeasurements": {
-    "triangles": 1261076,
+    "triangles": 2059156,
     "gussets": 256,
     "webEndsInShoes": 512,
     "sealedPlantVessels": 140,

@@ -17,6 +17,25 @@ const tracks = [
   ["phone", "phone-orbit", 1344, 690, 1475, 533, -16, 131],
 ];
 
+export async function assertFramedGlobe(page, selector) {
+  const picture = page.locator(selector);
+  await picture.evaluate((img) => img.decode());
+  const clear = await picture.evaluate((img, centers) => {
+    if (!/\/opening\/(phone-)?orbit-/.test(new URL(img.currentSrc).pathname)) return null;
+    const [, cx, cy, radius] = centers[img.currentSrc.includes("/phone-orbit-") ? 1 : 0];
+    const box = img.getBoundingClientRect();
+    const fit = Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight);
+    const w = img.naturalWidth * fit,
+      h = img.naturalHeight * fit;
+    const x = box.left + (box.width - w) / 2 + w * cx;
+    const y = box.top + (box.height - h) / 2 + h * cy;
+    const r = w * radius;
+    const mast = document.querySelector(".site-mast").getBoundingClientRect().bottom;
+    return Math.min(x - r, innerWidth - x - r, y - r - mast, innerHeight - y - r);
+  }, globes.slice(0, 2));
+  assert.ok(clear !== null && clear >= 5, "Full-ring shot clips the planetary limb: " + clear);
+}
+
 async function raster(file, width) {
   const { data, info } = await sharp(file)
     .resize({ width })

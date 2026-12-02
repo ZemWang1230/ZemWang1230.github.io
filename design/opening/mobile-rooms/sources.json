@@ -109,7 +109,7 @@
           "affineTileToOriginal": [
             [
               0.999475,
-              0.000057,
+              5.7e-05,
               0.292683
             ],
             [
@@ -384,7 +384,8 @@
         "path": "design/orbit/luxrwa-room.png",
         "width": 2172,
         "height": 724,
-        "sha256": "27254666799d37d2760800d6ed49e074029afd884113103c1d533896be159dbc"
+        "sha256": "27254666799d37d2760800d6ed49e074029afd884113103c1d533896be159dbc",
+        "revision": "4fdfab911afe2db8db6964493bdec5dd119aa0d4"
       },
       "compositionGeneration": {
         "inputOrder": [
@@ -509,43 +510,45 @@
         "path": "design/opening/mobile-rooms/luxrwa.png",
         "width": 1344,
         "height": 1679,
-        "sha256": "a7b4ccb4b1b1e149bf3e1533a48e6d34cc15610627c5019ea70ddef5922a1408"
+        "sha256": "35702106aad27fb78bf4bacaace42cb19efda29b766f1c4437f5cac31d65611b"
       },
       "comparisonToBaseInterpolation": {
         "litPixelsWithDifferenceAtLeast3Percent": 68.75,
         "litPixelLumaDifferenceRms": 9.708,
         "interpolatedLumaFineBandRms": 11.936,
-        "finalLumaFineBandRms": 13.703
+        "finalLumaFineBandRms": 13.703,
+        "measuredAtRevision": "4fdfab911afe2db8db6964493bdec5dd119aa0d4"
       },
       "files": [
         {
           "path": "public/opening/luxrwa-room-phone-720.webp",
           "width": 720,
           "height": 899,
-          "bytes": 209560,
+          "bytes": 208552,
           "format": "WEBP",
           "quality": 83,
-          "sha256": "1d7a9af6731610635ce36bd5d4ad05c14c4063e68df5a87aab89d7e46b6c33b7"
+          "sha256": "054edc202b436c8ad5d3a1a66a7c575cac301c35a6cb04b429043ec0665da94d"
         },
         {
           "path": "public/opening/luxrwa-room-phone-full.webp",
           "width": 1344,
           "height": 1679,
-          "bytes": 750836,
+          "bytes": 746438,
           "format": "WEBP",
           "quality": 89,
-          "sha256": "930ec8925da8940e98c30118e849fa73fe16ccfccff933b2da7b9dc11af6ffb3"
+          "sha256": "82d8eeffad70845726e810afaa9c19c9aab70bb7ca5d5f6d86e40a872af39996"
         },
         {
           "path": "public/opening/luxrwa-room-phone-fallback.jpg",
           "width": 720,
           "height": 899,
-          "bytes": 209772,
+          "bytes": 208589,
           "format": "JPEG",
           "quality": 82,
-          "sha256": "80dd9601ac98f87010d1f752bdd1bdd4e0679e22bd1a047e8aa0d252122a1769"
+          "sha256": "f3a4953264ae5999c6cf2472429aa302e8ba9591b2305722ccebf8981d5e5fec"
         }
-      ]
+      ],
+      "armillary": "design/orbit/armillary/README.md"
     },
     {
       "id": "timelock",

@@ -133,40 +133,40 @@
       "source": "design/orbit/ring.png",
       "nativeWidth": 2172,
       "nativeHeight": 724,
-      "sha256": "7981729a3264751f9bc056b00a6d377ac7c167ac924cb259ad70dd4bcdd4b3e7",
+      "sha256": "4321af7f1037926bb4b50bbf8808ccb9d2d6a81c26fe8f2f21d8ab0d3f18de4a",
       "origin": "Photographic port buildings isolated at native resolution, bolted into the manufactured continuous mesh with camera-space occlusion of the Apollo 17 Earth photograph.",
       "variants": [
         {
           "path": "public/orbit/ring-720.webp",
           "width": 720,
           "height": 240,
-          "bytes": 21318,
+          "bytes": 21252,
           "quality": 83,
-          "sha256": "5f53fc9876b63fdfa660216f1b55ab51f80519e005f8d8704bbcbc37673d38c8"
+          "sha256": "5faa7944bccd030fb636bd814435121e9978d14b87f3424ab4c9aae73935ec3d"
         },
         {
           "path": "public/orbit/ring-1280.webp",
           "width": 1280,
           "height": 427,
-          "bytes": 69224,
+          "bytes": 68710,
           "quality": 87,
-          "sha256": "242020d5792ae1a068639784cc205c996c1a3eefe36d68dce53379f0d9b93cc0"
+          "sha256": "b128bf4dcdf2431b26cc500c3044f456e94ebd5d79815240bb7aaea8b00149cb"
         },
         {
           "path": "public/orbit/ring-full.webp",
           "width": 2172,
           "height": 724,
-          "bytes": 193648,
+          "bytes": 192238,
           "quality": 90,
-          "sha256": "fb35d4d62eea511ec3fa39cf2ea0d472bddf19ab07fc149a2a02d6018a989a0d"
+          "sha256": "bbed65fca0807ab4f3235e4d1ded29a36d4087a4c31102d15338c8b8918d285f"
         }
       ],
       "fallback": {
         "path": "public/orbit/ring-fallback.jpg",
         "width": 960,
         "height": 320,
-        "bytes": 42527,
-        "sha256": "da63f3bdbc3e3d04428651b9238b09b118b5b3d2bd0265a60281794f3f6e8fe1"
+        "bytes": 42296,
+        "sha256": "d8aaff96e587e52b91b181d8baa5e3d344eb8d314cf527c1ba085438c65f0518"
       },
       "stationCenters": {
         "coordinateSpace": "Fraction of the complete image measured from the top left",
@@ -206,7 +206,7 @@
       "source": "design/orbit/ring-portrait.png",
       "nativeWidth": 934,
       "nativeHeight": 1685,
-      "sha256": "ebd9ca163448bd1106546ea80550d9306cd819a4b0e40c612bd3bbd090bcdb85",
+      "sha256": "888e4916d1d8e29a203a50080157d48e34195bf6ec468d14aa275b191467e0b0",
       "generations": [
         {
           "tool": "image_gen.imagegen",
@@ -250,25 +250,25 @@
           "path": "public/orbit/ring-portrait-720.webp",
           "width": 720,
           "height": 1299,
-          "bytes": 78578,
+          "bytes": 78804,
           "quality": 83,
-          "sha256": "414bdee4eb98f7c853d879c33bb46240d4408669cff0cea4682d37aea80c3881"
+          "sha256": "bca69785f8b3920df97886b2a6c8321616c042c91d0ee3cc57219d34ff2f2ca6"
         },
         {
           "path": "public/orbit/ring-portrait-full.webp",
           "width": 934,
           "height": 1685,
-          "bytes": 167696,
+          "bytes": 168384,
           "quality": 90,
-          "sha256": "dda2a3cfa2d91c1cb188aa1995464916391c7a50396628e52d535e20c3a45111"
+          "sha256": "6bddb4544f5f60637c3ff1f764fbd1feb0eb50a3b5dcb7de182c333902b1b31d"
         }
       ],
       "fallback": {
         "path": "public/orbit/ring-portrait-fallback.jpg",
         "width": 720,
         "height": 1299,
-        "bytes": 97458,
-        "sha256": "1b27056c82fcd66a941194ef36db8193565b683576fcb23e6b1f4f28046bd474"
+        "bytes": 97726,
+        "sha256": "b6ff0371837e81423d06c8d6a2047f3b1dc2cc96c02c049ef07525e19099cead"
       },
       "geometryCorrection": {
         "sourceRevision": "357ba66fea5dad5097863cf821f8139b2ac3d0cd",
@@ -555,7 +555,7 @@
       "source": "design/orbit/luxrwa-room.png",
       "nativeWidth": 2172,
       "nativeHeight": 724,
-      "sha256": "27254666799d37d2760800d6ed49e074029afd884113103c1d533896be159dbc",
+      "sha256": "9ad6b1dbbc1b523be3f2792f1f3edae8eed27c9129baf1eeb5d5f891acf4caac",
       "generations": [
         {
           "tool": "image_gen.imagegen",
@@ -572,31 +572,35 @@
           "path": "public/orbit/luxrwa-room-720.webp",
           "width": 720,
           "height": 240,
-          "bytes": 54692,
-          "quality": 83
+          "bytes": 54440,
+          "quality": 83,
+          "sha256": "0f9f33c1ff87e5281026d50bb1fb02e64b9ae51371c9440847f84168c9bc4162"
         },
         {
           "path": "public/orbit/luxrwa-room-1280.webp",
           "width": 1280,
           "height": 427,
-          "bytes": 182504,
-          "quality": 87
+          "bytes": 181646,
+          "quality": 87,
+          "sha256": "a1e90949ca2ef52b4eeae049d173972d07c4699f1eefd65d0234f7862cc339e4"
         },
         {
           "path": "public/orbit/luxrwa-room-full.webp",
           "width": 2172,
           "height": 724,
-          "bytes": 478032,
-          "quality": 90
+          "bytes": 475688,
+          "quality": 90,
+          "sha256": "02b1d1c5f6df7d2196fcc8464f5652bd726574dddf7e8c64165123d39909d7d9"
         }
       ],
       "fallback": {
         "path": "public/orbit/luxrwa-room-fallback.jpg",
         "width": 960,
         "height": 320,
-        "bytes": 95248,
-        "sha256": "a834f0d7d700501de1bbd0bb814d8d2ca587a94b0ae4b41ffc5482f9a3d74561"
-      }
+        "bytes": 94897,
+        "sha256": "d5aaa5caa440933b119f292f94bf4d7e2441005e4822e6d19c7f53be5a979a35"
+      },
+      "armillary": "design/orbit/armillary/README.md"
     },
     {
       "key": "timelock-port",
@@ -709,7 +713,6 @@
       "desktopAndPortraitRooms": {
         "htp": "Suspended circular exchange and concentric floor aisles are seen in perspective, with a central column and floors at distinct heights.",
         "tradego": "The inclined window frames and cargo crane occlude the dock and long cargo vessel in depth.",
-        "luxrwa": "The armillary and freestanding tilted ring sculpture keep their projected elliptical rims; the skeletal tail passes in front of the sculpture.",
         "timelock": "Successive chamfered bulkheads share the floor perspective and retain their designed corners."
       }
     }

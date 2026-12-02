@@ -21,7 +21,7 @@ export default function HomePage() {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(max-width: 700px) and (prefers-reduced-motion: no-preference)"
+        media="(max-width: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)"
         imageSrcSet={avifCandidates("phone-window")}
         imageSizes="100vw"
         fetchPriority="high"
@@ -30,7 +30,7 @@ export default function HomePage() {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(min-width: 701px) and (prefers-reduced-motion: no-preference)"
+        media="(min-width: 701px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)"
         imageSrcSet={avifCandidates("window")}
         imageSizes={openingDesktopSizes}
         fetchPriority="high"

@@ -85,8 +85,13 @@ export function OpeningPlate({
     <picture className={"opening-" + layer} ref={element}>
       {layer === "near" && (
         <>
-          <Sources art="phone-orbit" media={reduce + " and " + phone} sizes="100vw" tier={tier} />
-          <Sources art="orbit" media={reduce} sizes="100vw" tier={tier} />
+          <Sources
+            art="phone-orbit"
+            media={`${reduce} and ${phone}, (scripting: none) and ${phone}`}
+            sizes="100vw"
+            tier={tier}
+          />
+          <Sources art="orbit" media={reduce + ", (scripting: none)"} sizes="100vw" tier={tier} />
         </>
       )}
       {portrait && <Sources art={portrait} media={phone} sizes="100vw" tier={tier} />}
