@@ -87,7 +87,8 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     let maskMode = "",
       maskVersion = 0,
       maskStatus: "waiting" | "ready" | "failed" = "waiting",
-      bypass = false;
+      bypass = false,
+      recoverAt: number | null = null;
     function prepareMattes() {
       const mode = planes.near.art + (compact.matches ? "2" : "3");
       if (maskMode === mode) return;
@@ -144,7 +145,6 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       lastPinned = scrollY >= top && scrollY <= top + travel + 1 ? target : null;
       if (target > 0.005) {
         prepare(target > 0.09 ? 2 : 1);
-        boundCompositionWait();
       }
       if (target < 0.005 && display < 0.01) {
         skipMid = false;
@@ -153,8 +153,6 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       if (target > 0.62 && !ready.current.mid && ready.current.wide) skipMid = true;
       const two = compact.matches || failed.current.mid || skipMid;
       const split = cameraShot(planes, 0, two).split;
-      if (bypass && display >= 0.999 && skyState.current === "ready" && maskStatus === "ready")
-        bypass = false;
       let available = target;
       if (!two && !ready.current.mid) available = 0;
       if (!ready.current.wide) available = Math.min(available, two ? 0 : split);
@@ -162,9 +160,23 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
         if (!two && ready.current.mid) available = Math.max(split, available);
         else if (ready.current.wide) available = 1;
       }
-      const composited = !bypass && maskStatus === "ready" && skyState.current === "ready";
-      if (!bypass && maskStatus !== "failed" && skyState.current !== "failed" && !composited)
+      const composited = maskStatus === "ready" && skyState.current === "ready";
+      if (composited && bypass) {
+        bypass = false;
+        if (display > 0.001 && display < 0.999) recoverAt = time;
+      }
+      if (!bypass && maskStatus !== "failed" && skyState.current !== "failed" && !composited) {
+        // Waiting for the actual photograph never spends the time reserved for its optional layers.
+        if (available > display + 0.001) boundCompositionWait();
         available = Math.min(target, display);
+      }
+      const coverage = recoverAt === null ? 0 : 1 - ease(time - recoverAt, 0, 180);
+      frame.classList.toggle("recovering-composition", coverage > 0);
+      if (coverage > 0) frame.style.setProperty("--flat-coverage", String(coverage));
+      else if (recoverAt !== null) {
+        recoverAt = null;
+        frame.style.removeProperty("--flat-coverage");
+      }
       // Changing viewport or image candidate must not rewind the camera on its own.
       if (target >= display) available = Math.max(display, available);
       const dt = lastTime ? Math.min(time - lastTime, 32) : 16.7;
@@ -244,7 +256,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       }
       if (rail.current) rail.current.style.transform = "scaleX(" + display + ")";
       destination(target > 0.96);
-      if (Math.abs(available - display) > 0.0001) {
+      if (Math.abs(available - display) > 0.0001 || coverage > 0) {
         lastTime = time;
         frameId = requestAnimationFrame(paint);
       } else lastTime = 0;

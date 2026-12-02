@@ -883,6 +883,11 @@
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
 }
+.opening-frame.recovering-composition .camera-cutout {
+  mask-image: var(--subject-matte), linear-gradient(rgb(0 0 0 / var(--flat-coverage)), rgb(0 0 0 / var(--flat-coverage)));
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
 .opening-bookend {
   position: absolute;
   top: 0;

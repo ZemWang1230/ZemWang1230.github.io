@@ -7,6 +7,7 @@ import { chromium, webkit } from "playwright";
 import {
   inspectOpeningFrames,
   inspectFirstPaint,
+  inspectLateComposition,
   inspectControls,
   inspectReadingAndSearch,
   inspectSearchRetry,
@@ -315,6 +316,7 @@ try {
   }
   await inspectOpeningFrames(browser, baseURL);
   await inspectFirstPaint(browser, baseURL);
+  await inspectLateComposition(browser, baseURL);
   await inspectControls(browser, baseURL, engine === chromium);
   const detailed = await browser.newContext({
     baseURL,
