@@ -410,7 +410,7 @@
   overflow: hidden;
   width: 100%;
   height: var(--stage-h);
-  background: #060d11;
+  background: #04080b;
 }
 .map-plane {
   position: absolute;
