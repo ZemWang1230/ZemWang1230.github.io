@@ -11,6 +11,7 @@ export const subjectMattes: Record<OpeningArt, string> = {
   "phone-orbit": "front-phone-orbit",
 };
 export const openingDesktopSizes = "(max-aspect-ratio: 8/5) 160vh, 100vw";
+export const openingPortraitMedia = "(max-width: 700px) and (orientation: portrait)";
 export function avifCandidates(art: OpeningArt) {
   return artSet(
     "/opening/" + art + "-",
@@ -38,11 +39,20 @@ export function ease(value: number, start: number, end: number) {
   return p * p * (3 - 2 * p);
 }
 
-export function cameraPlanes(w: number, h: number, portrait: boolean, landmarks: Landmarks) {
+export function cameraPlanes(
+  w: number,
+  h: number,
+  portrait: boolean,
+  landmarks: Landmarks,
+  mastHeight: number,
+) {
   function plane(layer: CameraLayer, art: OpeningArt): CameraPlane {
     const source = plates[art],
       mark = landmarks[art];
-    const fit = (layer === "wide" ? Math.min : Math.max)(w / source.width, h / source.height);
+    // The full-ring plate has 8% clear sky at its crown. Let the mast cover at most
+    // 5% of the viewport, retaining the scale of the ring on taller displays.
+    const top = layer === "wide" ? Math.max(0, mastHeight - 0.05 * h) : 0;
+    const fit = (layer === "wide" ? Math.min : Math.max)(w / source.width, (h - top) / source.height);
     const width = source.width * fit,
       height = source.height * fit;
     const pinX = width * mark.x,
@@ -56,7 +66,7 @@ export function cameraPlanes(w: number, h: number, portrait: boolean, landmarks:
       pinY,
       band: width * mark.band,
       targetX: (w - width) / 2 + pinX,
-      targetY: (h - height) / 2 + pinY,
+      targetY: top + (h - top - height) / 2 + pinY,
     };
   }
   return {

@@ -421,8 +421,8 @@
             450
           ],
           "quality": 83,
-          "bytes": 14412,
-          "sha256": "93193cce238eb8cb845c83e2f481f606c4d5d426fee33b42b0d15651d85c95c2"
+          "bytes": 14434,
+          "sha256": "7aed108b609fba8b9224c57ae5bb56f98a3e03fb31a03ca0fa738421a35cb444"
         },
         {
           "path": "public/opening/rear-wide-full.webp",
@@ -431,8 +431,8 @@
             1801
           ],
           "quality": 90,
-          "bytes": 107644,
-          "sha256": "732675a4762296a6ae8af61b19e9a71704ab4e2fc900e155383b568050727972"
+          "bytes": 107724,
+          "sha256": "e52d1a8209be3a1ed60f5de1fe64de87648a3811bb2de01df92a4f8e9addb3db"
         }
       ],
       "deliverySource": "design/opening/photography/earth.png"
@@ -555,8 +555,8 @@
             1560
           ],
           "quality": 83,
-          "bytes": 16446,
-          "sha256": "5b68e9f4eec7c44e7ddd85b88f4ab82d207aed8cf4a05910b41f0e1ec228e928"
+          "bytes": 16450,
+          "sha256": "c6e9746bdca72b3d79ff1ac68fe3a442844084d07d9cf382c1755eea08cbb0cd"
         },
         {
           "path": "public/opening/rear-phone-full.webp",
@@ -565,8 +565,8 @@
             2912
           ],
           "quality": 90,
-          "bytes": 40344,
-          "sha256": "08d982778d68004dec4416523163b24578c2c39a7eb7947e314ba363db638071"
+          "bytes": 40166,
+          "sha256": "beed0d64c687ea1664b8dad2ec876e40101204e17e87d5ca7f4b2bb5ffe2540d"
         }
       ],
       "deliverySource": "design/opening/photography/earth.png"
@@ -794,7 +794,7 @@
   "detailRenditions": {
     "rear-wide-detail": {
       "source": "design/opening/fabricated-ring/delivery-rear-wide.png",
-      "sha256": "d98180c7298d07c19a97950053dfd17f08b5a2fa21cedebf6e9baa302a40eaf6",
+      "sha256": "b5c38c7dc63dd50233fa54463355f2a3a557b846f04c9bd0ab94d33ff88dd9c4",
       "files": [
         {
           "path": "public/opening/rear-wide-detail-720.webp",
@@ -803,8 +803,8 @@
             85
           ],
           "quality": 85,
-          "bytes": 16592,
-          "sha256": "377bf6dd1a7f5269d72e2975638d87542b223278863a79ca8e6b3d3a13f4256c"
+          "bytes": 16522,
+          "sha256": "8ec55d86ffab55df451b0a96d621bd66225824b79e1d85d8022aed6169ae978e"
         },
         {
           "path": "public/opening/rear-wide-detail-1440.webp",
@@ -813,8 +813,8 @@
             170
           ],
           "quality": 85,
-          "bytes": 43728,
-          "sha256": "76203409815ef671348e34c0820ff1913314b0072a9ce24ee6b1dc045fd48540"
+          "bytes": 43794,
+          "sha256": "03a2672eee3ae34f35f33e2f744c24302a2d878a82d702dcc59fda5d432283f2"
         },
         {
           "path": "public/opening/rear-wide-detail-2560.webp",
@@ -823,8 +823,8 @@
             302
           ],
           "quality": 91,
-          "bytes": 117216,
-          "sha256": "c33b6b227eb25b5d91483d50a59b1fafbe07acab4141c4f2941a8f9e5197866b"
+          "bytes": 116362,
+          "sha256": "62161905e068bab631650349b9e800b7462d767ab519eb69c052b72d35263014"
         },
         {
           "path": "public/opening/rear-wide-detail-3840.webp",
@@ -833,8 +833,8 @@
             453
           ],
           "quality": 91,
-          "bytes": 209380,
-          "sha256": "1ecf4d5c2c3a4db00dd6cc9567b50a079e7439189ce7463e29bd1298c4d17ce7"
+          "bytes": 203410,
+          "sha256": "9033c82c3177d6909d07114e73661ee9b2e0a56e958aeb603d327123026cd8b0"
         },
         {
           "path": "public/opening/rear-wide-detail-5260.webp",
@@ -843,14 +843,14 @@
             620
           ],
           "quality": 91,
-          "bytes": 278964,
-          "sha256": "63615662b711e495dc0f79bbac4621937cd8ef90f6496bc236be98bd28fb4646"
+          "bytes": 276250,
+          "sha256": "b917fa05dba2db5d921c2cc9d2112b6e0d283c9016af44adebfa40b930d2b128"
         }
       ]
     },
     "rear-phone-detail": {
       "source": "design/opening/fabricated-ring/delivery-rear-phone.png",
-      "sha256": "42962731c1410365f818fe5674c111691043eb7266250a26df926418f69a061d",
+      "sha256": "6b834c6863a6971ee6df82e85acfad5541774777461bb0afdb0dabbac70a8f18",
       "files": [
         {
           "path": "public/opening/rear-phone-detail-720.webp",
@@ -859,8 +859,8 @@
             124
           ],
           "quality": 85,
-          "bytes": 19224,
-          "sha256": "41686436a0b0cc2d54d621489973990939b34ebe0c398b29bc62ab665016c1f7"
+          "bytes": 19156,
+          "sha256": "e8890922bfaf974982bb4027544bf16138352c728c9a8672908b9112de189029"
         },
         {
           "path": "public/opening/rear-phone-detail-1440.webp",
@@ -869,8 +869,8 @@
             247
           ],
           "quality": 85,
-          "bytes": 50586,
-          "sha256": "2c7aa6677b1344d9c6f1da049c34e75d94c52c757b5c2ba3a1bd5cd8d6be3f3b"
+          "bytes": 50282,
+          "sha256": "f984085aff07bc1772afe6873b87c77a73c13e086b5f3c434fc950275c8569bf"
         },
         {
           "path": "public/opening/rear-phone-detail-2560.webp",
@@ -879,8 +879,8 @@
             439
           ],
           "quality": 91,
-          "bytes": 132492,
-          "sha256": "7db5bc18becd5d8145d928904e9b7bd68f27f93c5ecd0b7bbefce7e5966bb1af"
+          "bytes": 131628,
+          "sha256": "34ff35da62f21d14bf8683a5dfa58a215e47514108fd082fe61a3948683d239e"
         },
         {
           "path": "public/opening/rear-phone-detail-3339.webp",
@@ -889,14 +889,14 @@
             573
           ],
           "quality": 91,
-          "bytes": 166626,
-          "sha256": "aee1ce49b68dbe4e58400415b847b8466588741c5c8df9422a3df1ca96f6e56c"
+          "bytes": 165460,
+          "sha256": "6ba99a11553bad0b9d88090fe9aca95de882fbfe4b8740ef5ea6612d8b173acf"
         }
       ]
     },
     "front-phone-detail": {
       "source": "design/opening/registered/phone-window-overscan.png",
-      "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28",
+      "sha256": "a8db858a4e24da0658b9b5b3000213b5c485a2c62e1b817c1580721aaaf097c0",
       "files": [
         {
           "path": "public/opening/front-phone-detail-1024.webp",
@@ -905,8 +905,8 @@
             640
           ],
           "quality": 85,
-          "bytes": 94682,
-          "sha256": "a4ac40e58bbe2e30a08c09c27292b84438c6524851a83622ee52b8bc27f3be6f"
+          "bytes": 94328,
+          "sha256": "e341c1a3dee433c6532f6ad2d3aaf9e7d5d71357a860548148a89a834c0fdc0b"
         },
         {
           "path": "public/opening/front-phone-detail-2048.webp",
@@ -915,8 +915,8 @@
             1280
           ],
           "quality": 91,
-          "bytes": 352060,
-          "sha256": "8b6ea6e1d1e7a10ec81c66dcced1a48db340762aa2f7246996147f826aa62eb8"
+          "bytes": 343974,
+          "sha256": "0ffca447c0acaf68818d9d3f222aec63292bfc8145563b2762f2dbb8cea2c0f9"
         },
         {
           "path": "public/opening/front-phone-detail-3072.webp",
@@ -925,8 +925,8 @@
             1920
           ],
           "quality": 91,
-          "bytes": 651618,
-          "sha256": "cc2fc85b7f4e326b5d7dd22dba806813ce56c12e6a04c110cc7f231059a7cf73"
+          "bytes": 648912,
+          "sha256": "12404640651482d205d7ae5d0d903274f48118780ad9c7871a46311b8c8fbd8b"
         },
         {
           "path": "public/opening/front-phone-detail-4096.webp",
@@ -935,8 +935,8 @@
             2560
           ],
           "quality": 91,
-          "bytes": 1004352,
-          "sha256": "654e13f9c273ab230e78c09dfc9debb5b2d7b4e387dddf1c06b65929602f7a71"
+          "bytes": 1003160,
+          "sha256": "9cc67d5ee086b6f034d0988f8423b3c24e315963e4524eba1e32b27e2503fddf"
         }
       ]
     }

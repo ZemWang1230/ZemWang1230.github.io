@@ -5,6 +5,7 @@ import plates from "@/public/opening/plates.json";
 import {
   avifCandidates,
   openingDesktopSizes,
+  openingPortraitMedia,
   type CameraLayer,
   type OpeningArt,
 } from "@/lib/opening-camera";
@@ -80,13 +81,18 @@ export function OpeningPlate({
     if (img?.complete && !img.naturalWidth) failedCandidate(img.currentSrc);
   }, [element, tier, failedCandidate]);
   const reduce = "(prefers-reduced-motion: reduce)",
-    phone = "(max-width: 700px)";
+    phone = openingPortraitMedia;
   return (
     <picture className={"opening-" + layer} ref={element}>
       {layer === "near" && (
         <>
-          <Sources art="phone-orbit" media={reduce + " and " + phone} sizes="100vw" tier={tier} />
-          <Sources art="orbit" media={reduce} sizes="100vw" tier={tier} />
+          <Sources
+            art="phone-orbit"
+            media={`${reduce} and ${phone}, (scripting: none) and ${phone}`}
+            sizes="100vw"
+            tier={tier}
+          />
+          <Sources art="orbit" media={reduce + ", (scripting: none)"} sizes="100vw" tier={tier} />
         </>
       )}
       {portrait && <Sources art={portrait} media={phone} sizes="100vw" tier={tier} />}

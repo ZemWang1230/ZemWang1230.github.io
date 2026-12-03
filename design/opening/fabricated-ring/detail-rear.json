@@ -18,10 +18,10 @@
       5248,
       608
     ],
-    "bytes": 1444940,
-    "sha256": "f09b3e5f3f31d288748e589e7516ef248ecd1464e0441bf498390bf32dcdf61f",
-    "sourceMasterSha256": "8a38f56d874a1918eb1e8c8784d053d9720799206aad346cc99cf4c9ee513055",
-    "rendererSha256": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
+    "bytes": 1438779,
+    "sha256": "15036d754240123e30fe8777fffdbf11f69a0a7653a193784bdf38415b16062d",
+    "sourceMasterSha256": "e3a7e8f84707207b64fdad1cb961dcb8497a99a512856bb808f91951d016f932",
+    "rendererSha256": "68cbd876d09eb00a3a97dcfa52167e5a02d50f3f3f3601b94f36925e87109c7d",
     "sampling": "Independent perspective ray tracing of the rear mesh at 80 samples per output pixel; same camera and light as r2.",
     "renderArgs": [
       "--camera",
@@ -43,7 +43,7 @@
         5243,
         603
       ],
-      "downsampledAlphaIoUWithNative": 0.997392,
+      "downsampledAlphaIoUWithNative": 0.997387,
       "structuralTrackAlphaSupport": {
         "neutralAxis": 1.0,
         "upperOuterBead": 1.0,
@@ -51,8 +51,8 @@
         "lowerOuterChord": 1.0,
         "lowerInnerChord": 1.0
       },
-      "nativeUpsampleHighPassRMS": 5.662,
-      "rayTracedHighPassRMS": 11.475
+      "nativeUpsampleHighPassRMS": 5.119,
+      "rayTracedHighPassRMS": 10.543
     }
   },
   "phone": {
@@ -74,10 +74,10 @@
       3321,
       549
     ],
-    "bytes": 727812,
-    "sha256": "5a7146b3c857bfbc4c3970e4c6f195972acd5f66fcf55877be360d03f8a5b7f0",
-    "sourceMasterSha256": "da7e985eb752c40116f6b9974023c6e08e5c9539cc8dc695a979496133ca5783",
-    "rendererSha256": "7c3a1107d37f35e8150cde26c772f1af39432ac03d666758b698cc28b1dda468",
+    "bytes": 725024,
+    "sha256": "ab14a4e93d2cd9de82714ec7cccf5aab7b51f0e35a481851d0ed61129808b426",
+    "sourceMasterSha256": "5ce17588e7be734180836178139324610b21f3b98a726df00a5529006b153242",
+    "rendererSha256": "68cbd876d09eb00a3a97dcfa52167e5a02d50f3f3f3601b94f36925e87109c7d",
     "sampling": "Independent perspective ray tracing of the rear mesh at 80 samples per output pixel; same camera and light as r2.",
     "renderArgs": [
       "--camera",
@@ -99,7 +99,7 @@
         3313,
         540
       ],
-      "downsampledAlphaIoUWithNative": 0.992955,
+      "downsampledAlphaIoUWithNative": 0.993311,
       "structuralTrackAlphaSupport": {
         "neutralAxis": 1.0,
         "upperOuterBead": 1.0,
@@ -107,8 +107,8 @@
         "lowerOuterChord": 1.0,
         "lowerInnerChord": 1.0
       },
-      "nativeUpsampleHighPassRMS": 2.873,
-      "rayTracedHighPassRMS": 12.778
+      "nativeUpsampleHighPassRMS": 2.731,
+      "rayTracedHighPassRMS": 12.128
     }
   }
 }

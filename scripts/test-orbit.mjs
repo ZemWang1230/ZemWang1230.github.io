@@ -4,6 +4,7 @@ import { once } from "node:events";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium, webkit } from "playwright";
+import { assertFramedGlobe } from "./check-orbit-geometry.mjs";
 import {
   inspectOpeningFrames,
   inspectCameraRotation,
@@ -137,6 +138,16 @@ try {
       await page.locator(".interior-ready .room-front img").waitFor();
       assert.ok(page.url().endsWith("/experience/#luxrwa"));
       await page.getByRole("heading", { name: "LuxRWA", exact: true }).waitFor();
+      if (phone) {
+        const margin = await page.locator(".room-front img").evaluate((img) => {
+          const box = img.getBoundingClientRect();
+          const width = Math.max(box.width, box.height * img.naturalWidth / img.naturalHeight);
+          const anchor = parseFloat(getComputedStyle(img).objectPosition) / 100;
+          // The leftmost point of the horizon ring is at x=87 in the 1344px portrait.
+          return (box.width - width) * anchor + width * 87 / 1344;
+        });
+        assert.ok(margin > 5, "The portrait crop clipped the armillary's horizon ring");
+      }
       assert.ok(
         !requests.some((url) => /(?:htp|tradego|timelock)-room-/.test(url)),
         "Unselected station loaded",
@@ -239,6 +250,7 @@ try {
           .locator(".opening-near img")
           .evaluate((i) => /\/opening\/(phone-)?orbit-/.test(new URL(i.currentSrc).pathname)),
       );
+      await assertFramedGlobe(page, ".opening-near img");
       requests.length = 0;
       await page.goto("/articles/erc-4626/#" + encodeURIComponent("滑点问题"), {
         waitUntil: "networkidle",
@@ -294,12 +306,19 @@ try {
   }
   for (const viewport of [
     { width: 844, height: 390 },
+    { width: 667, height: 375 },
+    { width: 568, height: 320 },
     { width: 320, height: 568 },
   ]) {
     const context = await browser.newContext({ baseURL, viewport, isMobile: true, hasTouch: true });
     try {
       const page = await context.newPage();
       await page.goto("/", { waitUntil: "networkidle" });
+      assert.equal(
+        await page.locator(".opening-frame").evaluate((frame) => frame.clientHeight),
+        viewport.height,
+        "The pinned opening must fit the viewport",
+      );
       await page.evaluate(() =>
         scrollTo(0, document.querySelector(".orbit-opening").offsetHeight * 0.42),
       );
@@ -309,6 +328,13 @@ try {
         0,
         "Handsets keep the two-beat opening when rotated",
       );
+      await page.locator("#ring-reveal").evaluate((el) => el.scrollIntoView());
+      await page.waitForFunction(
+        () => new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a > 0.999,
+      );
+      await assertFramedGlobe(page, ".opening-wide img");
+      const shot = await page.locator(".opening-wide img").evaluate((img) => img.currentSrc);
+      assert.equal(shot.includes("/phone-orbit-"), viewport.height >= viewport.width);
       await page.goto("/experience/", { waitUntil: "networkidle" });
       const pointsFit = await page.locator(".atlas-stage").evaluate((el) => {
         const stage = el.getBoundingClientRect();

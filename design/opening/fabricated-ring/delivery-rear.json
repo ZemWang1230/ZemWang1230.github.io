@@ -18,13 +18,13 @@
       3339,
       573
     ],
-    "bytes": 792869,
-    "sha256": "42962731c1410365f818fe5674c111691043eb7266250a26df926418f69a061d",
+    "bytes": 789637,
+    "sha256": "6b834c6863a6971ee6df82e85acfad5541774777461bb0afdb0dabbac70a8f18",
     "inputs": {
-      "detailSteel": "5a7146b3c857bfbc4c3970e4c6f195972acd5f66fcf55877be360d03f8a5b7f0",
-      "registeredRear": "e83a71230698f9992d243ac964f7b75a4d5c735f6e3cfd42293bc5c5b6477e7e",
+      "detailSteel": "ab14a4e93d2cd9de82714ec7cccf5aab7b51f0e35a481851d0ed61129808b426",
+      "registeredRear": "e6c164d542cdcb95ab931183d62befc89422fe39a03b5859fdfef41c25db73c2",
       "rearStations": "de79c6ca0243496a935f7c6cc4c856f27c8f8c532ccbeece5b42640518791e5a",
-      "rearSleeves": "8dd291e78eb19b4157bb6962d76dffa9035dc6704e7682a29ea1f8b9c57b9615"
+      "rearSleeves": "ddd519f515ba6ced61fb92ad4a1f8c1d6d2f1f9021816e2ca962ae7907a43f95"
     },
     "checks": {
       "occupiedBBoxInStrip": [
@@ -39,9 +39,9 @@
         17,
         18
       ],
-      "downsampledAlphaIoUWithRegistered": 0.993944,
+      "downsampledAlphaIoUWithRegistered": 0.994162,
       "opaqueStationPixelsPreserved": 34765,
-      "uncoveredMetalPixelsPreserved": 202612
+      "uncoveredMetalPixelsPreserved": 202754
     }
   },
   "wide": {
@@ -63,13 +63,13 @@
       5260,
       620
     ],
-    "bytes": 1543711,
-    "sha256": "d98180c7298d07c19a97950053dfd17f08b5a2fa21cedebf6e9baa302a40eaf6",
+    "bytes": 1538671,
+    "sha256": "b5c38c7dc63dd50233fa54463355f2a3a557b846f04c9bd0ab94d33ff88dd9c4",
     "inputs": {
-      "detailSteel": "f09b3e5f3f31d288748e589e7516ef248ecd1464e0441bf498390bf32dcdf61f",
-      "registeredRear": "d71b1d0bad7538342d164cc414a64106f4ac6919f721b47a9432cad7ee6b4211",
+      "detailSteel": "15036d754240123e30fe8777fffdbf11f69a0a7653a193784bdf38415b16062d",
+      "registeredRear": "ce7ea33c63cc314d8f53915ff0ca8e4939d220882c835311e01173e4fe4a2867",
       "rearStations": "d0750700120121c42c18ebce9376ff39eca8c882120549ec8eb8925369bd2177",
-      "rearSleeves": "e85487c74305d46113f4512a86c3e01586c1a369a280e39cad655e93a313cd66"
+      "rearSleeves": "0d7475039213be1b3fa9b1a8d30ba97561143e1ad6fe85ae50aaa25cd4ba66c9"
     },
     "checks": {
       "occupiedBBoxInStrip": [
@@ -84,9 +84,9 @@
         11,
         11
       ],
-      "downsampledAlphaIoUWithRegistered": 0.99787,
+      "downsampledAlphaIoUWithRegistered": 0.997865,
       "opaqueStationPixelsPreserved": 61762,
-      "uncoveredMetalPixelsPreserved": 499585
+      "uncoveredMetalPixelsPreserved": 499610
     }
   }
 }

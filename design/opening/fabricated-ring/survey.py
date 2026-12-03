@@ -224,7 +224,12 @@ def component_survey(build, polar, limits, pitch):
                         flat = (np.max(np.abs(q @ axis), axis=1) < 1e-5) & (
                             np.max(np.linalg.norm(q, axis=2), axis=1) < 0.25
                         )
-                        assert np.count_nonzero(flat) == 10, (half, key, side, mat, "formed pressure closure")
+                        # Measure the actual end-cap mesh in its own plane, independent of camera tilt.
+                        ring = np.unique(local[flat].reshape(-1, 3), axis=0) - center
+                        boss_radius = 0.078 if mat == "steel" else 0.170
+                        assert len(ring) >= 24 and np.max(np.abs(np.linalg.norm(ring, axis=1) - boss_radius)) < 1e-6, (
+                            half, key, side, mat, "circular pressure closure",
+                        )
                         totals["closedBossEnds"] += 1
                     totals["sealedPlantVessels"] += 1
         backs = {}

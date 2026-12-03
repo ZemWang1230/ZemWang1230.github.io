@@ -8,37 +8,37 @@
       "path": "design/opening/registered/approach.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "955c45c451c3dca1a04824c6247fbaf3e092c67f0485262c1685d95a91d4428d"
+      "sha256": "d0469b714a737c37ec9dc71c654436fa01d4b6953401eb650fd1e66648aa09fb"
     },
     {
       "path": "design/opening/registered/near-approach.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "056db6b3ec9fa1fbfb9fce87fc62a5cbf8493630e160c3b97907409af5ae0e69"
+      "sha256": "4b8b64cf9f50d5fb4e43082bbdb00b7ebfc8d025a33fdea1d26b8bbe905c18e2"
     },
     {
       "path": "design/opening/registered/near-orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "c9b07ebdcdc58786f14977f0caaf78f129bf3a24621b355fe11932392b1a63c9"
+      "sha256": "fb7d1c941366c7cd38b7de2f90a129db19457fa25a4df9105a48dbc2cf3c4668"
     },
     {
       "path": "design/opening/registered/near-phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "2106458a3eba586bdbcc054d223dc91045f04b956883e65dd1d91cb08a6bc79a"
+      "sha256": "ef192c14e3660c14ff2791b89adfda2c0f55f27126877c89de745c35df64488c"
     },
     {
       "path": "design/opening/registered/orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "3c6aff57d909e5af3841543e0bab215fd05f037664193c6cc8733371205267ea"
+      "sha256": "9f8d9277f1f5b75bf09fa1197cfa53dec7a84756ddd5472598244bff0a1717d8"
     },
     {
       "path": "design/opening/registered/phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "e95ef5da450011db23294f7834859ea644048119f793473674b7423739e916a3"
+      "sha256": "aee8a79061d2826fa5a0ba8b27b74cb568426ca0efbd4cbbb77e3c86844cde8f"
     },
     {
       "path": "design/opening/registered/phone-window.png",
@@ -50,61 +50,61 @@
       "path": "design/opening/registered/previews/desktop.jpg",
       "width": 1380,
       "height": 616,
-      "sha256": "dc06ee01edd4ba36c408d30fce9ccced108ebf95f648687019cca3f67bcdc156"
+      "sha256": "b68d2949bf15a7361d60c241637c7db5109b9f74f3433058ce19237b66eec2a3"
     },
     {
       "path": "design/opening/registered/previews/phone.jpg",
       "width": 960,
       "height": 539,
-      "sha256": "001bdefa046a4babad0ed7745c6bd23e1b4f979cab1367e52a27053834ef3ef3"
+      "sha256": "17ffc6d86075a61c23b6af0069f95139c7f68cfed66230d62cad8e798892ca90"
     },
     {
       "path": "design/opening/registered/rear-orbit.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "d71b1d0bad7538342d164cc414a64106f4ac6919f721b47a9432cad7ee6b4211"
+      "sha256": "ce7ea33c63cc314d8f53915ff0ca8e4939d220882c835311e01173e4fe4a2867"
     },
     {
       "path": "design/opening/registered/rear-phone-orbit.png",
       "width": 1344,
       "height": 2912,
-      "sha256": "e83a71230698f9992d243ac964f7b75a4d5c735f6e3cfd42293bc5c5b6477e7e"
+      "sha256": "e6c164d542cdcb95ab931183d62befc89422fe39a03b5859fdfef41c25db73c2"
     },
     {
       "path": "design/opening/registered/webp/approach-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "71030d3e0e9c7c7382707bc55e19af8bccb68f4ad5dcadc634521f196ed32259"
+      "sha256": "cb75a226dc0180605517202c5cf5fd48e2e03a4129e3511560b1d71e36d86cfb"
     },
     {
       "path": "design/opening/registered/webp/approach-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "8f366008705096d045a5f0e179041c7bd6733caa70d913e1d8962b0b5557c221"
+      "sha256": "c94c413c73251abb8464f725b7bb7d9042b0974b86270e7c89ac2f8540fbd1a7"
     },
     {
       "path": "design/opening/registered/webp/orbit-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "095543c0dd55b24dfcee4adaa99ba796f06767e735143e5abc8f7a68707e06f6"
+      "sha256": "dfe2d341b7d5d64668f733f18c44be6a6812648df7d2c165f6fcdfb703f4377a"
     },
     {
       "path": "design/opening/registered/webp/orbit-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "2d5deb6e0583b1c8822a93f48c0ea103b1c476d899c98fdc2468467b34add66f"
+      "sha256": "cfc384bc5d8a97cd669b8a042da2570d231dc2cd9f4001997b403d54c4443acc"
     },
     {
       "path": "design/opening/registered/webp/phone-orbit-720.webp",
       "width": 720,
       "height": 1560,
-      "sha256": "5e38fab9897f084400deed6ab250d3f500e74ef5c5aac4102a0e3acd080a56cb"
+      "sha256": "05306f5be37c011a634b647d037ebaf162f8d2ca002ba4e2148f80ced2fa3546"
     },
     {
       "path": "design/opening/registered/webp/phone-orbit-full.webp",
       "width": 1344,
       "height": 2912,
-      "sha256": "1cae8dbcfcd0bb7abbb9b79685871322543e3b35102b60183c103f0069e069fe"
+      "sha256": "ea6911d6e62ac830d92a3a42c8c17708b07147480d1b3f84401ec0e49689952e"
     },
     {
       "path": "design/opening/registered/webp/phone-window-720.webp",
@@ -122,25 +122,25 @@
       "path": "design/opening/registered/webp/window-720.webp",
       "width": 720,
       "height": 450,
-      "sha256": "0a8e84ac83d7db082946f48c57d34393e6f45565f8c270a1abc5dceed48009eb"
+      "sha256": "cec34e817b0dfb06f6a3bd8098eee75d75ffdce8c3d782a8f6c6190b09c2519c"
     },
     {
       "path": "design/opening/registered/webp/window-full.webp",
       "width": 2880,
       "height": 1801,
-      "sha256": "9c2dd5e4e613eaaed88c021fb0eec2268efb26bc38a7bb02a8887f2a6e1570af"
+      "sha256": "60adc54f95f28611bdd61360f2cbe3d53e742c3ee8151fd1fa3f93aa3703e7f0"
     },
     {
       "path": "design/opening/registered/window.png",
       "width": 2880,
       "height": 1801,
-      "sha256": "22ab4ec563f8dc8650e3e2d80c8dcce49f27a86b1097a42779fe21735d136ce9"
+      "sha256": "409c0df38a6172bca622a3f8b4342df2f50929060e64b59ca0ee7e9b57472eb9"
     },
     {
       "path": "design/opening/registered/phone-window-overscan.png",
       "width": 4096,
       "height": 2560,
-      "sha256": "9cbfb7381b5ca46c3d07698304092b79c418bbef039e9394bb0016622cf02a28"
+      "sha256": "a8db858a4e24da0658b9b5b3000213b5c485a2c62e1b817c1580721aaaf097c0"
     }
   ],
   "depth": {

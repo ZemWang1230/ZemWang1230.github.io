@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkMovingOcclusion } from "./check-orbit-geometry.mjs";
+import { assertFramedGlobe, checkMovingOcclusion } from "./check-orbit-geometry.mjs";
 
 const idleFrame = (page) =>
   page.evaluate(
@@ -649,6 +649,13 @@ export async function inspectControls(browser, baseURL, chromiumEngine) {
   const plain = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await plain.newPage();
+    const closeShots = [];
+    page.on("request", (req) => {
+      if (/\/opening\/(phone-)?window-/.test(new URL(req.url()).pathname)) closeShots.push(req.url());
+    });
+    await page.goto("/");
+    await assertFramedGlobe(page, ".opening-near img");
+    assert.deepEqual(closeShots, [], "Static readers fetched an unused close-up");
     await page.goto("/experience/#luxrwa");
     assert.ok((await page.locator('noscript li[id="luxrwa"]').textContent()).includes("LuxRWA"));
     await page.goto("/articles/erc-4626/");

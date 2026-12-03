@@ -8,11 +8,12 @@ import { HomePosition, StationEntry } from "@/components/StationEntry";
 import { listArticles } from "@/lib/articles";
 import { currentRole, projects } from "@/lib/experience";
 import { openingSettings } from "@/lib/orbit-config";
-import { avifCandidates, openingDesktopSizes } from "@/lib/opening-camera";
+import { avifCandidates, openingDesktopSizes, openingPortraitMedia } from "@/lib/opening-camera";
 import { icons } from "@/lib/site-icons";
 import "./orbit.css";
 
 export const viewport = { themeColor: "#0a1116" };
+const animatedOpening = "(prefers-reduced-motion: no-preference) and (scripting: enabled)";
 
 export default function HomePage() {
   return (
@@ -21,7 +22,7 @@ export default function HomePage() {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(max-width: 700px) and (prefers-reduced-motion: no-preference)"
+        media={`${openingPortraitMedia} and ${animatedOpening}`}
         imageSrcSet={avifCandidates("phone-window")}
         imageSizes="100vw"
         fetchPriority="high"
@@ -30,7 +31,7 @@ export default function HomePage() {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(min-width: 701px) and (prefers-reduced-motion: no-preference)"
+        media={`(width > 700px) and ${animatedOpening}, (orientation: landscape) and ${animatedOpening}`}
         imageSrcSet={avifCandidates("window")}
         imageSizes={openingDesktopSizes}
         fetchPriority="high"

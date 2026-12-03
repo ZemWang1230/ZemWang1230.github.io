@@ -203,23 +203,15 @@ class Model:
             True,
         )
 
-    def pipe(self, mat, a, b, r, z, radius, steps, sides=8):
-        p = [
-            (
-                r + radius * cos(pi / 2 - 2 * pi * i / sides),
-                z + radius * sin(pi / 2 - 2 * pi * i / sides),
-            )
-            for i in range(sides)
-        ]
-        self.profile(mat, a, b, p, steps)
+    def pipe(self, mat, a, b, r, z, radius, steps):
+        self.turned_lip(mat, a, b, r, z, radius, radius, steps, sides=20)
 
-    def turned_lip(self, mat, a, b, r, z, width, height, steps):
+    def turned_lip(self, mat, a, b, r, z, width, height, steps, sides=12):
         """Rolled bead with analytic smooth normals across and along the semi-elliptical section."""
-        n = 12
         m = self.parts[mat]
-        for j in range(n):
-            v = pi / 2 - j * 2 * pi / n
-            v1 = pi / 2 - (j + 1) * 2 * pi / n
+        for j in range(sides):
+            v = pi / 2 - j * 2 * pi / sides
+            v1 = pi / 2 - (j + 1) * 2 * pi / sides
             for i in range(steps):
                 t = a + (b - a) * i / steps
                 t1 = a + (b - a) * (i + 1) / steps
@@ -231,7 +223,10 @@ class Model:
                     nz = sin(w) / height
                     length = sqrt(nr * nr + nz * nz)
                     normals.append((nr * cos(u) / length, -nr * sin(u) / length, nz / length))
-                m.face(vertices, normals)
+                m.face(vertices, normals, [
+                    (u * R / 64, w * (width + height) / 66)
+                    for u, w in [(t, v), (t1, v), (t1, v1), (t, v1)]
+                ])
 
     def bar(self, mat, p, q, hint, width, depth):
         """Rectangular extruded section with four chamfered engineering edges."""
@@ -312,9 +307,9 @@ class Model:
                 n = normalized(np.cross(np.subtract(back[i], p), np.subtract(q, p)))
                 self.parts["steel"].face([p, back[i], back[j], q], [n] * 4)
 
-    def vessel(self, mat, start, end, r, z, width, height):
-        """A service vessel bent with its rack, including formed end closures and steel hose clamps."""
-        n = 12
+    def vessel(self, mat, start, end, r, z, radius):
+        """A round pressure vessel, with coaxial dished heads, test bosses and retaining bands."""
+        n = 24
         m = self.parts[mat]
         length = (end - start) * R
         cap = min(1.7, length / 7)
@@ -337,10 +332,9 @@ class Model:
                 vs = []
                 norms = []
                 for t, k, fov in [(a, s1, f), (b, s2, f), (b, s2, g), (a, s1, g)]:
-                    vs.append(polar(t, r + k * width * cos(fov), z + k * height * sin(fov)))
-                    nr = cos(fov) / width
-                    nm = sin(fov) / height
-                    tang = -(s2 - s1) / (v - u)
+                    vs.append(polar(t, r + k * radius * cos(fov), z + k * radius * sin(fov)))
+                    nr, nm = cos(fov), sin(fov)
+                    tang = -radius * (s2 - s1) / (v - u)
                     norm = normalized(
                         np.array(
                             [
@@ -357,8 +351,8 @@ class Model:
             end_points = [
                 polar(
                     t,
-                    r + 0.10 * width * cos(pi / 2 - j * 2 * pi / n),
-                    z + 0.10 * height * sin(pi / 2 - j * 2 * pi / n),
+                    r + 0.10 * radius * cos(pi / 2 - j * 2 * pi / n),
+                    z + 0.10 * radius * sin(pi / 2 - j * 2 * pi / n),
                 )
                 for j in range(n)
             ]
@@ -367,8 +361,8 @@ class Model:
         for u in (cap + 0.69, length - cap - 0.69):
             profile = [
                 (
-                    r + 1.09 * width * cos(pi / 2 - i * 2 * pi / n),
-                    z + 1.09 * height * sin(pi / 2 - i * 2 * pi / n),
+                    r + 1.09 * radius * cos(pi / 2 - i * 2 * pi / n),
+                    z + 1.09 * radius * sin(pi / 2 - i * 2 * pi / n),
                 )
                 for i in range(n)
             ]
@@ -377,15 +371,18 @@ class Model:
     def pin(self, t, u, z, side, front, scale=1.0):
         """The yoke has a dark washer, a machined pin and an inset hex socket."""
         for d, r, mat, n in [
-            (0, 1.36, "liner", 12),
-            (0.18, 1.11, "cut", 12),
+            (0, 1.36, "liner", 32),
+            (0.18, 1.11, "cut", 32),
             (0.39, 0.73, "titanium", 6),
             (0.43, 0.29, "seal", 6),
         ]:
+            face_radius = front + side * d * scale
+            # plaque's u is arc length at the neutral axis, not at the face of the yoke.
             points = [
-                (u + scale * r * cos(2 * pi * i / n), z + scale * r * sin(2 * pi * i / n)) for i in range(n)
+                (u + scale * r * cos(2 * pi * i / n) * R / face_radius, z + scale * r * sin(2 * pi * i / n))
+                for i in range(n)
             ]
-            self.plaque(mat, t, front + side * d * scale, side, points, 0 if not d else 0.12)
+            self.plaque(mat, t, face_radius, side, points, 0 if not d else 0.12)
 
     def bolt(self, a, r, top, radius):
         x, y, _ = polar(a, r, top)
@@ -739,8 +736,7 @@ def build(half):
                             offset(x1),
                             rc,
                             3.55,
-                            1.52,
-                            2.1,
+                            1.70,
                         )
                         m.vessel(
                             "steel",
@@ -748,8 +744,7 @@ def build(half):
                             offset(x1 - 2.0),
                             rc,
                             0.32,
-                            1.07,
-                            0.62,
+                            0.78,
                         )
                         for k in (x0 - 1.0, x1 + 0.48):
                             m.bar(

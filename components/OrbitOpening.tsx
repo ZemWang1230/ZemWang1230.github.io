@@ -5,6 +5,7 @@ import type { OpeningSettings } from "@/lib/orbit-config";
 import {
   cameraPlanes,
   cameraShot,
+  openingPortraitMedia,
   planetPose,
   subjectMattes,
   clamp,
@@ -96,12 +97,12 @@ function SceneryPicture({
             ["1920.webp", 1920],
             ["3072.webp", 3072],
           ])}
-          sizes="(max-width: 700px) 140vw, (max-aspect-ratio: 8/5) 180vh, 116vw"
+          sizes={`${openingPortraitMedia} 140vw, (max-aspect-ratio: 8/5) 180vh, 116vw`}
         />
       ) : name === "detail" ? (
         <source
           type="image/webp"
-          media="(max-width: 700px)"
+          media={openingPortraitMedia}
           srcSet={detailSet("front-phone-detail")}
           sizes="245vw"
         />
@@ -109,7 +110,7 @@ function SceneryPicture({
         <>
           <source
             type="image/webp"
-            media="(max-width: 700px)"
+            media={openingPortraitMedia}
             srcSet={detailSet("rear-phone-detail")}
             sizes="250vw"
           />
@@ -172,6 +173,16 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
   useEffect(() => {
     const root = section.current!,
       frame = stage.current!;
+    const mast = document.querySelector<HTMLElement>(".site-mast");
+    const portrait = matchMedia(openingPortraitMedia);
+    const measuredPlanes = () =>
+      cameraPlanes(
+        frame.clientWidth,
+        frame.clientHeight,
+        portrait.matches,
+        settings.landmarks,
+        mast?.offsetHeight ?? 0,
+      );
     const reduce = matchMedia("(prefers-reduced-motion: reduce)"),
       compact = matchMedia(compactCamera);
     const connection = (
@@ -194,12 +205,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
       root.getBoundingClientRect().bottom > 0 && root.getBoundingClientRect().top < innerHeight;
     let landscape = frame.clientWidth > frame.clientHeight;
     let lastPinned: number | null = null;
-    let planes = cameraPlanes(
-      frame.clientWidth,
-      frame.clientHeight,
-      innerWidth <= 700,
-      settings.landmarks,
-    );
+    let planes = measuredPlanes();
     let idle: ReturnType<typeof setTimeout>, compositionTimer: ReturnType<typeof setTimeout> | undefined;
     let maskMode = "",
       maskVersion = 0,
@@ -476,21 +482,16 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     function measure() {
       if (!frame.clientWidth || !frame.clientHeight) return;
       const newLandscape = frame.clientWidth > frame.clientHeight;
-      const changingArt = innerWidth <= 700 !== (planes.wide.art === "phone-orbit");
+      const nextPlanes = measuredPlanes();
+      const changingArt = planes.wide.art !== nextPlanes.wide.art;
       const preserve =
         (newLandscape !== landscape || changingArt) && visible && lastPinned !== null && !reduce.matches;
       landscape = newLandscape;
       top = root.getBoundingClientRect().top + scrollY;
       travel = Math.max(1, root.offsetHeight - frame.clientHeight);
       if (preserve) window.scrollTo(0, top + travel * lastPinned!);
-      const nextPlanes = cameraPlanes(
-        frame.clientWidth,
-        frame.clientHeight,
-        innerWidth <= 700,
-        settings.landmarks,
-      );
       if (
-        planes.wide.art !== nextPlanes.wide.art &&
+        changingArt &&
         previousStill &&
         !reduce.matches &&
         layoutPoster.current
@@ -533,6 +534,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
     const size = new ResizeObserver(measure);
     size.observe(root);
     size.observe(frame);
+    if (mast) size.observe(mast);
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) {
@@ -592,7 +594,7 @@ export function OrbitOpening({ settings }: { settings: OpeningSettings }) {
   };
   const sceneryResult = (name: Scenery, status: LoadStatus, src: string) => {
     const layer = name === "sky" ? sky.current : name === "rear" ? rear.current : phoneDetail.current;
-    const variant = matchMedia("(max-width: 700px)").matches ? "phone" : "wide";
+    const variant = matchMedia(openingPortraitMedia).matches ? "phone" : "wide";
     if (name === "rear" && src && !src.includes("/rear-" + variant + "-")) return;
     if (status === "failed" && scenery.current[name].status === "ready") return;
     if (status === "ready" && layer) layer.style.backgroundImage = 'url("' + src + '")';
