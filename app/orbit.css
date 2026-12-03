@@ -633,9 +633,6 @@
   .orbit-opening {
     height: calc(100svh + var(--phone-travel));
   }
-  .opening-frame {
-    min-height: 360px;
-  }
   .opening-near img {
     object-fit: cover;
     object-position: 50% 50%;

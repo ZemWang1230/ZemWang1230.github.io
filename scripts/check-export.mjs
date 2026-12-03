@@ -118,6 +118,7 @@ for (const [w, h, two] of [
   [1503, 731, false],
   [390, 844, true],
   [844, 390, true],
+  [568, 320, true],
 ]) {
   const mast = w <= 700 ? 59 : 66;
   const planes = cameraPlanes(w, h, w <= 700, openingSettings.landmarks, mast);

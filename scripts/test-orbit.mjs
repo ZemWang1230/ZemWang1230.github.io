@@ -306,12 +306,18 @@ try {
   }
   for (const viewport of [
     { width: 844, height: 390 },
+    { width: 568, height: 320 },
     { width: 320, height: 568 },
   ]) {
     const context = await browser.newContext({ baseURL, viewport, isMobile: true, hasTouch: true });
     try {
       const page = await context.newPage();
       await page.goto("/", { waitUntil: "networkidle" });
+      assert.equal(
+        await page.locator(".opening-frame").evaluate((frame) => frame.clientHeight),
+        viewport.height,
+        "The pinned opening must fit the viewport",
+      );
       await page.evaluate(() =>
         scrollTo(0, document.querySelector(".orbit-opening").offsetHeight * 0.42),
       );
