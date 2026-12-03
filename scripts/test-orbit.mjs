@@ -306,6 +306,7 @@ try {
   }
   for (const viewport of [
     { width: 844, height: 390 },
+    { width: 667, height: 375 },
     { width: 568, height: 320 },
     { width: 320, height: 568 },
   ]) {
@@ -332,6 +333,8 @@ try {
         () => new DOMMatrix(getComputedStyle(document.querySelector(".opening-progress")).transform).a > 0.999,
       );
       await assertFramedGlobe(page, ".opening-wide img");
+      const shot = await page.locator(".opening-wide img").evaluate((img) => img.currentSrc);
+      assert.equal(shot.includes("/phone-orbit-"), viewport.height >= viewport.width);
       await page.goto("/experience/", { waitUntil: "networkidle" });
       const pointsFit = await page.locator(".atlas-stage").evaluate((el) => {
         const stage = el.getBoundingClientRect();

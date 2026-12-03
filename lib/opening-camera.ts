@@ -11,6 +11,7 @@ export const subjectMattes: Record<OpeningArt, string> = {
   "phone-orbit": "front-phone-orbit",
 };
 export const openingDesktopSizes = "(max-aspect-ratio: 8/5) 160vh, 100vw";
+export const openingPortraitMedia = "(max-width: 700px) and (orientation: portrait)";
 export function avifCandidates(art: OpeningArt) {
   return artSet(
     "/opening/" + art + "-",

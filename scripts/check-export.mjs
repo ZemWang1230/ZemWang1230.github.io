@@ -118,10 +118,11 @@ for (const [w, h, two] of [
   [1503, 731, false],
   [390, 844, true],
   [844, 390, true],
+  [667, 375, true],
   [568, 320, true],
 ]) {
   const mast = w <= 700 ? 59 : 66;
-  const planes = cameraPlanes(w, h, w <= 700, openingSettings.landmarks, mast);
+  const planes = cameraPlanes(w, h, w <= 700 && w <= h, openingSettings.landmarks, mast);
   const state = (p) => {
     const shot = cameraShot(planes, p, two),
       bg = planetPose(planes, openingSettings.planet, shot),

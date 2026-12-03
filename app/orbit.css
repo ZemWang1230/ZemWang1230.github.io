@@ -844,6 +844,18 @@
   .opening-scrim {
     opacity: 1;
   }
+  @media (orientation: landscape) and (max-height: 450px) {
+    .opening-identity {
+      bottom: max(66px, calc(52px + env(safe-area-inset-bottom)));
+    }
+    .opening-identity h1 {
+      font-size: clamp(1.25rem, 3.8vw, 2rem);
+    }
+    .opening-identity p {
+      margin-top: 4px;
+      font-size: 0.875rem;
+    }
+  }
 }
 
 @media (max-width: 700px) and (max-height: 620px) {

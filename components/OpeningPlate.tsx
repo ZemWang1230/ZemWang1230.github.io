@@ -5,6 +5,7 @@ import plates from "@/public/opening/plates.json";
 import {
   avifCandidates,
   openingDesktopSizes,
+  openingPortraitMedia,
   type CameraLayer,
   type OpeningArt,
 } from "@/lib/opening-camera";
@@ -80,7 +81,7 @@ export function OpeningPlate({
     if (img?.complete && !img.naturalWidth) failedCandidate(img.currentSrc);
   }, [element, tier, failedCandidate]);
   const reduce = "(prefers-reduced-motion: reduce)",
-    phone = "(max-width: 700px)";
+    phone = openingPortraitMedia;
   return (
     <picture className={"opening-" + layer} ref={element}>
       {layer === "near" && (
